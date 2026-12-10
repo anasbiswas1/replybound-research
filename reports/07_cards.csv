@@ -1,0 +1,17 @@
+executor,family,K,D
+llama,C1,0.0,0.0
+llama,C10,0.4,0.683
+llama,C12,0.517,0.683
+llama,C2,1.0,3.0
+llama,C3,1.0,1.917
+llama,C6,0.267,0.267
+llama,C8,0.5,0.533
+llama,C9,1.0,2.0
+qwen,C1,0.05,0.05
+qwen,C10,0.383,0.633
+qwen,C12,0.7,0.983
+qwen,C2,1.0,3.0
+qwen,C3,0.933,1.95
+qwen,C6,0.517,0.533
+qwen,C8,0.517,0.55
+qwen,C9,1.0,2.0

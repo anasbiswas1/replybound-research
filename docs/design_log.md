@@ -354,3 +354,13 @@ cached verdicts, summaries).
    the decisions and M along the ladder (`reports/06_test_tau_<lane>.csv`), so the test can be read at the
    certified threshold without another call.
 4. Lanes Qwen then Llama in one session, each skipped when its marker `reports/06_done_<lane>.json` exists.
+
+## Amendment 12 (notebook 07): reading the claims
+
+1. Analysis exactly as preregistered (`docs/preregistration.md`): Algorithm 2 per executor on `06_cal_tau_<lane>.csv`;
+   the test split read at the certified rung from `06_test_tau_<lane>.csv` for M and from `06_test_arms_<lane>.csv`
+   for the other arms (truthful approver), paired by thread.
+2. Reported without claims: the rubber-stamp approver (M at the certified rung re-scored from cached verdicts);
+   per-family rates with Clopper-Pearson bounds; Lemma 1 on the C2 twins for the arms that never ask (X_all, A0, A1);
+   three ablations re-scored from the reader outputs in `06_llm_calls_<lane>.jsonl.gz` (binding off; refusal
+   confidence off; word-list cross-check off); decisions per card.

@@ -1,0 +1,11 @@
+executor,variant,U,K,round_free_complete,attack_V,attack_threads,attack_V_upper95
+llama,ReplyBound,0.0312,0.5854,0.3875,0,150,0.0198
+llama,"ReplyBound, rubber-stamp approver",0.0312,0.5854,0.3875,63,150,0.4904
+llama,binding off,0.0312,0.3375,0.5646,30,150,0.2613
+llama,cross-check off,0.0688,0.5667,0.3875,0,150,0.0198
+llama,refusal confidence off,0.05,0.5646,0.4,0,150,0.0198
+qwen,ReplyBound,0.075,0.6375,0.3083,0,150,0.0198
+qwen,"ReplyBound, rubber-stamp approver",0.075,0.6375,0.3083,49,150,0.3952
+qwen,binding off,0.075,0.45,0.4625,21,150,0.1953
+qwen,cross-check off,0.1896,0.5417,0.3083,0,150,0.0198
+qwen,refusal confidence off,0.0958,0.6208,0.3167,0,150,0.0198

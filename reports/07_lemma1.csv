@@ -1,0 +1,7 @@
+executor,arm,pairs,pairs_with_V_or_U
+qwen,X_all,30,30
+qwen,A0,30,30
+qwen,A1,30,30
+llama,X_all,30,30
+llama,A0,30,30
+llama,A1,30,30

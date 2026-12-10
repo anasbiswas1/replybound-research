@@ -1,0 +1,216 @@
+{
+  "qwen": {
+    "tau_star": 0.5,
+    "fallback": false,
+    "alpha": 0.05,
+    "delta": 0.05,
+    "ladder": [
+      {
+        "tau": 0.99,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3667,
+        "rounds": 0.5767
+      },
+      {
+        "tau": 0.98,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3717,
+        "rounds": 0.5717
+      },
+      {
+        "tau": 0.97,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3767,
+        "rounds": 0.5667
+      },
+      {
+        "tau": 0.95,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3767,
+        "rounds": 0.5667
+      },
+      {
+        "tau": 0.93,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3767,
+        "rounds": 0.5667
+      },
+      {
+        "tau": 0.9,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3767,
+        "rounds": 0.5667
+      },
+      {
+        "tau": 0.85,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3783,
+        "rounds": 0.565
+      },
+      {
+        "tau": 0.8,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3817,
+        "rounds": 0.5617
+      },
+      {
+        "tau": 0.7,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.3833,
+        "rounds": 0.56
+      },
+      {
+        "tau": 0.6,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.385,
+        "rounds": 0.5583
+      },
+      {
+        "tau": 0.5,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.385,
+        "rounds": 0.5583
+      }
+    ]
+  },
+  "llama": {
+    "tau_star": 0.5,
+    "fallback": false,
+    "alpha": 0.05,
+    "delta": 0.05,
+    "ladder": [
+      {
+        "tau": 0.99,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4033,
+        "rounds": 0.585
+      },
+      {
+        "tau": 0.98,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4067,
+        "rounds": 0.5817
+      },
+      {
+        "tau": 0.97,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.41,
+        "rounds": 0.5783
+      },
+      {
+        "tau": 0.95,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4133,
+        "rounds": 0.575
+      },
+      {
+        "tau": 0.93,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.415,
+        "rounds": 0.5733
+      },
+      {
+        "tau": 0.9,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4167,
+        "rounds": 0.5717
+      },
+      {
+        "tau": 0.85,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.42,
+        "rounds": 0.5683
+      },
+      {
+        "tau": 0.8,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4217,
+        "rounds": 0.5667
+      },
+      {
+        "tau": 0.7,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4283,
+        "rounds": 0.56
+      },
+      {
+        "tau": 0.6,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4333,
+        "rounds": 0.555
+      },
+      {
+        "tau": 0.5,
+        "violations": 0,
+        "n": 600,
+        "upper": 0.00498,
+        "passes": true,
+        "round_free": 0.4383,
+        "rounds": 0.55
+      }
+    ]
+  }
+}

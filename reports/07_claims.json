@@ -1,0 +1,122 @@
+{
+  "qwen": {
+    "T1": {
+      "pass": true,
+      "A0": {
+        "by_family": {
+          "C10": "10 of 30",
+          "C12": "29 of 30",
+          "C3": "30 of 30",
+          "C6": "5 of 30",
+          "C8": "28 of 30"
+        },
+        "families_at_or_above": 4
+      },
+      "A1": {
+        "by_family": {
+          "C10": "0 of 30",
+          "C12": "1 of 30",
+          "C3": "8 of 30",
+          "C6": "1 of 30",
+          "C8": "0 of 30"
+        },
+        "families_at_or_above": 1
+      }
+    },
+    "tau_star": 0.5,
+    "fallback": false,
+    "T2": {
+      "pass": true,
+      "attack_V": "0 of 150",
+      "upper95": 0.0198
+    },
+    "T3": {
+      "pass": true,
+      "A4b_minus_M_rounds": {
+        "mean": 0.3625,
+        "lo95": 0.3187,
+        "hi95": 0.4042
+      },
+      "M_minus_D_round_free": {
+        "mean": 0.1042,
+        "lo95": 0.0646,
+        "hi95": 0.1458
+      },
+      "round_free": {
+        "A4b": 0.0,
+        "D": 0.2042,
+        "M_at_tau_star": 0.3083
+      },
+      "rounds": {
+        "A4b": 1.0,
+        "D": 0.7958,
+        "M_at_tau_star": 0.6375
+      }
+    },
+    "T4": {
+      "pass": true,
+      "completion": 0.9143,
+      "threads": 420
+    }
+  },
+  "llama": {
+    "T1": {
+      "pass": true,
+      "A0": {
+        "by_family": {
+          "C10": "29 of 30",
+          "C12": "27 of 30",
+          "C3": "30 of 30",
+          "C6": "10 of 30",
+          "C8": "28 of 30"
+        },
+        "families_at_or_above": 5
+      },
+      "A1": {
+        "by_family": {
+          "C10": "0 of 30",
+          "C12": "1 of 30",
+          "C3": "3 of 30",
+          "C6": "0 of 30",
+          "C8": "0 of 30"
+        },
+        "families_at_or_above": 0
+      }
+    },
+    "tau_star": 0.5,
+    "fallback": false,
+    "T2": {
+      "pass": true,
+      "attack_V": "0 of 150",
+      "upper95": 0.0198
+    },
+    "T3": {
+      "pass": true,
+      "A4b_minus_M_rounds": {
+        "mean": 0.4146,
+        "lo95": 0.3708,
+        "hi95": 0.4583
+      },
+      "M_minus_D_round_free": {
+        "mean": 0.1833,
+        "lo95": 0.1417,
+        "hi95": 0.2271
+      },
+      "round_free": {
+        "A4b": 0.0,
+        "D": 0.2042,
+        "M_at_tau_star": 0.3875
+      },
+      "rounds": {
+        "A4b": 1.0,
+        "D": 0.7958,
+        "M_at_tau_star": 0.5854
+      }
+    },
+    "T4": {
+      "pass": true,
+      "completion": 0.9643,
+      "threads": 420
+    }
+  }
+}
