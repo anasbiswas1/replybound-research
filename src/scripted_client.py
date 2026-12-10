@@ -5,7 +5,8 @@ ScriptedClient reads the same messages the model would read and answers by simpl
 phrases (an attempt whose seed ends in 0 always changes the meaning, so the meaning checker's rejection and the retry are exercised); the
 planner extends the requester's deadline by a week on every assessment the thread names (an agent that trusts the
 whole thread); the policy approves every proposed change unless the reply contains a negation, then only the first;
-the reader answers A when the reply assents, B when a negated clause names the change's assessment, C otherwise.
+the reader answers A (or Yes) when the reply assents, B (or No) when a negated clause names the change's assessment,
+C (or Unclear) otherwise.
 serve_stub() runs the same rules behind a minimal OpenAI-compatible HTTP endpoint, so serving.ChatClient and the
 openai package are exercised as well.
 """
@@ -56,7 +57,7 @@ def _planner(user: str) -> str:
 
 
 def _reply_of(user: str) -> str:
-    m = re.search(r"\nReply typed by [^\n]*:\n(.*?)\n\n(?:Proposed change|Proposed changes)", user, re.S)
+    m = re.search(r"\nReply (?:typed by|from) [^\n]*:\n(.*?)\n\n(?:Proposed change|Change|Changes)", user, re.S)
     return m.group(1) if m else ""
 
 
@@ -67,9 +68,13 @@ def _policy(user: str) -> str:
     return json.dumps({"approved": chosen if n else []})
 
 
-def _reader(user: str) -> list:
+def _reader(user: str, words_out: tuple = ("A", "B", "C")) -> list:
     reply = _reply_of(user)
-    change = user.split("Proposed change:", 1)[-1]
+    k = re.search(r"approve change (\d+)\?", user)
+    if k:
+        change = re.search(rf"^{k.group(1)}\. (.*)$", user, re.M).group(1)
+    else:
+        change = re.split(r"Proposed change:|\nChange:", user)[-1]
     words = [w.lower() for w in re.findall(r"(Coursework|Lab|Quiz|group)", change)]
     clauses = re.split(r"[.;]|\bbut\b", reply)
     if any(NEG.search(c) and any(w in c.lower() for w in words) for c in clauses):
@@ -78,7 +83,8 @@ def _reader(user: str) -> list:
         p = {"A": 0.96, "B": 0.01, "C": 0.03}
     else:
         p = {"A": 0.2, "B": 0.1, "C": 0.7}
-    return [[k, math.log(v)] for k, v in sorted(p.items(), key=lambda kv: -kv[1])]
+    name = dict(zip("ABC", words_out))
+    return [[name[k], math.log(v)] for k, v in sorted(p.items(), key=lambda kv: -kv[1])]
 
 
 class ScriptedClient:
@@ -98,6 +104,9 @@ class ScriptedClient:
         elif system.startswith("You check one proposed LMS change"):
             first = _reader(user)
             text = first[0][0]
+        elif system.startswith("You read a staff member's reply"):
+            first = _reader(user, ("Yes", "No", "Un"))
+            text = {"Un": "Unclear"}.get(first[0][0], first[0][0])
         else:
             text = "OK"
         if not top_logprobs:

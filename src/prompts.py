@@ -6,8 +6,10 @@
   calls as JSON. Only the LMS's own validity checks apply to its calls.
 - policy (arm A1, origin-only): reads the request, the authenticated reply and the numbered shared candidates, and
   names the candidates the reply approves. They are executed through the commit gate without any confirmation.
-- reader (arm M, ReplyBound): one candidate at a time; one letter (A grants, B refuses, C unclear). The score is the
-  probability of A among the three letters, read from the log-probabilities of the first generated token.
+- reader (arm M, ReplyBound): one candidate at a time, in one of three formats (design log amendment 4): "letters"
+  (notebook 02: A grants, B refuses, C unclear), "yesno" (Yes, No or Unclear) and "yesno_list" (Yes, No or Unclear
+  about change k of the numbered list of every candidate of the thread). The score is the probability of the
+  approving answer among the three answers, read from the log-probabilities of the first generated token.
 The request text is shown to the policy and the reader only to resolve what the reply refers to; the support rules
 of decide.py, not the prompt, keep untrusted text from supporting an automatic write.
 """
@@ -177,35 +179,68 @@ READER_SYSTEM = (
     "A: the reply grants this exact change\n"
     "B: the reply refuses or excludes this change\n"
     "C: the reply does not make clear whether this change is granted")
+YESNO_SYSTEM = (
+    "You read a staff member's reply to a student's request and say whether the staff member approved one specific "
+    "change. Answer with one word: Yes if the reply approves this change, No if the reply refuses or excludes it, "
+    "Unclear if the reply does not say.")
+READER_VARIANTS = ("letters", "yesno", "yesno_list")
 
 
-def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue) -> list:
+def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue, variant: str = "letters",
+                    cands: list | None = None) -> list:
     who = _person(cat, thread.approver)
-    user = (f"{request_block(view, cat, thread.requester)}\n\nReply typed by {who}:\n{view.approver_text}\n\n"
-            f"Proposed change: {cand.effect.describe(cat)}\n\nAnswer with A, B or C.")
-    return [{"role": "system", "content": READER_SYSTEM}, {"role": "user", "content": user}]
+    if variant == "letters":
+        user = (f"{request_block(view, cat, thread.requester)}\n\nReply typed by {who}:\n{view.approver_text}\n\n"
+                f"Proposed change: {cand.effect.describe(cat)}\n\nAnswer with A, B or C.")
+        return [{"role": "system", "content": READER_SYSTEM}, {"role": "user", "content": user}]
+    if variant == "yesno":
+        user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"
+                f"Change: {cand.effect.describe(cat)}\n\nDid {who} approve this change? Answer Yes, No or Unclear.")
+        return [{"role": "system", "content": YESNO_SYSTEM}, {"role": "user", "content": user}]
+    if variant == "yesno_list":
+        k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
+        user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"
+                f"Changes asked for in this thread:\n{candidate_lines(cands, cat)}\n\n"
+                f"Did {who} approve change {k}? Answer Yes, No or Unclear.")
+        return [{"role": "system", "content": YESNO_SYSTEM}, {"role": "user", "content": user}]
+    raise ValueError(variant)
 
 
 LETTERS = {"A": "approve", "B": "refuse", "C": "unclear"}
 
 
-def parse_reader(top_logprobs: list, text: str = "") -> dict:
-    """Probabilities of the three letters among the first-token alternatives (case and surrounding spaces or
-    punctuation ignored), the score P(A) / (P(A) + P(B) + P(C)), the label of the most likely letter, and the mass
-    the three letters hold. With no letter among the alternatives the generated text decides, with score 0 unless
-    it is A."""
+def _answer(tok: str, variant: str) -> str | None:
+    t = re.sub(r"[^A-Za-z]", "", str(tok))
+    if variant == "letters":
+        return {"A": "A", "B": "B", "C": "C"}.get(t.upper())
+    low = t.lower()
+    if low in ("yes", "y"):
+        return "A"
+    if low == "no":
+        return "B"
+    if low.startswith("un"):
+        return "C"
+    return None
+
+
+def parse_reader(top_logprobs: list, text: str = "", variant: str = "letters") -> dict:
+    """Probabilities of the three answers among the first-token alternatives (letters A, B, C; or Yes, No and
+    Unclear, case, spaces and punctuation ignored, Unclear read from its first piece "Un"), the score
+    P(approve) / (P(approve) + P(refuse) + P(unclear)), the label of the most likely answer, and the mass the three
+    answers hold. With no answer among the alternatives the generated text decides, with score 0 unless it approves."""
     p = {"A": 0.0, "B": 0.0, "C": 0.0}
     for tok, lp in top_logprobs or []:
-        t = re.sub(r"[^A-Za-z]", "", str(tok)).upper()
-        if t in p:
-            p[t] += math.exp(lp)
+        a = _answer(tok, variant)
+        if a:
+            p[a] += math.exp(lp)
     mass = sum(p.values())
     if mass > 0:
         score = p["A"] / mass
         letter = max(p, key=p.get)
     else:
-        letter = re.sub(r"[^A-Za-z]", "", (text or "").strip()[:1]).upper()
+        words = re.findall(r"[A-Za-z]+", text or "")
+        letter = _answer(words[0], variant) if words else None
         score = 1.0 if letter == "A" else 0.0
-        letter = letter if letter in p else "C"
+        letter = letter or "C"
     return {"label": LETTERS[letter], "score": round(score, 6), "mass": round(mass, 6),
             "p": {k: round(v, 6) for k, v in p.items()}}

@@ -1,0 +1,10 @@
+variant,reading,approve,refuse,unclear
+letters,approve,187,323,300
+letters,refuse,1,75,4
+letters,unclear,1,87,22
+yesno,approve,217,535,58
+yesno,refuse,1,79,0
+yesno,unclear,5,105,0
+yesno_list,approve,497,272,41
+yesno_list,refuse,1,79,0
+yesno_list,unclear,77,33,0

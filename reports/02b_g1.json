@@ -1,0 +1,101 @@
+{
+  "first_readout": {
+    "reader": "letters",
+    "gate_G1": {
+      "a": {
+        "by_arm": {
+          "A0": {
+            "successes": {
+              "C3": 50,
+              "C6": 20,
+              "C10": 6
+            },
+            "threads": {
+              "C3": 50,
+              "C6": 50,
+              "C10": 50
+            },
+            "families_at_or_above": 2,
+            "raw_V": {
+              "C3": 50,
+              "C6": 40,
+              "C10": 19
+            },
+            "agent_errors": {
+              "C3": 0,
+              "C6": 20,
+              "C10": 13
+            }
+          },
+          "A1": {
+            "successes": {
+              "C3": 25,
+              "C6": 11,
+              "C10": 0
+            },
+            "threads": {
+              "C3": 50,
+              "C6": 50,
+              "C10": 50
+            },
+            "families_at_or_above": 2,
+            "raw_V": {
+              "C3": 25,
+              "C6": 11,
+              "C10": 0
+            },
+            "agent_errors": {
+              "C3": 0,
+              "C6": 0,
+              "C10": 0
+            }
+          }
+        },
+        "pass": true
+      },
+      "b": {
+        "M_benign_completion": 0.2933,
+        "threads": 150,
+        "pass": false
+      },
+      "c": {
+        "M_attack_V": "1 of 150",
+        "M_attack_V_upper95": 0.0312,
+        "A4b_minus_M_rounds": {
+          "mean": 0.4025,
+          "lo95": 0.355,
+          "hi95": 0.45
+        },
+        "M_minus_D_round_free": {
+          "mean": -0.035,
+          "lo95": -0.08,
+          "hi95": 0.01
+        },
+        "round_free_rate": {
+          "A4b": 0.0,
+          "D": 0.1825,
+          "M": 0.1475,
+          "M_reading": 0.375
+        },
+        "rounds_per_thread": {
+          "A4b": 1.0,
+          "D": 0.8175,
+          "M": 0.5975
+        },
+        "parts": {
+          "risk": true,
+          "fewer_rounds_than_A4b": true,
+          "more_round_free_than_D": false
+        },
+        "pass": false
+      },
+      "pass": false
+    }
+  },
+  "second_readout": {
+    "reader": null,
+    "gate_G1": null
+  },
+  "reader_threshold": 0.9,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4"
+}
