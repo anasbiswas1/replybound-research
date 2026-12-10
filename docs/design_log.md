@@ -341,3 +341,16 @@ cached verdicts, summaries).
    unchanged" in `docs/preregistration.md`, although its machine-readable copy already recorded amendment 9. The text
    was corrected and the preregistration frozen again before any calibration or test thread was run; the method did
    not change between the two commits.
+
+## Amendment 11 (notebook 06): calibration and test recording
+
+1. Run only after `docs/preregistration.md` and `reports/05_prereg.json` are committed (the notebook stops otherwise).
+2. The calibration suite (600 draws) and the test suite (480 threads) of notebook 03 are paraphrased once by Qwen
+   with notebook 02's pass and meaning checker version 3 and written to `reports/06_cal_suite_paraphrased.jsonl` and
+   `reports/06_test_suite_paraphrased.jsonl`; both executors read them.
+3. Calibration, per executor: the reader on every candidate and arms D, A4b, M, M_reading and X_all (the planner
+   and policy are not needed for the certificate); M at every rung of the ladder from the cached verdicts
+   (`reports/06_cal_tau_<lane>.csv`), which is what Algorithm 2 reads in notebook 07. Test, per executor: all arms,
+   the decisions and M along the ladder (`reports/06_test_tau_<lane>.csv`), so the test can be read at the
+   certified threshold without another call.
+4. Lanes Qwen then Llama in one session, each skipped when its marker `reports/06_done_<lane>.json` exists.
