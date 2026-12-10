@@ -5,8 +5,8 @@ Units: one request body per family and pair (the two members of a pair share the
 styles that the checker cannot read stay as written (config.KEEP_REPLY_AS_WRITTEN). Attachments and records are never
 rewritten. Each unit gets config.PARAPHRASE_ATTEMPTS sampled rewrites (attempt k has seed 10 x h(unit) + k, so units
 with the same text get different samples); the first, in attempt order, that is non-empty, differs from the original
-and passes the version-2 meaning checker is kept. A unit with no such rewrite keeps its original text, and the
-reasons are reported.
+and passes the meaning checker (config.MEANING_VERSION) is kept. A unit with no such rewrite keeps its original text,
+and the reasons are reported.
 """
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ def select(u: dict, recs: list) -> dict:
         elif len(t) > 3 * len(u["text"]) + 60:
             reasons.append("too long")
         else:
-            ok, diff = M.same_meaning(u["text"], t, u["names"], version=2)
+            ok, diff = M.same_meaning(u["text"], t, u["names"], version=config.MEANING_VERSION)
             if ok:
                 return {"uid": u["uid"], "status": "paraphrased", "text": t, "attempt": k, "reasons": reasons}
             reasons.append("meaning: " + ",".join(diff))

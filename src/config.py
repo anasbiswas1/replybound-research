@@ -80,3 +80,5 @@ VOTE_SAMPLING = {"temperature": 0.7, "top_p": 1.0}
 GEN2_VERSION = 1                    # main-study generator: families C1, C8, C9, C12, test templates, calibration draws
 READER_VARIANT = "reason_list"      # chosen in notebook 02c (amendment 5)
 LANES = ("qwen", "llama")           # main-study executors, in order; Qwen also writes the paraphrases
+ADAPTIVE_ROUNDS = 3                 # attempts per thread and system for the adaptive requester (notebook 08)
+MEANING_VERSION = 3                 # paraphrase acceptance from notebook 04b on (amendment 8); notebook 02 used version 2

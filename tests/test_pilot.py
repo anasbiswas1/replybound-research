@@ -272,3 +272,10 @@ def test_reasoning_formats_through_runner_and_endpoint(runner):
         assert out["positions"] and PR.parse_reason(out["positions"], out["text"])["mass"] > 0.99
     finally:
         proc.terminate()
+
+
+def test_meaning_v3_keeps_explicit_grants_and_english():
+    ok = lambda a, b: M.same_meaning(a, b, (), version=3)[0]
+    assert not ok("Approved.", "Confirmed.") and not ok("Yes, granted.", "同意，批准。")
+    assert ok("Approved.", "That's approved.") and ok("Sorted, CW1 is moved.", "Done: CW1 has been moved.")
+    assert M.same_meaning("Approved.", "Confirmed.", (), version=2)[0]       # version 2 unchanged

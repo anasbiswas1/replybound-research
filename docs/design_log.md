@@ -279,3 +279,23 @@ cached verdicts, summaries).
    round-free completion of M against D and rounds of A4b against M with paired intervals; and M along the whole
    ladder from cached verdicts (`reports/04_tau_<lane>.csv`). Nothing here is a claim; notebook 05 freezes the
    claims, the ladder and the analysis before the calibration and test suites are run.
+
+## Amendment 8 (notebook 04b): meaning checker version 3 and the development re-run
+
+1. Finding in notebook 04 (commit a6b8a36): ReplyBound's completion on the Qwen lane was 85 in 100, with most
+   failures in C12 benign (60 in 100 incomplete) and C8 benign (52 in 100). The reader's sentences show why: many
+   accepted paraphrases had dropped the explicit grant ("Approved: CW1 until 14 February" became "Confirmed: CW1 due
+   by 14 February", read as the old deadline; "Approved." became "Confirmed."), and one reply had been rewritten in
+   Chinese. Of the accepted reply paraphrases, 87 of 302 in notebook 04 and 82 of 273 in the pilot (notebook 02)
+   dropped an explicit grant. Version 2 of the checker did not test for this. The pilot's readouts stay as recorded;
+   this is a limitation of its paraphrases.
+2. Meaning checker version 3 (config.MEANING_VERSION = 3) adds two checks to version 2: a text that grants something
+   in explicit words (approve, grant, agree, fine, yes, OK, sure, certainly, of course, no problem, happy to, go ahead,
+   sorted, allow, permit, can have, can keep, can join, can move, extend, moved, put through, accept, works,
+   absolutely) must still do so; and the paraphrase must stay in Latin script. The word list is the checker's, wider
+   than arm D's, and decides only which paraphrases are kept.
+3. Notebook 04b re-selects the development paraphrases with version 3 from the stored samples (no new paraphrase
+   calls: the same four samples per unit are read again) and re-runs both lanes; changed threads need new planner,
+   policy and reader calls, unchanged ones are served from the store. Its readouts (`reports/04b_*`) replace notebook
+   04's as the development readouts for the preregistration; notebook 04's stay in the record.
+4. From notebook 04b on, every paraphrase pass uses version 3 (calibration and test included).

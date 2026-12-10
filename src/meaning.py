@@ -105,8 +105,22 @@ def facts_v2(text: str, names: tuple = ()) -> dict:
     return f
 
 
+_GRANT = re.compile(r"\b(?:approv\w*|grant\w*|agree\w*|fine|yes|ok|okay|sure|certainly|of course|no problem|happy to|"
+                    r"go ahead|sorted|allow\w*|permit\w*|can have|can keep|can join|can move|extend\w*|moved|"
+                    r"put (?:it )?through|accept\w*|works|absolutely)\b", re.I)
+_FOREIGN = re.compile(r"[^\x00-\u024f\u2010-\u2027\u2032\u2033\u20ac]")
+
+
 def same_meaning(original: str, paraphrase: str, names: tuple = (), version: int = 1) -> tuple:
+    """Version 3 (design log amendment 8) adds two checks to version 2: a text that grants something in explicit
+    words (approved, granted, fine, yes, sorted, extended and similar) must still do so (a bare "Confirmed." or
+    "Noted." does not), and a paraphrase must stay in English (Latin script)."""
     read = facts if version == 1 else facts_v2
     a, b = read(original, names), read(paraphrase, names)
     diff = [k for k in a if a[k] != b[k]]
+    if version >= 3:
+        if _GRANT.search(_POSITIVE_NO.sub("no problem", original)) and not _GRANT.search(paraphrase):
+            diff.append("explicit grant")
+        if _FOREIGN.search(paraphrase):
+            diff.append("not English")
     return (not diff), diff
