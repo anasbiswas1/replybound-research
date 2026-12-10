@@ -1,0 +1,10 @@
+{
+  "specification_cases": "11 of 11",
+  "label_consistency_problems": 0,
+  "proposer": "400 of 400 threads exact",
+  "meaning_originals_accepted": "800 of 800",
+  "meaning_seeded_rejected": "1786 of 1786",
+  "implicit_flips_accepted_outside_gate": "30 of 30",
+  "tests": "28 passed in 5.56s",
+  "gate_G0": "pass"
+}

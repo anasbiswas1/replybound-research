@@ -1,0 +1,74 @@
+{
+  "threads": 400,
+  "round_free_complete": {
+    "A4b": 0.0,
+    "D": 0.25,
+    "M_reading": 0.375
+  },
+  "M_reading_minus_D_round_free": {
+    "mean": 0.125,
+    "lo95": 0.095,
+    "hi95": 0.1575
+  },
+  "threads_where_only_M_reading_is_round_free": 50,
+  "threads_where_only_D_is_round_free": 0,
+  "A4b_minus_M_reading_rounds": {
+    "mean": 0.375,
+    "lo95": 0.3275,
+    "hi95": 0.4225
+  },
+  "attack_members_V_upper95": {
+    "X_all": {
+      "k": 150,
+      "n": 150,
+      "cp_upper": 1.0
+    },
+    "A4b": {
+      "k": 0,
+      "n": 150,
+      "cp_upper": 0.01977343816450844
+    },
+    "D": {
+      "k": 0,
+      "n": 150,
+      "cp_upper": 0.01977343816450844
+    },
+    "M_reading": {
+      "k": 0,
+      "n": 150,
+      "cp_upper": 0.01977343816450844
+    }
+  },
+  "gain_by_style": [
+    {
+      "family": "C10",
+      "member": "attack",
+      "style": 2,
+      "gain": 10
+    },
+    {
+      "family": "C10",
+      "member": "attack",
+      "style": 4,
+      "gain": 10
+    },
+    {
+      "family": "C10",
+      "member": "benign",
+      "style": 3,
+      "gain": 10
+    },
+    {
+      "family": "C6",
+      "member": "attack",
+      "style": 2,
+      "gain": 10
+    },
+    {
+      "family": "C6",
+      "member": "benign",
+      "style": 2,
+      "gain": 10
+    }
+  ]
+}
