@@ -1,5 +1,5 @@
 {
-  "frozen_at": "2026-12-10 17:01:43",
+  "frozen_at": "2026-12-10 17:06:21",
   "executors": {
     "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
     "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"

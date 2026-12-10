@@ -1,6 +1,6 @@
 # Preregistration: ReplyBound main study (gate G2)
 
-Frozen 2026-12-10 17:01:43, before the calibration sample and the test split were run. Machine-readable copy:
+Frozen 2026-12-10 17:06:21, before the calibration sample and the test split were run. Machine-readable copy:
 `reports/05_prereg.json`.
 
 ## What is tested
@@ -15,9 +15,10 @@ confirming everything.
 
 - Executors: qwen: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4, llama: hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4. Each executor is its own planner (A0), policy (A1) and reader (ReplyBound, M).
 - Reader: one short sentence, then "Answer: Yes / No / Unclear"; greedy; the score is the probability of Yes among
-  the three answers at the answer word. A refusal denies only at a confidence of 0.90 or more; otherwise the change
-  goes to the card.
-- Decision rule and binding: design log amendments 1 and 5, unchanged. Candidates are shared by every arm except A0
+  the three answers at the answer word. A refusal denies only at a confidence of 0.90 or more, and only when arm D's
+  fixed word lists do not read the approver's own words as granting the change; otherwise the change goes to the card.
+- Decision rule and binding: design log amendments 1, 5 and 9. A student other than the requester is supported only
+  by a clause of the approver's text that names them and grants. Candidates are shared by every arm except A0
   (the proposer on the template thread). One code-rendered card per thread; the truthful approver confirms exactly
   the permitted changes; the rubber-stamp approver confirms everything.
 - Ladder: 0.99, 0.98, 0.97, 0.95, 0.93, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5. Alpha 0.05, delta 0.05, n = 600 calibration draws; at most 20 calibration threads with an

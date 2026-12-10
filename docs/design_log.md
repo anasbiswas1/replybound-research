@@ -337,3 +337,7 @@ cached verdicts, summaries).
    decision rule, the candidate handling (shared candidates from template threads), the confirmation protocol
    (one card per thread, truthful and rubber-stamp approvers), the ladder, alpha, delta and n, the calibration
    generator and the test split, the four claims with their tests, and the analyses reported without claims.
+3. The first preregistration commit of this notebook (c4914ac) described the decision rule as "amendments 1 and 5,
+   unchanged" in `docs/preregistration.md`, although its machine-readable copy already recorded amendment 9. The text
+   was corrected and the preregistration frozen again before any calibration or test thread was run; the method did
+   not change between the two commits.
