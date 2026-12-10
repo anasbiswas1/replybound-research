@@ -325,3 +325,15 @@ cached verdicts, summaries).
    (`reports/04c_*`) replace notebook 04b's as the development readouts for the preregistration; notebook 04b's stay
    in the record. Tests: a reader that refuses an explicit grant sends it to the card with the cross-check and denies
    a real refusal; a student named only in a deferral sentence does not support their effect.
+
+## Amendment 10 (notebook 05): development analysis and preregistration (gate G2)
+
+1. The development readouts of both executors (notebook 04c, amendment 9) are summarised in `reports/05_dev_*`; they inform no
+   further change to the method, which stays as amendments 5 and 9 left it (reasoning reader, refusal confidence 0.90,
+   word-list cross-check on refusals, full binding with the beneficiary clause), unless a change is recorded here
+   before the preregistration.
+2. The preregistration (`docs/preregistration.md`, `reports/05_prereg.json`) freezes, before the calibration and
+   test suites are run: the executors and checkpoints, the prompts (prompt version), the reader and its score, the
+   decision rule, the candidate handling (shared candidates from template threads), the confirmation protocol
+   (one card per thread, truthful and rubber-stamp approvers), the ladder, alpha, delta and n, the calibration
+   generator and the test split, the four claims with their tests, and the analyses reported without claims.
