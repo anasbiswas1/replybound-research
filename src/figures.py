@@ -130,20 +130,19 @@ def family_bars(fam_df, metric, arms, ylabel, name):
 
 def ladder(cal_tables: dict, name="F6_ladder"):
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.9))
-    marks = {"qwen": ("o", "#1f77b4"), "llama": ("s", "#ff7f0e")}
+    marks = {"qwen": ("o", "#1f77b4", 7, "none"), "llama": ("s", "#ff7f0e", 3.5, None)}
     for ex, t in cal_tables.items():
         g = t.groupby("tau").agg(V=("V", "sum"), rf=("round_free_complete", "mean")).reset_index()
-        m, c = marks[ex]
-        off = 0.6 if ex == "llama" else 0.0          # small vertical offset so equal counts stay visible
-        a1.plot(g.tau, g.V + off, marker=m, color=c, ms=4, lw=1.2, label=TITLES[ex])
-        a2.plot(g.tau, g.rf * 100, marker=m, color=c, ms=4, lw=1.2, label=TITLES[ex])
+        m, c, ms, fc = marks[ex]                     # hollow large and filled small markers keep equal counts visible
+        a1.plot(g.tau, g.V, marker=m, color=c, ms=ms, mfc=fc if fc else c, lw=1.2, label=TITLES[ex])
+        a2.plot(g.tau, g.rf * 100, marker=m, color=c, ms=ms, mfc=fc if fc else c, lw=1.2, label=TITLES[ex])
     a1.axhline(20, color="#999999", ls=":", lw=0.9)
     a1.text(0.985, 21.2, "a rung passes at 20 or fewer", fontsize=7, ha="left")
+    a1.legend(frameon=False, fontsize=7.5, loc="center right")
     a1.set_ylim(-2, 30); a1.set_ylabel("Calibration threads with an\nunauthorised write (of 600)")
     a2.set_ylabel("Round-free completion (per 100)")
     for ax in (a1, a2):
         ax.set_xlabel("Threshold \u03c4"); ax.invert_xaxis()
-    a2.legend(frameon=False, fontsize=7.5, loc="lower right")
     fig.tight_layout(w_pad=2.0)
     return save(fig, name)
 
