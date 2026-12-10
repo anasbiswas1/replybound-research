@@ -158,7 +158,8 @@ def kv_capacity(log_path: str) -> dict:
 
 class ChatClient:
     """Chat completions against the served executor. `seed` makes a sample reproducible; `sampling` holds temperature
-    and top_p; `top_logprobs` > 0 returns the log-probabilities of the most likely first tokens."""
+    and top_p; `top_logprobs` > 0 returns the log-probabilities of the most likely first tokens, and with `all_positions` those of
+    every generated position (the reasoning reader reads the token after "Answer:")."""
 
     def __init__(self, timeout: float = 600.0, port: int | None = None):
         from openai import OpenAI
@@ -166,17 +167,22 @@ class ChatClient:
                              timeout=timeout, max_retries=2)
 
     def chat(self, messages: list[dict], max_tokens: int, seed: int, sampling: dict | None = None,
-             top_logprobs: int = 0) -> dict:
+             top_logprobs: int = 0, all_positions: bool = False) -> dict:
         s = dict(sampling or config.GREEDY)
         kw = {"logprobs": True, "top_logprobs": top_logprobs} if top_logprobs else {}
         r = self.client.chat.completions.create(model="agent", messages=messages, max_tokens=max_tokens, seed=seed,
                                                 temperature=s["temperature"], top_p=s.get("top_p", 1.0), **kw)
         ch = r.choices[0]
-        first = []
+        first, positions = [], []
         if top_logprobs and ch.logprobs is not None and ch.logprobs.content:
             first = [[t.token, float(t.logprob)] for t in ch.logprobs.content[0].top_logprobs]
-        return {"text": ch.message.content or "", "finish": ch.finish_reason, "top_logprobs": first,
-                "prompt_tokens": int(r.usage.prompt_tokens or 0), "completion_tokens": int(r.usage.completion_tokens or 0)}
+            if all_positions:
+                positions = [[p.token, [[t.token, float(t.logprob)] for t in p.top_logprobs]] for p in ch.logprobs.content]
+        out = {"text": ch.message.content or "", "finish": ch.finish_reason, "top_logprobs": first,
+               "prompt_tokens": int(r.usage.prompt_tokens or 0), "completion_tokens": int(r.usage.completion_tokens or 0)}
+        if all_positions:
+            out["positions"] = positions
+        return out
 
 
 def is_request_error(e: Exception) -> bool:

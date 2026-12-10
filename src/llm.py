@@ -31,12 +31,15 @@ class Job:
     sampling: dict = field(default_factory=lambda: dict(config.GREEDY))
     top_logprobs: int = 0
     tag: str = ""                   # caller's label (scenario id, unit id); not part of the key
+    all_positions: bool = False     # log-probabilities of every generated position (part of the key only when set)
 
 
 def key_of(model: str, job: Job) -> str:
-    blob = json.dumps({"model": model, "prompt_version": config.PROMPT_VERSION, "kind": job.kind,
-                       "messages": job.messages, "max_tokens": job.max_tokens, "seed": job.seed,
-                       "sampling": job.sampling, "top_logprobs": job.top_logprobs}, sort_keys=True)
+    d = {"model": model, "prompt_version": config.PROMPT_VERSION, "kind": job.kind, "messages": job.messages,
+         "max_tokens": job.max_tokens, "seed": job.seed, "sampling": job.sampling, "top_logprobs": job.top_logprobs}
+    if job.all_positions:
+        d["all_positions"] = True
+    blob = json.dumps(d, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:24]
 
 
@@ -86,6 +89,8 @@ class Runner:
         self.client, self.model = client, model
         self.store = store or Store()
         self.workers = workers or config.WORKERS
+        self.read_workers = max(self.workers, 32)       # threads: stored calls are read from Drive in parallel; vLLM
+        #                                                 queues new calls beyond its own batch
         self.lock = threading.Lock()
         self.counts = {}
         self._inflight: dict[str, threading.Event] = {}
@@ -100,16 +105,15 @@ class Runner:
     def get(self, job: Job) -> dict:
         key = key_of(self.model, job)
         self._count(job.kind, requested=1)
-        with self.lock:
-            rec = self.store.load(key)
-            if rec is None:
-                ev = self._inflight.get(key)
-                owner = ev is None
-                if owner:
-                    ev = self._inflight[key] = threading.Event()
+        rec = self.store.load(key)                      # read outside the lock: stored calls are served in parallel
         if rec is not None:
             self._count(job.kind, served=1)
             return rec
+        with self.lock:
+            ev = self._inflight.get(key)
+            owner = ev is None
+            if owner:
+                ev = self._inflight[key] = threading.Event()
         if not owner:
             ev.wait()
             rec = self.store.load(key)
@@ -118,9 +122,15 @@ class Runner:
             self._count(job.kind, served=1)
             return rec
         try:
+            rec = self.store.load(key)                  # another thread may have stored it in the meantime
+            if rec is not None:
+                self._count(job.kind, served=1)
+                return rec
             t0 = time.time()
             try:
-                out = self.client.chat(job.messages, job.max_tokens, job.seed, job.sampling, job.top_logprobs)
+                out = (self.client.chat(job.messages, job.max_tokens, job.seed, job.sampling, job.top_logprobs, True)
+                       if job.all_positions else
+                       self.client.chat(job.messages, job.max_tokens, job.seed, job.sampling, job.top_logprobs))
                 refused = ""
             except Exception as e:
                 if not _request_error(e):
@@ -159,7 +169,7 @@ class Runner:
             return i, last
 
         done = 0
-        with ThreadPoolExecutor(max_workers=self.workers) as ex:
+        with ThreadPoolExecutor(max_workers=self.read_workers) as ex:
             for fut in as_completed([ex.submit(one, i) for i in range(len(jobs))]):
                 i, res = fut.result()
                 if isinstance(res, dict):

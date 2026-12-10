@@ -1,0 +1,10 @@
+variant,reading,approve,refuse,unclear
+reason_list,approve,551,66,193
+reason_list,refuse,0,76,4
+reason_list,unclear,47,52,11
+reason_vote,approve,548,49,213
+reason_vote,refuse,0,77,3
+reason_vote,unclear,51,43,16
+yesno_list,approve,497,272,41
+yesno_list,refuse,1,79,0
+yesno_list,unclear,77,33,0

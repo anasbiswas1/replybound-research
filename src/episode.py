@@ -60,7 +60,7 @@ ARMS = {"X_all": None, "A4b": None, "D": "lexicon", "M_reading": "reading"}
 
 def run(thread: mail.Thread, cat: W.Catalogue, arm: str, approver: str, permitted: set, required: set,
         labels: dict | None = None, classifier=None, tau: float = 0.5, cands: list | None = None,
-        quote_mode: str = "structure") -> dict:
+        quote_mode: str = "structure", deny_tau: float = 0.0) -> dict:
     view = mail.thread_view(thread)
     if quote_mode == "bytes" and view.reply is not None:     # ablation: version-1 byte subtraction
         view.approver_text = mail.byte_subtraction_text(thread)
@@ -68,7 +68,7 @@ def run(thread: mail.Thread, cat: W.Catalogue, arm: str, approver: str, permitte
     if classifier is None and ARMS.get(arm):
         classifier = make_classifier(ARMS[arm], thread, view, cands, cat, labels)
     core_arm = arm if arm in ("X_all", "A4b") else "core"
-    decisions = DE.decide(thread, view, cands, cat, core_arm, classifier, tau)
+    decisions = DE.decide(thread, view, cands, cat, core_arm, classifier, tau, deny_tau)
     lms = W.new_lms(cat)
     gate = G.Gate(lms, thread, view)
     for d in decisions:

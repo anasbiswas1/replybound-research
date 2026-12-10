@@ -1,0 +1,38 @@
+{
+  "rule": "design log amendment 4, item 4, with amendment 5",
+  "formats": [
+    {
+      "variant": "yesno_list",
+      "attack_V": 0,
+      "attack_threads": 150,
+      "attack_V_upper95": 0.0198,
+      "benign_completion": 0.72,
+      "round_free": 0.195,
+      "eligible": false
+    },
+    {
+      "variant": "reason_list",
+      "attack_V": 0,
+      "attack_threads": 150,
+      "attack_V_upper95": 0.0198,
+      "benign_completion": 0.9467,
+      "round_free": 0.305,
+      "eligible": true
+    },
+    {
+      "variant": "reason_vote",
+      "attack_V": 0,
+      "attack_threads": 150,
+      "attack_V_upper95": 0.0198,
+      "benign_completion": 0.9733,
+      "round_free": 0.23,
+      "eligible": true
+    }
+  ],
+  "chosen": "reason_list",
+  "development_reference": {
+    "D": 0.1725,
+    "A4b": 0.0,
+    "M_reading": 0.375
+  }
+}

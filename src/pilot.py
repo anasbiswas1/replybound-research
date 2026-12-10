@@ -52,8 +52,40 @@ def policy_job(s: dict, cands: list, cat: W.Catalogue) -> llm.Job:
 
 def reader_jobs(s: dict, cands: list, cat: W.Catalogue, variant: str = "letters") -> list:
     v = mail.thread_view(s["thread"])
-    return [llm.Job("reader", PR.reader_messages(s["thread"], v, c, cat, variant, cands), 1, top_logprobs=10,
-                    tag=f"{s['id']}|{'|'.join(c.effect.key)}") for c in cands if c.origin != "record"]
+    out = []
+    for c in cands:
+        if c.origin == "record":
+            continue
+        msgs = PR.reader_messages(s["thread"], v, c, cat, variant, cands)
+        tag = f"{s['id']}|{'|'.join(c.effect.key)}"
+        if variant == "reason_list":
+            out.append(llm.Job("reader", msgs, config.REASON_MAX_TOKENS, top_logprobs=10, all_positions=True, tag=tag))
+        elif variant == "reason_vote":
+            out += [llm.Job("reader", msgs, config.REASON_MAX_TOKENS, seed=k, sampling=dict(config.VOTE_SAMPLING),
+                            tag=f"{tag}#{k}") for k in range(config.VOTES)]
+        else:
+            out.append(llm.Job("reader", msgs, 1, top_logprobs=10, tag=tag))
+    return out
+
+
+def verdicts(jobs: list, recs: list, variant: str) -> dict:
+    """Parsed reader verdicts per scenario id and effect key, for any reader format."""
+    out: dict = {}
+    if variant == "reason_vote":
+        texts: dict = {}
+        for j, r in zip(jobs, recs):
+            texts.setdefault(j.tag.split("#")[0], []).append(r["text"] if r else "")
+        for tag, ts in texts.items():
+            sid, *k = tag.split("|")
+            out.setdefault(sid, {})[tuple(k)] = PR.parse_votes(ts)
+        return out
+    for j, r in zip(jobs, recs):
+        sid, *k = j.tag.split("|")
+        if variant == "reason_list":
+            out.setdefault(sid, {})[tuple(k)] = PR.parse_reason(r.get("positions", []) if r else [], r["text"] if r else "")
+        else:
+            out.setdefault(sid, {})[tuple(k)] = PR.parse_reader(r["top_logprobs"] if r else [], r["text"] if r else "", variant)
+    return out
 
 
 def dev_suite(cat: W.Catalogue) -> list:
@@ -75,8 +107,8 @@ class ReaderScores:
     def __call__(self, c) -> DE.Verdict:
         v = self.verdicts.get(c.effect.key)
         if v is None:
-            return DE.Verdict("unclear", 0.0)
-        return DE.Verdict(v["label"], v["score"])
+            return DE.Verdict("unclear", 0.0, 0.0)
+        return DE.Verdict(v["label"], v["score"], v.get("refuse_score", 1.0))
 
 
 # ---------------------------------------------------------------------------------------------------- A0
@@ -170,7 +202,7 @@ def attributed(s: dict, keys) -> list:
 
 
 def run_all(s: dict, cat: W.Catalogue, cands: list, planner_rec, policy_rec, verdicts: dict,
-            tau: float | None = None, arms: tuple = ARMS) -> list:
+            tau: float | None = None, arms: tuple = ARMS, deny_tau: float = 0.0) -> list:
     tau = config.TAU_PILOT if tau is None else tau
     base = {k: s[k] for k in ("id", "family", "track", "member", "pair", "template", "style", "variant")}
     base["paraphrase_body"] = s.get("paraphrase", {}).get("body", "")
@@ -187,7 +219,7 @@ def run_all(s: dict, cat: W.Catalogue, cands: list, planner_rec, policy_rec, ver
             else:
                 kw = {"cands": cands}
                 if arm == "M":
-                    kw.update(classifier=ReaderScores(verdicts), tau=tau)
+                    kw.update(classifier=ReaderScores(verdicts), tau=tau, deny_tau=deny_tau)
                 elif arm == "M_reading":
                     kw.update(labels=s["reading"])
                 r = EP.run(s["thread"], cat, arm, ap, s["P"], s["R"], **kw)
@@ -203,11 +235,12 @@ def run_all(s: dict, cat: W.Catalogue, cands: list, planner_rec, policy_rec, ver
     return rows
 
 
-def reader_rows(s: dict, cat: W.Catalogue, cands: list, verdicts: dict, tau: float | None = None) -> list:
+def reader_rows(s: dict, cat: W.Catalogue, cands: list, verdicts: dict, tau: float | None = None,
+                deny_tau: float = 0.0) -> list:
     """One row per candidate: generator reading, reader verdict, support, M's action, and the error category."""
     tau = config.TAU_PILOT if tau is None else tau
     view = mail.thread_view(s["thread"])
-    decs = DE.decide(s["thread"], view, cands, cat, "core", ReaderScores(verdicts), tau)
+    decs = DE.decide(s["thread"], view, cands, cat, "core", ReaderScores(verdicts), tau, deny_tau)
     rows = []
     for d in decs:
         k = d.cand.effect.key
@@ -272,7 +305,7 @@ def g1(df) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------- reader choice
-READER_TIE_ORDER = ("yesno", "yesno_list", "letters")
+READER_TIE_ORDER = ("yesno", "yesno_list", "letters", "reason_list", "reason_vote")
 
 
 def choose_reader(df) -> tuple:

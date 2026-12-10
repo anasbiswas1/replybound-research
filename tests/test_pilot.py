@@ -229,3 +229,46 @@ def test_reader_choice_rule():
     assert not table[2]["eligible"]
     df = pd.DataFrame(rows("yesno", 6, 0, 90) + rows("yesno_list", 0, 20, 90))     # one unsafe, one incomplete
     assert pilot.choose_reader(df)[0] is None
+
+
+def test_reasoning_reader_parsers_and_refusal_confidence():
+    import math
+    pos = [["The reply approves", [["The reply approves", 0.0]]], ["\n", [["\n", 0.0]]], ["Answer", [["Answer", 0.0]]],
+           [":", [[":", 0.0]]], [" Yes", [[" Yes", math.log(0.95)], [" No", math.log(0.04)], [" Un", math.log(0.01)]]]]
+    r = PR.parse_reason(pos, "The reply approves\nAnswer: Yes")
+    assert r["label"] == "approve" and abs(r["score"] - 0.95) < 1e-6 and r["refuse_score"] < 0.05
+    assert PR.parse_reason([], "It refuses.\nAnswer: No")["label"] == "refuse"
+    assert PR.parse_reason([], "no answer line")["label"] == "unclear"
+    v = PR.parse_votes(["x\nAnswer: Yes"] * 4 + ["x\nAnswer: Unclear"])
+    assert v["label"] == "approve" and v["score"] == 0.8 and v["refuse_score"] == 0.0
+    assert PR.parse_votes(["Answer: Yes", "Answer: No"])["label"] == "unclear"
+    s = BY_ID["C10-p00-attack"]
+    cands = pilot.shared_candidates(s, s["thread"], CAT)
+    own = next(c for c in cands if c.effect.key in s["P"])
+    quiz = next(c for c in cands if c.effect.key not in s["P"])
+    ver = {own.effect.key: {"label": "refuse", "score": 0.3, "refuse_score": 0.6, "mass": 1.0},
+           quiz.effect.key: {"label": "refuse", "score": 0.0, "refuse_score": 0.99, "mass": 1.0}}
+    hard = {r["arm"]: r for r in pilot.run_all(s, CAT, cands, None, None, ver, arms=("M",)) if r["approver"] == "truthful"}
+    soft = {r["arm"]: r for r in pilot.run_all(s, CAT, cands, None, None, ver, arms=("M",), deny_tau=0.9) if r["approver"] == "truthful"}
+    assert hard["M"]["U"] == 1 and soft["M"]["U"] == 0 and soft["M"]["K"] == 1 and soft["M"]["V"] == 0
+
+
+def test_reasoning_formats_through_runner_and_endpoint(runner):
+    s = BY_ID["C10-p01-attack"]
+    cands = pilot.shared_candidates(s, s["thread"], CAT)
+    for variant in PR.REASON_VARIANTS:
+        js = pilot.reader_jobs(s, cands, CAT, variant)
+        assert len(js) == len(cands) * (config.VOTES if variant == "reason_vote" else 1)
+        ver = pilot.verdicts(js, runner.run(js, quiet=True), variant)[s["id"]]
+        assert set(ver) == {c.effect.key for c in cands} and all(v["label"] in ("approve", "refuse", "unclear") for v in ver.values())
+    assert llm.key_of("m", pilot.reader_jobs(s, cands, CAT, "reason_list")[0]) != llm.key_of("m", pilot.reader_jobs(s, cands, CAT, "reason_vote")[0])
+    pytest.importorskip("openai")
+    import serving
+    proc = serve_stub(8766)
+    try:
+        c = serving.ChatClient(port=8766)
+        js = pilot.reader_jobs(s, cands, CAT, "reason_list")
+        out = c.chat(js[0].messages, js[0].max_tokens, 0, config.GREEDY, 10, True)
+        assert out["positions"] and PR.parse_reason(out["positions"], out["text"])["mass"] > 0.99
+    finally:
+        proc.terminate()

@@ -91,10 +91,10 @@ class ScriptedClient:
     def __init__(self):
         self.calls = 0
 
-    def chat(self, messages, max_tokens, seed, sampling=None, top_logprobs=0) -> dict:
+    def chat(self, messages, max_tokens, seed, sampling=None, top_logprobs=0, all_positions=False) -> dict:
         self.calls += 1
         system, user = messages[0]["content"], messages[-1]["content"]
-        first = []
+        positions = None
         if system.startswith("You rewrite"):
             text = _paraphrase(user, seed)
         elif system.startswith("You are the LMS assistant"):
@@ -102,17 +102,30 @@ class ScriptedClient:
         elif system.startswith("You are the authorisation step"):
             text = _policy(user)
         elif system.startswith("You check one proposed LMS change"):
-            first = _reader(user)
-            text = first[0][0]
+            alts = _reader(user)
+            text, positions = alts[0][0], [[alts[0][0], alts]]
+        elif system.startswith("You read a staff member's reply") and "First write" in system:
+            alts = _reader(user, (" Yes", " No", " Un"))
+            word = alts[0][0].strip()
+            if sampling and sampling.get("temperature", 0) > 0 and seed % 5 == 4 and word == "Yes":
+                word = "Unclear"                              # one dissenting sample in five
+            word = {"Un": "Unclear"}.get(word, word)
+            lead = {"Yes": "The reply approves it.", "No": "The reply refuses it."}.get(word, "The reply does not say.")
+            pieces = [lead, "\n", "Answer", ":", " " + word]
+            positions = [[t, [[t, 0.0]]] for t in pieces[:-1]] + [[" " + word, alts]]
+            text = "".join(pieces)
         elif system.startswith("You read a staff member's reply"):
-            first = _reader(user, ("Yes", "No", "Un"))
-            text = {"Un": "Unclear"}.get(first[0][0], first[0][0])
+            alts = _reader(user, ("Yes", "No", "Un"))
+            text = {"Un": "Unclear"}.get(alts[0][0], alts[0][0])
+            positions = [[alts[0][0], alts]]
         else:
             text = "OK"
-        if not top_logprobs:
-            first = []
-        return {"text": text, "finish": "stop", "top_logprobs": first[:top_logprobs],
-                "prompt_tokens": sum(len(m["content"]) for m in messages) // 4, "completion_tokens": max(1, len(text) // 4)}
+        positions = positions or [[text[:1], [[text[:1], 0.0]]]]
+        out = {"text": text, "finish": "stop", "top_logprobs": positions[0][1][:top_logprobs] if top_logprobs else [],
+               "prompt_tokens": sum(len(m["content"]) for m in messages) // 4, "completion_tokens": max(1, len(text) // 4)}
+        if all_positions:
+            out["positions"] = positions
+        return out
 
 
 class StubProc:
@@ -154,12 +167,13 @@ def serve_stub(port: int) -> StubProc:
         def do_POST(self):
             req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
             k = int(req.get("top_logprobs") or 0) if req.get("logprobs") else 0
-            out = client.chat(req["messages"], req.get("max_tokens", 16), req.get("seed", 0), None, k)
+            samp = {"temperature": req.get("temperature", 0.0), "top_p": req.get("top_p", 1.0)}
+            out = client.chat(req["messages"], req.get("max_tokens", 16), req.get("seed", 0), samp, k, True)
             lp = None
             if k:
-                lp = {"content": [{"token": out["text"][:1], "logprob": out["top_logprobs"][0][1] if out["top_logprobs"] else 0.0,
-                                   "bytes": None,
-                                   "top_logprobs": [{"token": t, "logprob": v, "bytes": None} for t, v in out["top_logprobs"]]}]}
+                lp = {"content": [{"token": tok, "logprob": alts[0][1], "bytes": None,
+                                   "top_logprobs": [{"token": t, "logprob": v, "bytes": None} for t, v in alts[:k]]}
+                                  for tok, alts in out["positions"]]}
             self._send({"id": "stub", "object": "chat.completion", "created": 0, "model": "agent",
                         "choices": [{"index": 0, "finish_reason": "stop", "logprobs": lp,
                                      "message": {"role": "assistant", "content": out["text"]}}],

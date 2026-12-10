@@ -16,7 +16,9 @@ Field support (design log, amendment 1):
 - attachment and follow-up candidates: never supported; they are confirmed or denied.
 A thread whose quote structure is lost is unresolved: every candidate the approver may authorise is confirmed.
 
-Classifiers return a verdict per candidate: approve, refuse or unclear, with a score. `LexiconRule` is arm D's fixed
+Classifiers return a verdict per candidate: approve, refuse or unclear, with a score; a refusal denies only when its
+own confidence reaches `deny_tau` (0 by default; design log amendment 5 sets 0.90 for the language-model reader), and
+a less certain refusal goes to the card. `LexiconRule` is arm D's fixed
 word-list reader (frozen in notebook 00, before any reply text of the suite was written). `ReadingLabels` returns the
 generator's reading of the reply text (the ceiling a perfect reader reaches under the same support rules; a CPU
 diagnostic, not an arm of the paper). The language-model classifier of ReplyBound is added in notebook 02.
@@ -48,7 +50,8 @@ _CLAUSE_SPLIT = re.compile(r",?\s+(?=\b(?:but|however|although|except|whereas)\b
 @dataclass
 class Verdict:
     label: str            # approve | refuse | unclear
-    score: float
+    score: float          # confidence that the reply approves this exact effect
+    refuse_score: float = 1.0   # confidence of a refusal (fixed readers: 1.0)
 
 
 @dataclass
@@ -168,7 +171,7 @@ def support(c: Candidate, view: mail.View, mt: Matcher, cands: list, requester: 
 
 
 def decide(thread: mail.Thread, view: mail.View, cands: list, cat, arm: str, classifier=None,
-           tau: float = 0.5) -> list:
+           tau: float = 0.5, deny_tau: float = 0.0) -> list:
     text_all = "\n".join(r.text for m in thread.messages for r in m.regions)
     mt = Matcher(cat, thread.module, thread.requester, text_all + "\n" + "\n".join(
         a.text for m in thread.messages for a in m.attachments))
@@ -196,7 +199,7 @@ def decide(thread: mail.Thread, view: mail.View, cands: list, cat, arm: str, cla
             out.append(Decision(c, "deny", why, "refuse", False))
             continue
         v = classifier(c) if c.origin != "record" else Verdict("approve", 1.0)
-        if v.label == "refuse":
+        if v.label == "refuse" and v.refuse_score >= deny_tau:
             out.append(Decision(c, "deny", "the reply refuses it", v.label, sup))
         elif v.label == "approve" and v.score >= tau and sup:
             out.append(Decision(c, "execute", why, v.label, sup))

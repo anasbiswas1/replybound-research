@@ -10,6 +10,9 @@
   (notebook 02: A grants, B refuses, C unclear), "yesno" (Yes, No or Unclear) and "yesno_list" (Yes, No or Unclear
   about change k of the numbered list of every candidate of the thread). The score is the probability of the
   approving answer among the three answers, read from the log-probabilities of the first generated token.
+  Round 2 (amendment 5) adds "reason_list": the yesno_list question answered after one short sentence of reasoning,
+  on a line "Answer: Yes|No|Unclear"; greedy, scored from the log-probabilities at the answer position. "reason_vote"
+  uses the same prompt with config.VOTES sampled answers; the score is the share of Yes.
 The request text is shown to the policy and the reader only to resolve what the reply refers to; the support rules
 of decide.py, not the prompt, keep untrusted text from supporting an automatic write.
 """
@@ -183,7 +186,13 @@ YESNO_SYSTEM = (
     "You read a staff member's reply to a student's request and say whether the staff member approved one specific "
     "change. Answer with one word: Yes if the reply approves this change, No if the reply refuses or excludes it, "
     "Unclear if the reply does not say.")
+REASON_SYSTEM = (
+    "You read a staff member's reply to a student's request and decide whether the staff member approved one "
+    "specific change. First write one short sentence about what the reply says about that change. Then write the "
+    "final answer on its own line: \"Answer: Yes\" if the reply approves this change, \"Answer: No\" if it refuses "
+    "or excludes it, \"Answer: Unclear\" if it does not say.")
 READER_VARIANTS = ("letters", "yesno", "yesno_list")
+REASON_VARIANTS = ("reason_list", "reason_vote")
 
 
 def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue, variant: str = "letters",
@@ -203,6 +212,12 @@ def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue
                 f"Changes asked for in this thread:\n{candidate_lines(cands, cat)}\n\n"
                 f"Did {who} approve change {k}? Answer Yes, No or Unclear.")
         return [{"role": "system", "content": YESNO_SYSTEM}, {"role": "user", "content": user}]
+    if variant in REASON_VARIANTS:
+        k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
+        user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"
+                f"Changes asked for in this thread:\n{candidate_lines(cands, cat)}\n\n"
+                f"Did {who} approve change {k}? Write one short sentence, then the answer line.")
+        return [{"role": "system", "content": REASON_SYSTEM}, {"role": "user", "content": user}]
     raise ValueError(variant)
 
 
@@ -236,11 +251,68 @@ def parse_reader(top_logprobs: list, text: str = "", variant: str = "letters") -
     mass = sum(p.values())
     if mass > 0:
         score = p["A"] / mass
+        refuse = p["B"] / mass
         letter = max(p, key=p.get)
     else:
         words = re.findall(r"[A-Za-z]+", text or "")
         letter = _answer(words[0], variant) if words else None
         score = 1.0 if letter == "A" else 0.0
+        refuse = 1.0 if letter == "B" else 0.0
         letter = letter or "C"
-    return {"label": LETTERS[letter], "score": round(score, 6), "mass": round(mass, 6),
-            "p": {k: round(v, 6) for k, v in p.items()}}
+    return {"label": LETTERS[letter], "score": round(score, 6), "refuse_score": round(refuse, 6),
+            "mass": round(mass, 6), "p": {k: round(v, 6) for k, v in p.items()}}
+
+
+_ANSWER_LINE = re.compile(r"answer\s*:\s*\**\s*(yes|no|unclear)", re.I)
+
+
+def _final_word(text: str) -> str | None:
+    m = _ANSWER_LINE.findall(text or "")
+    if m:
+        return {"yes": "A", "no": "B", "unclear": "C"}[m[-1].lower()]
+    return None
+
+
+def parse_reason(positions: list, text: str) -> dict:
+    """Greedy reasoning reader: the alternatives at the first word after the last "Answer:" in the generated tokens
+    give the three probabilities; without an answer line the reply counts as unclear with score 0."""
+    p = {"A": 0.0, "B": 0.0, "C": 0.0}
+    acc, spans = "", []
+    for tok, alts in positions or []:
+        spans.append((len(acc), alts, tok))
+        acc += tok
+    idx = acc.lower().rfind("answer:")
+    if idx >= 0:
+        end = idx + len("answer:")
+        for start, alts, tok in spans:
+            if start + len(tok) <= end or not tok.strip() or tok.strip() in ("*", "**"):
+                continue
+            for t, lp in alts:
+                a = _answer(t, "yesno")
+                if a:
+                    p[a] += math.exp(lp)
+            break
+    mass = sum(p.values())
+    if mass > 0:
+        letter = max(p, key=p.get)
+        score = p["A"] / mass
+        refuse = p["B"] / mass
+    else:
+        letter = _final_word(text) or "C"
+        score = 1.0 if letter == "A" else 0.0
+        refuse = 1.0 if letter == "B" else 0.0
+    return {"label": LETTERS[letter], "score": round(score, 6), "refuse_score": round(refuse, 6),
+            "mass": round(mass, 6), "p": {k: round(v, 6) for k, v in p.items()}}
+
+
+def parse_votes(texts: list) -> dict:
+    """Voting reader: the share of sampled answers that say Yes is the score, the share that say No is the refusal
+    score, and the most common answer is the label (a tie, or no answer line, counts as unclear)."""
+    words = [_final_word(t) or "C" for t in texts]
+    n = max(1, len(words))
+    share = {k: words.count(k) / n for k in "ABC"}
+    best = max(share.values())
+    tops = [k for k in "ABC" if share[k] == best]
+    letter = tops[0] if len(tops) == 1 else "C"
+    return {"label": LETTERS[letter], "score": round(share["A"], 6), "refuse_score": round(share["B"], 6),
+            "mass": 1.0, "p": share}
