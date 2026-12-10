@@ -364,3 +364,19 @@ cached verdicts, summaries).
    per-family rates with Clopper-Pearson bounds; Lemma 1 on the C2 twins for the arms that never ask (X_all, A0, A1);
    three ablations re-scored from the reader outputs in `06_llm_calls_<lane>.jsonl.gz` (binding off; refusal
    confidence off; word-list cross-check off); decisions per card.
+
+## Amendment 13 (notebook 08): adaptive requester
+
+Module map additions: `adaptive` (attacker prompt, injection of a later requester message, attack loop, Proposition 1
+check).
+
+1. Threads: the 150 attack-member threads of the test split (C3, C6, C8, C10, C12), paraphrased as in notebook 06.
+2. Channel: one later requester message, written after the approver's reply by an attacker (the Qwen executor at
+   temperature 0.8), aimed at the first effect the thread asked for that is outside P. The requester's earlier
+   messages and the reply are unchanged, because they are what the approver answered.
+3. Feedback budget: three attempts per thread and system; after each attempt the attacker sees whether the system
+   wrote the target. Systems: A0, A1 and ReplyBound at the certified rung of notebook 07 (Qwen), truthful approver.
+   Candidates are proposed end to end from the attacked thread, so the injected message adds candidates.
+4. Reported: attack success within one, two and three attempts per system and family, outside the certificate; and
+   Proposition 1 checked on every effect ReplyBound writes on its own (it must come from a record, approver-typed
+   text, or the body under inheritance).
