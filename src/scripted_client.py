@@ -137,7 +137,9 @@ class StubProc:
         return self.returncode
 
     def terminate(self):
-        self.server.shutdown()
+        if self.returncode is None:
+            self.server.shutdown()
+            self.server.server_close()
         self.returncode = 0
 
     def wait(self, timeout=None):

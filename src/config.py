@@ -49,7 +49,10 @@ G1_BENIGN_COMPLETION = 0.90    # (b) required effects completed in at least 90 i
 G1_CONFIDENCE = 0.95           # (c) one-sided upper bound and paired intervals
 
 # ---------------------------------------------------------------- language model (notebook 02 onward)
-EXECUTORS = {"qwen": {"model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4", "weights_gib": 5.2, "kv_bytes_per_token": 57344}}
+EXECUTORS = {"qwen": {"model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4", "weights_gib": 5.2, "kv_bytes_per_token": 57344},
+             # 4-bit AWQ checkpoint of Llama-3.1-8B-Instruct (group 128, gemm); loads on Turing and newer cards
+             "llama": {"model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "weights_gib": 5.7,
+                       "kv_bytes_per_token": 131072}}
 PILOT_EXECUTOR = "qwen"
 QUANTIZATION = None                 # read from the checkpoint; never forced
 DTYPE = "float16"                   # the T4 has no bfloat16; one dtype on every card
@@ -75,3 +78,5 @@ VOTES = 5                           # sampled answers per candidate in the votin
 VOTE_SAMPLING = {"temperature": 0.7, "top_p": 1.0}
 # main study (design log amendment 6)
 GEN2_VERSION = 1                    # main-study generator: families C1, C8, C9, C12, test templates, calibration draws
+READER_VARIANT = "reason_list"      # chosen in notebook 02c (amendment 5)
+LANES = ("qwen", "llama")           # main-study executors, in order; Qwen also writes the paraphrases

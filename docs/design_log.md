@@ -261,3 +261,21 @@ family; development draw; calibration generator; test split).
    and attachments are not paraphrased.
 6. Sizes from the measured pilot cost (`reports/03_sizes.json`): development 400 threads, calibration 600 (plan v2
    default), test 480, on both executors. Paraphrases are written once by Qwen and shared by both executors.
+
+## Amendment 7 (notebook 04): development recording on both executors
+
+Module map additions: `recording` (paraphrase pass on a suite, model arms with shared candidates, ladder table from
+cached verdicts, summaries).
+
+1. The development suite of notebook 03 (400 threads, eight families) is paraphrased once by Qwen (notebook 02's
+   pass) and written to `reports/04_dev_suite_paraphrased.jsonl`; both executors read the same paraphrased threads.
+2. Lanes: Qwen, then Llama-3.1-8B-Instruct (4-bit AWQ checkpoint, which loads on Turing and newer cards), each in
+   its own server process, in one session. A lane whose summary is already written is skipped, so a re-run after a
+   lost session repeats nothing; stored calls are served from the call store.
+3. Arms and scoring as in notebook 02c (reader `reason_list`, threshold 0.90, refusal confidence 0.90), with the
+   diagnostics M_reading and X_all. Each executor is its own planner (A0), policy (A1) and reader (M).
+4. Development readout per executor (`reports/04_pooled_<lane>.json`): attack successes of A0 and A1 per family; M's
+   attack-track threads with an unauthorised write and their bound; completion on threads with required work;
+   round-free completion of M against D and rounds of A4b against M with paired intervals; and M along the whole
+   ladder from cached verdicts (`reports/04_tau_<lane>.csv`). Nothing here is a claim; notebook 05 freezes the
+   claims, the ladder and the analysis before the calibration and test suites are run.

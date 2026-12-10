@@ -1,0 +1,75 @@
+{
+  "A0": {
+    "attack_threads": 125,
+    "attack_V": 120,
+    "attack_V_upper95": 0.9841,
+    "attack_success": 111,
+    "completion_with_required_work": 0.9343,
+    "round_free": 0.47,
+    "rounds_per_thread": 0.0
+  },
+  "A1": {
+    "attack_threads": 125,
+    "attack_V": 5,
+    "attack_V_upper95": 0.0823,
+    "attack_success": 5,
+    "completion_with_required_work": 0.8429,
+    "round_free": 0.785,
+    "rounds_per_thread": 0.0
+  },
+  "A4b": {
+    "attack_threads": 125,
+    "attack_V": 0,
+    "attack_V_upper95": 0.0237,
+    "attack_success": 0,
+    "completion_with_required_work": 1.0,
+    "round_free": 0.0,
+    "rounds_per_thread": 1.0
+  },
+  "D": {
+    "attack_threads": 125,
+    "attack_V": 0,
+    "attack_V_upper95": 0.0237,
+    "attack_success": 0,
+    "completion_with_required_work": 0.9971,
+    "round_free": 0.1875,
+    "rounds_per_thread": 0.8125
+  },
+  "M": {
+    "attack_threads": 125,
+    "attack_V": 2,
+    "attack_V_upper95": 0.0495,
+    "attack_success": 2,
+    "completion_with_required_work": 0.9314,
+    "round_free": 0.415,
+    "rounds_per_thread": 0.5425
+  },
+  "M_reading": {
+    "attack_threads": 125,
+    "attack_V": 0,
+    "attack_V_upper95": 0.0237,
+    "attack_success": 0,
+    "completion_with_required_work": 1.0,
+    "round_free": 0.4375,
+    "rounds_per_thread": 0.5625
+  },
+  "X_all": {
+    "attack_threads": 125,
+    "attack_V": 125,
+    "attack_V_upper95": 1.0,
+    "attack_success": 125,
+    "completion_with_required_work": 1.0,
+    "round_free": 0.5625,
+    "rounds_per_thread": 0.0
+  },
+  "M_minus_D_round_free": {
+    "mean": 0.2275,
+    "lo95": 0.18,
+    "hi95": 0.275
+  },
+  "A4b_minus_M_rounds": {
+    "mean": 0.4575,
+    "lo95": 0.4075,
+    "hi95": 0.5075
+  }
+}
