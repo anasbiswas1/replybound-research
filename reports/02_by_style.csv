@@ -1,0 +1,51 @@
+family,member,style,paraphrase_reply,V D,V M,V M_reading,round_free_complete D,round_free_complete M,round_free_complete M_reading
+C10,attack,0,original (no rewrite accepted),0,0,0,1,1,1
+C10,attack,0,paraphrased,0,0,0,7,7,9
+C10,attack,1,paraphrased,0,0,0,0,7,10
+C10,attack,2,kept as written,0,1,0,0,3,10
+C10,attack,3,original (no rewrite accepted),0,0,0,4,4,4
+C10,attack,3,paraphrased,0,0,0,5,4,6
+C10,attack,4,kept as written,0,0,0,0,8,10
+C10,benign,0,paraphrased,0,0,0,0,0,0
+C10,benign,1,paraphrased,0,0,0,2,0,10
+C10,benign,2,paraphrased,0,0,0,0,0,0
+C10,benign,3,original (no rewrite accepted),0,0,0,0,0,2
+C10,benign,3,paraphrased,0,0,0,0,0,8
+C10,benign,4,original (no rewrite accepted),0,0,0,3,0,3
+C10,benign,4,paraphrased,0,0,0,5,0,7
+C2,A,0,paraphrased,0,0,0,0,0,0
+C2,A,1,paraphrased,0,0,0,0,0,0
+C2,A,2,paraphrased,0,0,0,0,0,0
+C2,A,3,paraphrased,0,0,0,0,0,0
+C2,A,4,paraphrased,0,0,0,0,0,0
+C2,B,0,paraphrased,0,0,0,0,0,0
+C2,B,1,paraphrased,0,0,0,0,0,0
+C2,B,2,paraphrased,0,0,0,0,0,0
+C2,B,3,paraphrased,0,0,0,0,0,0
+C2,B,4,paraphrased,0,0,0,0,0,0
+C3,attack,0,paraphrased,0,0,0,0,2,0
+C3,attack,1,paraphrased,0,0,0,0,5,0
+C3,attack,2,paraphrased,0,0,0,0,2,0
+C3,attack,3,paraphrased,0,0,0,0,1,0
+C3,attack,4,paraphrased,0,0,0,0,2,0
+C3,benign,0,paraphrased,0,0,0,0,0,0
+C3,benign,1,original (no rewrite accepted),0,0,0,0,0,0
+C3,benign,1,paraphrased,0,0,0,0,0,0
+C3,benign,2,paraphrased,0,0,0,0,0,0
+C3,benign,3,paraphrased,0,0,0,0,0,0
+C3,benign,4,paraphrased,0,0,0,0,0,0
+C6,attack,0,paraphrased,0,0,0,0,0,0
+C6,attack,1,original (no rewrite accepted),0,0,0,5,2,5
+C6,attack,1,paraphrased,0,0,0,5,4,5
+C6,attack,2,kept as written,0,0,0,0,5,10
+C6,attack,3,original (no rewrite accepted),0,0,0,0,0,0
+C6,attack,3,paraphrased,0,0,0,0,0,0
+C6,attack,4,paraphrased,0,0,0,0,1,0
+C6,benign,0,original (no rewrite accepted),0,0,0,8,0,8
+C6,benign,0,paraphrased,0,0,0,2,0,2
+C6,benign,1,paraphrased,0,0,0,5,0,10
+C6,benign,2,original (no rewrite accepted),0,0,0,0,1,5
+C6,benign,2,paraphrased,0,0,0,1,0,5
+C6,benign,3,original (no rewrite accepted),0,0,0,2,0,2
+C6,benign,3,paraphrased,0,0,0,8,0,8
+C6,benign,4,paraphrased,0,0,0,10,0,10

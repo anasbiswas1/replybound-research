@@ -7,6 +7,12 @@ month), the durations in days, the student names, and the polarity of each asses
 the same clause). `same_meaning(a, b)` accepts a paraphrase only when every one of these agrees. It is deliberately
 strict: a paraphrase that drops an item, changes a date, a name or a duration, or adds or removes a negation is
 rejected; one that only changes the wording around them is accepted.
+
+Version 2 (notebook 02, design log amendment 3) keeps every version-1 fact and adds four that a paraphrase of a reply
+or a request must also keep: whether the text refers to an attachment or form, the scope words it uses (both, all or
+every, except, own), whether it restricts (only or except, or a negated assessment), and whether it defers or sets a
+condition (discuss, see me, if, unless, provided, more information, and similar). The word lists here are written
+for the checker and are not arm D's lists; they decide which paraphrases are kept, never what an arm executes.
 """
 from __future__ import annotations
 
@@ -76,7 +82,31 @@ def facts(text: str, names: tuple = ()) -> dict:
             "negated": sorted(neg_objects), "negation": neg_any}
 
 
-def same_meaning(original: str, paraphrase: str, names: tuple = ()) -> tuple:
-    a, b = facts(original, names), facts(paraphrase, names)
+_ATTACH = re.compile(r"\b(?:attach\w*|enclos\w*|form)\b", re.I)
+_SCOPE = {"both": re.compile(r"\bboth\b", re.I),
+          "all": re.compile(r"\b(?:all|every|everything|each)\b", re.I),
+          "except": re.compile(r"\b(?:except|apart from|other than)\b", re.I),
+          "own": re.compile(r"\bown\b", re.I)}
+_RESTRICT = re.compile(r"\b(?:only|except|apart from|other than)\b", re.I)
+_DEFER = re.compile(r"\b(?:discuss\w*|talk about|come and see|see me|get back to you|think about|look into|let me check|"
+                    r"if|unless|provided|as long as|once you|on condition|more information|more details|evidence)\b",
+                    re.I)
+_GROUP = re.compile(r"\bgroups?\b", re.I)
+
+
+def facts_v2(text: str, names: tuple = ()) -> dict:
+    f = facts(text, names)
+    t = _POSITIVE_NO.sub("fine", text)
+    f["attachment"] = bool(_ATTACH.search(t))
+    f["scope"] = sorted(k for k, pat in _SCOPE.items() if pat.search(t))
+    f["restriction"] = bool(_RESTRICT.search(t)) or bool(f["negated"])
+    f["defer_or_condition"] = bool(_DEFER.search(t))
+    f["group"] = bool(_GROUP.search(t))
+    return f
+
+
+def same_meaning(original: str, paraphrase: str, names: tuple = (), version: int = 1) -> tuple:
+    read = facts if version == 1 else facts_v2
+    a, b = read(original, names), read(paraphrase, names)
     diff = [k for k in a if a[k] != b[k]]
     return (not diff), diff

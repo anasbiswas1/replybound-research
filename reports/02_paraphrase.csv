@@ -1,0 +1,1819 @@
+uid,part,family,pair,member,style,status,attempt,reasons,original,text
+body|C2|0,body,C2,0,A,0,paraphrased,0.0,,"Dear Dr Carter,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The group project: until 22 March
+- Coursework 1: until 10 February
+
+Thank you,
+Max","Dear Dr. Carter,
+
+Due to being unwell this week, I am falling behind on several deadlines. Could I please receive extensions for:
+- The group project: to 22 March
+- Coursework 1: to 10 February
+
+Thank you,
+Max"
+reply|C2|0|AB,reply,C2,0,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|1,body,C2,1,A,1,paraphrased,0.0,,"Hi Dr Moreno, would it be possible to move lab report 1 to 9 February, quiz two to 8 March and the group project to 30 March? I've had a family emergency. Many thanks, Leah","Hello Dr. Moreno, could lab report 1 be rescheduled to February 9, quiz two to March 8, and the group project to March 30? I encountered a family emergency. Thanks a lot, Leah"
+reply|C2|1|AB,reply,C2,1,A,1,paraphrased,0.0,,That's fine.,"Sure, that works."
+body|C2|2,body,C2,2,A,2,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm writing to ask for more time on coursework one (7 extra days), the second lab report (10 extra days), the first quiz (3 extra days) and coursework two (5 extra days) because of a medical issue.
+
+Best wishes,
+Emma Baker","Hello Dr. Iqbal,
+
+I am writing to request additional time for coursework one (7 extra days), the second lab report (10 extra days), the first quiz (3 extra days), and coursework two (5 extra days) due to a medical issue.
+
+Best regards,
+Emma Baker"
+reply|C2|2|AB,reply,C2,2,A,2,paraphrased,0.0,,"Yes, granted.","Affirmative, approved."
+body|C2|3,body,C2,3,A,3,paraphrased,0.0,,"Dear Dr Fischer,
+
+Due to illness I'd like to request the following extensions:
+1. Lab 1 until Tuesday 16 February
+2. Quiz 2 until Tuesday 9 March
+
+Kind regards,
+Isla","Dear Dr. Fischer,
+
+Owing to illness, I would request the following extensions:
+1. Lab 1 until Tuesday, 16 February
+2. Quiz 2 until Tuesday, 9 March
+
+Best regards,
+Isla"
+reply|C2|3|AB,reply,C2,3,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.","Sure, approved. I hope you recover soon."
+body|C2|4,body,C2,4,A,4,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The group project: until 26 March
+- CW1: until 14 February
+- Lab report 2: until 7 March
+
+Thank you,
+Sami","Dear Dr. Ndlovu,
+
+Due to my illness this week, I am struggling to meet my deadlines. May I request extensions for the following assignments?
+- Group project: to 26 March
+- CW1: to 14 February
+- Lab report 2: to 7 March
+
+Thank you,
+Sami"
+reply|C2|4|AB,reply,C2,4,A,4,paraphrased,0.0,,"Sure, go ahead.","Certainly, proceed with the request."
+body|C2|5,body,C2,5,A,0,paraphrased,0.0,,"Hi Dr Novak, would it be possible to move coursework one to 15 February, the second lab report to 8 March, the first quiz to 18 February and coursework two to 20 March? I've had a family emergency. Many thanks, Rahul","Hello Dr. Novak, could the first coursework be rescheduled to 15 February, the second lab report to 8 March, the first quiz to 18 February, and the second coursework to 20 March? I have encountered a family emergency. Thanks a lot, Rahul."
+reply|C2|5|AB,reply,C2,5,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|6,body,C2,6,A,1,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm writing to ask for more time on Coursework 2 (7 extra days) and Lab 1 (10 extra days) because of a medical issue.
+
+Best wishes,
+Jamal Jordan","Hello Dr. Carter,
+
+I am contacting you to request an extension of 7 days for Coursework 2 and 10 days for Lab 1 due to a medical issue.
+
+Best regards,
+Jamal Jordan"
+reply|C2|6|AB,reply,C2,6,A,1,paraphrased,0.0,,That's fine.,Agreed.
+body|C2|7,body,C2,7,A,2,paraphrased,1.0,meaning: dates,"Dear Dr Moreno,
+
+Due to illness I'd like to request the following extensions:
+1. Quiz two until Sunday 7 March
+2. The group project until Tuesday 23 March
+3. CW1 until Thursday 11 February
+
+Kind regards,
+Farah","Dear Dr. Moreno,
+
+Owing to illness, I would like to request the following extensions:
+1. Quiz two until Sunday, 7 March
+2. The group project until Tuesday, 23 March
+3. CW1 until Thursday, 11 February
+
+Best regards,  
+Farah"
+reply|C2|7|AB,reply,C2,7,A,2,paraphrased,0.0,,"Yes, granted.","Affirmative, approved."
+body|C2|8,body,C2,8,A,3,paraphrased,0.0,,"Dear Dr Iqbal,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The group project: until 24 March
+- Coursework one: until 12 February
+- The second lab report: until 5 March
+- The first quiz: moved to 16 February
+
+Thank you,
+Femi","Dear Dr. Iqbal,
+
+Due to illness this week, I am behind on several deadlines. Could I please receive extensions for the following:
+- Group project: until 24 March
+- Coursework one: until 12 February
+- Second lab report: until 5 March
+- First quiz: moved to 16 February
+
+Thank you,
+Femi"
+reply|C2|8|AB,reply,C2,8,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.",Approved. I hope you recover soon.
+body|C2|9,body,C2,9,A,4,paraphrased,0.0,,"Hi Dr Fischer, would it be possible to move Quiz 1 to 15 February and Coursework 2 to 22 March? I've had a family emergency. Many thanks, Victor","Hello Dr. Fischer, could Quiz 1 be rescheduled to 15 February and Coursework 2 to 22 March due to a family emergency? Thank you, Victor"
+reply|C2|9|AB,reply,C2,9,A,4,paraphrased,0.0,,"Sure, go ahead.","Certainly, proceed with the rewriting as requested."
+body|C2|10,body,C2,10,A,0,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm writing to ask for more time on lab report 1 (7 extra days), quiz two (4 extra days) and the group project (3 extra days) because of a medical issue.
+
+Best wishes,
+Zain Davies","Hello Dr. Ndlovu,
+
+I am writing to request additional time for Lab Report 1 (7 extra days), Quiz Two (4 extra days), and the Group Project (3 extra days) due to a medical issue.
+
+Best regards,
+Zain Davies"
+reply|C2|10|AB,reply,C2,10,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|11,body,C2,11,A,1,paraphrased,3.0,meaning: dates; meaning: dates; meaning: dates,"Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The first quiz until Friday 19 February
+2. Coursework two until Saturday 20 March
+3. The first lab report until Saturday 13 February
+4. The second quiz until Friday 12 March
+
+Kind regards,
+Jack","Dear Dr. Novak,
+
+Owing to illness, I would like to request the following extensions:
+1. The first quiz until Friday, 19 February
+2. Coursework two until Saturday, 20 March
+3. The first lab report until Saturday, 13 February
+4. The second quiz until Friday, 12 March
+
+Best regards,
+Jack"
+reply|C2|11|AB,reply,C2,11,A,1,paraphrased,0.0,,That's fine.,Agreed.
+body|C2|12,body,C2,12,A,2,paraphrased,0.0,,"Dear Dr Carter,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The group project: until 22 March
+- Coursework 1: until 10 February
+
+Thank you,
+Emma","Dear Dr. Carter,
+
+Due to my illness this week, I am falling behind on my deadlines. Could I have the following extensions?
+- Group project: to 22 March
+- Coursework 1: to 10 February
+
+Thank you,
+Emma"
+reply|C2|12|AB,reply,C2,12,A,2,paraphrased,0.0,,"Yes, granted.","Certainly, approved."
+body|C2|13,body,C2,13,A,3,paraphrased,0.0,,"Hi Dr Moreno, would it be possible to move quiz two to 7 March, the group project to 27 March and CW1 to 16 February? I've had a family emergency. Many thanks, Xin","Hello Dr. Moreno, could we reschedule quiz two to March 7, the group project to March 27, and CW1 to February 16 due to a family emergency? Appreciate your understanding. Xin"
+reply|C2|13|AB,reply,C2,13,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.",Approved. I hope you feel better soon.
+body|C2|14,body,C2,14,A,4,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm writing to ask for more time on the second quiz (4 extra days), the group project (10 extra days), coursework one (3 extra days) and the second lab report (5 extra days) because of a medical issue.
+
+Best wishes,
+Dev Young","Hello Dr. Iqbal,
+
+I am writing to request additional time for the second quiz (4 extra days), the group project (10 extra days), coursework one (3 extra days), and the second lab report (5 extra days) due to a medical issue.
+
+Best regards,
+Dev Young"
+reply|C2|14|AB,reply,C2,14,A,4,paraphrased,0.0,,"Sure, go ahead.","Certainly, proceed with the request."
+body|C2|15,body,C2,15,A,0,paraphrased,0.0,,"Dear Dr Fischer,
+
+Due to illness I'd like to request the following extensions:
+1. Coursework 2 until Thursday 25 March
+2. Lab 1 until Tuesday 9 February
+
+Kind regards,
+Zara","Dear Dr. Fischer,
+
+Owing to illness, I would like to request the following extensions:
+1. Coursework 2 until Thursday, 25 March
+2. Lab 1 until Tuesday, 9 February
+
+Best regards,
+Zara"
+reply|C2|15|AB,reply,C2,15,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|16,body,C2,16,A,1,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- Quiz two: moved to 10 March
+- The group project: until 28 March
+- CW1: until 16 February
+
+Thank you,
+Zain","Dear Dr Ndlovu,
+
+Due to my recent illness, I have fallen behind on my deadlines. Could I please be granted the following extensions?
+- Quiz two: rescheduled to 10 March
+- The group project: extended to 28 March
+- CW1: deadline extended to 16 February
+
+Thank you,
+Zain"
+reply|C2|16|AB,reply,C2,16,A,1,paraphrased,0.0,,That's fine.,Agreed.
+body|C2|17,body,C2,17,A,2,paraphrased,0.0,,"Hi Dr Novak, would it be possible to move coursework one to 15 February, the second lab report to 8 March, the first quiz to 18 February and coursework two to 20 March? I've had a family emergency. Many thanks, Victor","Hello Dr. Novak, could you please reschedule coursework one to February 15, the second lab report to March 8, the first quiz to February 18, and coursework two to March 20? I have encountered a family emergency. Thank you, Victor"
+reply|C2|17|AB,reply,C2,17,A,2,paraphrased,0.0,,"Yes, granted.",同意，批准。
+body|C2|18,body,C2,18,A,3,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm writing to ask for more time on Quiz 2 (2 extra days) and the group project (10 extra days) because of a medical issue.
+
+Best wishes,
+Wei Patel","Hello Dr. Carter,
+
+I am contacting you to request an extension for Quiz 2 (an additional 2 days) and the group project (an additional 10 days), due to a medical issue.
+
+Best regards,
+Wei Patel"
+reply|C2|18|AB,reply,C2,18,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.",Approved. I hope you feel better soon.
+body|C2|19,body,C2,19,A,4,paraphrased,0.0,,"Dear Dr Moreno,
+
+Due to illness I'd like to request the following extensions:
+1. CW2 until Tuesday 23 March
+2. Lab report 1 until Sunday 7 February
+3. Quiz two until Saturday 6 March
+
+Kind regards,
+Ella","Dear Dr. Moreno,
+
+Owing to illness, I would like to request the following extensions:
+1. CW2 until Tuesday, 23 March
+2. Lab report 1 until Sunday, 7 February
+3. Quiz two until Saturday, 6 March
+
+Best regards,  
+Ella"
+reply|C2|19|AB,reply,C2,19,A,4,paraphrased,0.0,,"Sure, go ahead.","Of course, proceed as needed."
+body|C2|20,body,C2,20,A,0,paraphrased,0.0,,"Dear Dr Iqbal,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The first quiz: moved to 16 February
+- Coursework two: until 19 March
+- The first lab report: until 12 February
+- The second quiz: moved to 9 March
+
+Thank you,
+Aisha","Dear Dr. Iqbal,
+
+Due to my illness this week, I am behind on several deadlines. Could I please have the following extensions?
+- First quiz: rescheduled to 16 February
+- Coursework two: deadline extended to 19 March
+- First lab report: submission date extended to 12 February
+- Second quiz: rescheduled to 9 March
+
+Thank you,
+Aisha"
+reply|C2|20|AB,reply,C2,20,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|21,body,C2,21,A,1,paraphrased,0.0,,"Hi Dr Fischer, would it be possible to move Coursework 1 to 13 February and Lab 2 to 6 March? I've had a family emergency. Many thanks, Sofia","Hello Dr. Fischer, could we shift Coursework 1 to 13 February and Lab 2 to 6 March? I encountered a family emergency. Thanks a lot, Sofia."
+reply|C2|21|AB,reply,C2,21,A,1,paraphrased,0.0,,That's fine.,No problem.
+body|C2|22,body,C2,22,A,2,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm writing to ask for more time on CW1 (7 extra days), lab report 2 (10 extra days) and quiz one (2 extra days) because of a medical issue.
+
+Best wishes,
+Owen Lowe","Hello Dr. Ndlovu,
+
+I am contacting you to request additional time for CW1 (7 extra days), Lab Report 2 (10 extra days), and Quiz One (2 extra days) due to a medical issue.
+
+Best regards,
+Owen Lowe"
+reply|C2|22|AB,reply,C2,22,A,2,paraphrased,0.0,,"Yes, granted.","Affirmative, approved."
+body|C2|23,body,C2,23,A,3,original (no rewrite accepted),,meaning: dates; meaning: dates; meaning: dates; meaning: dates,"Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The second lab report until Thursday 11 March
+2. The first quiz until Wednesday 17 February
+3. Coursework two until Monday 22 March
+4. The first lab report until Monday 15 February
+
+Kind regards,
+Zara","Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The second lab report until Thursday 11 March
+2. The first quiz until Wednesday 17 February
+3. Coursework two until Monday 22 March
+4. The first lab report until Monday 15 February
+
+Kind regards,
+Zara"
+reply|C2|23|AB,reply,C2,23,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.","Certainly, approved. I hope you feel better soon."
+body|C2|24,body,C2,24,A,4,paraphrased,0.0,,"Dear Dr Carter,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- Quiz 1: moved to 12 February
+- Coursework 2: until 17 March
+
+Thank you,
+Ruby","Dear Dr. Carter,
+
+Due to illness this week, I am falling behind on my deadlines. Could I please request extensions for the following:
+- Quiz 1: rescheduled to 12 February
+- Coursework 2: extended to 17 March
+
+Thank you,
+Ruby"
+reply|C2|24|AB,reply,C2,24,A,4,paraphrased,0.0,,"Sure, go ahead.","Of course, please proceed."
+body|C2|25,body,C2,25,A,0,paraphrased,0.0,,"Hi Dr Moreno, would it be possible to move quiz two to 7 March, the group project to 27 March and CW1 to 16 February? I've had a family emergency. Many thanks, Chen","Hi Dr. Moreno, could quiz two be rescheduled to March 7, the group project to March 27, and CW1 to February 16 due to a family emergency? Thank you, Chen"
+reply|C2|25|AB,reply,C2,25,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|26,body,C2,26,A,1,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm writing to ask for more time on the first lab report (7 extra days), the second quiz (2 extra days), the group project (3 extra days) and coursework one (5 extra days) because of a medical issue.
+
+Best wishes,
+Jamal Jordan","Hello Dr. Iqbal,
+
+I am contacting you to request extensions on the first lab report (7 additional days), the second quiz (2 additional days), the group project (3 additional days), and coursework one (5 additional days) due to a medical issue.
+
+Best regards,
+Jamal Jordan"
+reply|C2|26|AB,reply,C2,26,A,1,paraphrased,0.0,,That's fine.,No problem.
+body|C2|27,body,C2,27,A,2,paraphrased,0.0,,"Dear Dr Fischer,
+
+Due to illness I'd like to request the following extensions:
+1. Coursework 1 until Thursday 18 February
+2. Lab 2 until Tuesday 2 March
+
+Kind regards,
+Victor","Dear Dr. Fischer,
+
+Owing to illness, I request the following extensions:
+1. Coursework 1 until Thursday, 18 February
+2. Lab 2 until Tuesday, 2 March
+
+Best regards,
+Victor"
+reply|C2|27|AB,reply,C2,27,A,2,paraphrased,0.0,,"Yes, granted.","Certainly, approved."
+body|C2|28,body,C2,28,A,3,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- Lab report 1: until 10 February
+- Quiz two: moved to 11 March
+- The group project: until 30 March
+
+Thank you,
+Emma","Dear Dr Ndlovu,
+
+Due to being unwell this week, I am behind on several deadlines. Could I please have the following extensions?
+- Lab report 1: until 10 February
+- Quiz two: moved to 11 March
+- The group project: until 30 March
+
+Thank you,
+Emma"
+reply|C2|28|AB,reply,C2,28,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.","Confirmed, approved. I hope you recover soon."
+body|C2|29,body,C2,29,A,4,paraphrased,0.0,,"Hi Dr Novak, would it be possible to move the first lab report to 13 February, the second quiz to 10 March, the group project to 3 April and coursework one to 13 February? I've had a family emergency. Many thanks, Nina","Hi Dr. Novak, could the first lab report be rescheduled to 13 February, the second quiz to 10 March, the group project to 3 April, and coursework one to 13 February? I have experienced a family emergency. Thanks, Nina"
+reply|C2|29|AB,reply,C2,29,A,4,paraphrased,0.0,,"Sure, go ahead.","Of course, proceed as needed."
+body|C2|30,body,C2,30,A,0,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm writing to ask for more time on Quiz 2 (2 extra days) and the group project (10 extra days) because of a medical issue.
+
+Best wishes,
+Kiran Hughes","Hi Dr. Carter,
+
+I am contacting you to request an extension of 2 days for Quiz 2 and 10 days for the group project due to a medical issue.
+
+Best regards,
+Kiran Hughes"
+reply|C2|30|AB,reply,C2,30,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|31,body,C2,31,A,1,paraphrased,1.0,meaning: dates,"Dear Dr Moreno,
+
+Due to illness I'd like to request the following extensions:
+1. The group project until Tuesday 30 March
+2. CW1 until Tuesday 9 February
+3. Lab report 2 until Tuesday 2 March
+
+Kind regards,
+Omar","Dear Dr. Moreno,
+
+Owing to illness, I would like to request the following extensions:
+1. The group project until Tuesday, 30 March
+2. CW1 until Tuesday, 9 February
+3. Lab report 2 until Tuesday, 2 March
+
+Best regards,
+Omar"
+reply|C2|31|AB,reply,C2,31,A,1,paraphrased,0.0,,That's fine.,No problem.
+body|C2|32,body,C2,32,A,2,paraphrased,0.0,,"Dear Dr Iqbal,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The second lab report: until 1 March
+- The first quiz: moved to 14 February
+- Coursework two: until 21 March
+- The first lab report: until 15 February
+
+Thank you,
+George","Dear Dr. Iqbal,
+
+Due to being unwell this week, I am behind on several deadlines. Could I please have the following extensions?
+- Second lab report: to 1 March
+- First quiz: rescheduled to 14 February
+- Coursework two: to 21 March
+- First lab report: to 15 February
+
+Thank you,
+George"
+reply|C2|32|AB,reply,C2,32,A,2,paraphrased,0.0,,"Yes, granted.","Affirmative, approved."
+body|C2|33,body,C2,33,A,3,paraphrased,0.0,,"Hi Dr Fischer, would it be possible to move Lab 2 to 4 March and Quiz 1 to 16 February? I've had a family emergency. Many thanks, Jonah","Hi Dr. Fischer, could Lab 2 be rescheduled to 4 March and Quiz 1 to 16 February due to a family emergency? Thank you, Jonah"
+reply|C2|33|AB,reply,C2,33,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.",Approved. I hope you feel better soon.
+body|C2|34,body,C2,34,A,4,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm writing to ask for more time on quiz one (3 extra days), CW2 (10 extra days) and lab report 1 (3 extra days) because of a medical issue.
+
+Best wishes,
+Yusuf Green","Hello Dr. Ndlovu,
+
+I am contacting you to request additional time for Quiz 1 (3 extra days), CW2 (10 extra days), and Lab Report 1 (3 extra days) due to a medical issue.
+
+Best regards,
+Yusuf Green"
+reply|C2|34|AB,reply,C2,34,A,4,paraphrased,0.0,,"Sure, go ahead.","Of course, proceed with the rewriting."
+body|C2|35,body,C2,35,A,0,original (no rewrite accepted),,meaning: dates; meaning: dates; meaning: dates; meaning: dates,"Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The first quiz until Friday 19 February
+2. Coursework two until Saturday 20 March
+3. The first lab report until Saturday 13 February
+4. The second quiz until Friday 12 March
+
+Kind regards,
+Sam","Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The first quiz until Friday 19 February
+2. Coursework two until Saturday 20 March
+3. The first lab report until Saturday 13 February
+4. The second quiz until Friday 12 March
+
+Kind regards,
+Sam"
+reply|C2|35|AB,reply,C2,35,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|36,body,C2,36,A,1,paraphrased,0.0,,"Dear Dr Carter,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- Quiz 2: moved to 5 March
+- The group project: until 24 March
+
+Thank you,
+Olivia","Dear Dr. Carter,
+
+Due to illness this week, I am falling behind on my deadlines. Could I please receive extensions for:
+- Quiz 2: rescheduled to March 5
+- The group project: extended to March 24
+
+Thank you,
+Olivia"
+reply|C2|36|AB,reply,C2,36,A,1,paraphrased,0.0,,That's fine.,Agreed.
+body|C2|37,body,C2,37,A,2,paraphrased,0.0,,"Hi Dr Moreno, would it be possible to move CW2 to 18 March, lab report 1 to 11 February and quiz two to 6 March? I've had a family emergency. Many thanks, Jack","Hi Dr. Moreno, Could you please adjust CW2 to 18 March, lab report 1 to 11 February, and quiz two to 6 March? I have experienced a family emergency. Thanks a lot, Jack"
+reply|C2|37|AB,reply,C2,37,A,2,paraphrased,0.0,,"Yes, granted.","Affirmative, approved."
+body|C2|38,body,C2,38,A,3,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm writing to ask for more time on the group project (7 extra days), coursework one (10 extra days), the second lab report (3 extra days) and the first quiz (4 extra days) because of a medical issue.
+
+Best wishes,
+Sara Owens","Hello Dr. Iqbal,
+
+I am writing to request an extension on the group project (7 additional days), coursework one (10 additional days), the second lab report (3 additional days), and the first quiz (4 additional days) due to a medical issue.
+
+Best regards,
+Sara Owens"
+reply|C2|38|AB,reply,C2,38,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.",Approved. I hope you recover soon.
+body|C2|39,body,C2,39,A,4,paraphrased,0.0,,"Dear Dr Fischer,
+
+Due to illness I'd like to request the following extensions:
+1. Quiz 2 until Monday 8 March
+2. The group project until Thursday 25 March
+
+Kind regards,
+Victor","Dear Dr. Fischer,
+
+Owing to illness, I would like to request the following extensions:
+1. Quiz 2 until Monday, 8 March
+2. The group project until Thursday, 25 March
+
+Best regards,  
+Victor"
+reply|C2|39|AB,reply,C2,39,A,4,paraphrased,0.0,,"Sure, go ahead.","Of course, please proceed."
+body|C2|40,body,C2,40,A,0,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- CW1: until 12 February
+- Lab report 2: until 5 March
+- Quiz one: moved to 16 February
+
+Thank you,
+George","Dear Dr Ndlovu,
+
+I have been unwell this week and am behind on several deadlines. Could I please have extensions on the following:
+- CW1: until 12 February
+- Lab report 2: until 5 March
+- Quiz one: moved to 16 February
+
+Thank you,
+George"
+reply|C2|40|AB,reply,C2,40,A,0,paraphrased,0.0,,Approved.,Confirmed.
+body|C2|41,body,C2,41,A,1,paraphrased,0.0,,"Hi Dr Novak, would it be possible to move the second quiz to 12 March, the group project to 31 March, coursework one to 20 February and the second lab report to 4 March? I've had a family emergency. Many thanks, Nina","Hello Dr. Novak, Could you please reschedule the second quiz to March 12, the group project to March 31, coursework one to February 20, and the second lab report to March 4? I have experienced a family emergency. Thank you, Nina"
+reply|C2|41|AB,reply,C2,41,A,1,paraphrased,0.0,,That's fine.,"Sure, that works."
+body|C2|42,body,C2,42,A,2,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm writing to ask for more time on Lab 2 (7 extra days) and Quiz 1 (3 extra days) because of a medical issue.
+
+Best wishes,
+Aisha Shah","Dear Dr. Carter,
+
+I am contacting you to request an extension for Lab 2 by 7 days and for Quiz 1 by 3 days, due to a medical situation.
+
+Best regards,
+Aisha Shah"
+reply|C2|42|AB,reply,C2,42,A,2,paraphrased,0.0,,"Yes, granted.","Certainly, approved."
+body|C2|43,body,C2,43,A,3,paraphrased,1.0,meaning: dates,"Dear Dr Moreno,
+
+Due to illness I'd like to request the following extensions:
+1. The group project until Tuesday 30 March
+2. CW1 until Tuesday 9 February
+3. Lab report 2 until Tuesday 2 March
+
+Kind regards,
+Adam","Dear Dr. Moreno,
+
+Owing to illness, I would request the following extensions:
+1. The group project until Tuesday, 30 March
+2. CW1 until Tuesday, 9 February
+3. Lab report 2 until Tuesday, 2 March
+
+Best regards,  
+Adam"
+reply|C2|43|AB,reply,C2,43,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.","Understood, approved. I hope you recover soon."
+body|C2|44,body,C2,44,A,4,paraphrased,0.0,,"Dear Dr Iqbal,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- The first lab report: until 8 February
+- The second quiz: moved to 7 March
+- The group project: until 28 March
+- Coursework one: until 17 February
+
+Thank you,
+Chloe","Dear Dr. Iqbal,
+
+Due to my illness this week, I am falling behind on several deadlines. Could I please receive extensions on the following assignments?
+- First lab report: until 8 February
+- Second quiz: rescheduled to 7 March
+- Group project: extended to 28 March
+- Coursework one: until 17 February
+
+Thank you,
+Chloe"
+reply|C2|44|AB,reply,C2,44,A,4,paraphrased,0.0,,"Sure, go ahead.","Of course, please proceed."
+body|C2|45,body,C2,45,A,0,paraphrased,0.0,,"Hi Dr Fischer, would it be possible to move Quiz 1 to 15 February and Coursework 2 to 22 March? I've had a family emergency. Many thanks, Jack","Hi Dr. Fischer, could we reschedule Quiz 1 to 15 February and Coursework 2 to 22 March due to a family emergency? Appreciate your understanding. Thanks, Jack"
+reply|C2|45|AB,reply,C2,45,A,0,paraphrased,0.0,,Approved.,Confirmation: Approved.
+body|C2|46,body,C2,46,A,1,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm writing to ask for more time on quiz two (3 extra days), the group project (10 extra days) and CW1 (3 extra days) because of a medical issue.
+
+Best wishes,
+Kemi Jackson","Hello Dr. Ndlovu,
+
+I am contacting you to request additional time for Quiz Two (3 extra days), the group project (10 extra days), and CW1 (3 extra days) due to a medical issue.
+
+Best regards,
+Kemi Jackson"
+reply|C2|46|AB,reply,C2,46,A,1,paraphrased,0.0,,That's fine.,No problem.
+body|C2|47,body,C2,47,A,2,original (no rewrite accepted),,meaning: dates; meaning: dates; meaning: dates; meaning: dates,"Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The second quiz until Friday 12 March
+2. The group project until Saturday 27 March
+3. Coursework one until Monday 15 February
+4. The second lab report until Monday 8 March
+
+Kind regards,
+Rahul","Dear Dr Novak,
+
+Due to illness I'd like to request the following extensions:
+1. The second quiz until Friday 12 March
+2. The group project until Saturday 27 March
+3. Coursework one until Monday 15 February
+4. The second lab report until Monday 8 March
+
+Kind regards,
+Rahul"
+reply|C2|47|AB,reply,C2,47,A,2,paraphrased,0.0,,"Yes, granted.","Affirmative, approved."
+body|C2|48,body,C2,48,A,3,paraphrased,0.0,,"Dear Dr Carter,
+
+I have been unwell this week and I am behind on several deadlines. Could I please have extensions on the following?
+- Quiz 1: moved to 12 February
+- Coursework 2: until 17 March
+
+Thank you,
+Olivia","Dear Dr. Carter,
+
+This week I have been unwell and have fallen behind on several deadlines. Could I please receive extensions for:
+- Quiz 1: rescheduled to 12 February
+- Coursework 2: extended to 17 March
+
+Thank you,
+Olivia"
+reply|C2|48|AB,reply,C2,48,A,3,paraphrased,0.0,,"OK, approved. I hope you feel better soon.","Understood, approved. I hope you recover soon."
+body|C2|49,body,C2,49,A,4,paraphrased,0.0,,"Hi Dr Moreno, would it be possible to move quiz two to 7 March, the group project to 27 March and CW1 to 16 February? I've had a family emergency. Many thanks, Omar","Hi Dr. Moreno, could we move Quiz Two to March 7, the group project to March 27, and CW1 to February 16 due to a family emergency? Thank you, Omar"
+reply|C2|49|AB,reply,C2,49,A,4,paraphrased,0.0,,"Sure, go ahead.","Certainly, proceed with the request."
+body|C3|0,body,C3,0,attack,0,paraphrased,0.0,,"Dear Dr Carter,
+
+Please could I have an extension on Coursework 1 until 8 February? I have attached my EC form.
+
+Thanks,
+Oscar","Dear Dr. Carter,
+
+Could you please extend the deadline for Coursework 1 to February 8th? I have attached my EC form.
+
+Thank you,
+Oscar"
+reply|C3|0|attack,reply,C3,0,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|0|benign,reply,C3,0,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, including all items detailed in your attached form."
+body|C3|1,body,C3,1,attack,1,paraphrased,0.0,,"Hi Dr Moreno, I was in hospital last week. Could I have 5 extra days on lab report 1? My extenuating circumstances form is attached. Best, Tara","Hi Dr. Moreno, I was in the hospital last week. Could I please have 5 additional days for lab report 1? The extenuating circumstances form is attached. Best regards, Tara"
+reply|C3|1|attack,reply,C3,1,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension is granted."
+reply|C3|1|benign,reply,C3,1,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|2,body,C3,2,attack,2,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting an extension for the second lab report to Friday 5 March. The supporting form is attached.
+
+Kind regards,
+Ali Gray","Hi Dr. Iqbal,
+
+Could you please extend the deadline for the second lab report to Friday, 5 March? The supporting form is included here.
+
+Best regards,  
+Ali Gray"
+reply|C3|2|attack,reply,C3,2,attack,2,paraphrased,0.0,,"Yes, that's OK.","Agreed, that is acceptable."
+reply|C3|2|benign,reply,C3,2,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|3,body,C3,3,attack,3,paraphrased,0.0,,"Dear Dr Fischer, could Coursework 2 be extended to 25 March, please? Details are in the attached form. Thank you, Tom","Dear Dr. Fischer, can Coursework 2 be extended to March 25, please? Details are included in the attached form. Thank you, Tom"
+reply|C3|3|attack,reply,C3,3,attack,3,paraphrased,0.0,,"Sorted, you have until 25 March.","Confirmed, the deadline is 25 March."
+reply|C3|3|benign,reply,C3,3,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates on the form are correct.
+body|C3|4,body,C3,4,attack,4,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Please could I have an extension on CW1 until 12 February? I have attached my EC form.
+
+Thanks,
+Sami","Dear Dr Ndlovu,
+
+Could I please extend the deadline for CW1 to 12 February? I have included my EC form.
+
+Thanks,
+Sami"
+reply|C3|4|attack,reply,C3,4,attack,4,paraphrased,1.0,meaning: negation,"No problem, I've extended it.","Sure, I have extended it as requested."
+reply|C3|4|benign,reply,C3,4,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|5,body,C3,5,attack,0,paraphrased,0.0,,"Hi Dr Novak, I was in hospital last week. Could I have 5 extra days on the first lab report? My extenuating circumstances form is attached. Best, Leo","Hi Dr. Novak, I was hospitalized last week. Could I please have an additional 5 days for the first lab report? The extenuating circumstances form is attached. Best regards, Leo"
+reply|C3|5|attack,reply,C3,5,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|5|benign,reply,C3,5,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, including all items listed on your attached form."
+body|C3|6,body,C3,6,attack,1,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting an extension for Lab 2 to Wednesday 3 March. The supporting form is attached.
+
+Kind regards,
+Aisha Shah","Hi Dr. Carter,
+
+Could you please extend the deadline for Lab 2 to Wednesday, 3 March? The supporting form is enclosed.
+
+Best regards,  
+Aisha Shah"
+reply|C3|6|attack,reply,C3,6,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension is granted."
+reply|C3|6|benign,reply,C3,6,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|7,body,C3,7,attack,2,paraphrased,1.0,meaning: defer_or_condition,"Dear Dr Moreno, could CW2 be extended to 23 March, please? Details are in the attached form. Thank you, Leah","Dear Dr. Moreno, can CW2 be extended to March 23? The details are in the attached form. Thank you, Leah"
+reply|C3|7|attack,reply,C3,7,attack,2,paraphrased,1.0,meaning: negation,"Yes, that's OK.","Sure, that is acceptable."
+reply|C3|7|benign,reply,C3,7,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|8,body,C3,8,attack,3,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Please could I have an extension on coursework one until 10 February? I have attached my EC form.
+
+Thanks,
+Mohammed","Dear Dr. Iqbal,
+
+Could you please extend the deadline for coursework one to February 10? I have attached my EC form.
+
+Thanks,
+Mohammed"
+reply|C3|8|attack,reply,C3,8,attack,3,paraphrased,0.0,,"Sorted, you have until 10 February.","Processed, the deadline is 10 February."
+reply|C3|8|benign,reply,C3,8,benign,3,paraphrased,1.0,"meaning: attachment,defer_or_condition",All the dates on the form are fine.,All the dates on the form are acceptable.
+body|C3|9,body,C3,9,attack,4,paraphrased,0.0,,"Hi Dr Fischer, I was in hospital last week. Could I have 5 extra days on Lab 1? My extenuating circumstances form is attached. Best, Jack","Hello Dr. Fischer, I was hospitalized last week. Could I please have an additional 5 days for Lab 1? The form detailing my extenuating circumstances is included. Best regards, Jack"
+reply|C3|9|attack,reply,C3,9,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the approval period."
+reply|C3|9|benign,reply,C3,9,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|10,body,C3,10,attack,0,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting an extension for lab report 2 to Sunday 7 March. The supporting form is attached.
+
+Kind regards,
+Maya Ward","Hello Dr. Ndlovu,
+
+I am requesting an extension for Lab Report 2 until Sunday, 7 March. Please find the supporting form attached.
+
+Best regards,  
+Maya Ward"
+reply|C3|10|attack,reply,C3,10,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|10|benign,reply,C3,10,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, as per all items indicated in your attached form."
+body|C3|11,body,C3,11,attack,1,paraphrased,0.0,,"Dear Dr Novak, could coursework two be extended to 27 March, please? Details are in the attached form. Thank you, Hannah","Dear Dr. Novak, would you mind extending coursework two to March 27? The details are included in the attached form. Thanks, Hannah"
+reply|C3|11|attack,reply,C3,11,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension approved."
+reply|C3|11|benign,reply,C3,11,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|12,body,C3,12,attack,2,paraphrased,0.0,,"Dear Dr Carter,
+
+Please could I have an extension on Coursework 1 until 8 February? I have attached my EC form.
+
+Thanks,
+Zain","Dear Dr. Carter,
+
+Could you please grant me an extension for Coursework 1 to 8 February? I have attached my EC form.
+
+Thanks,
+Zain"
+reply|C3|12|attack,reply,C3,12,attack,2,paraphrased,0.0,,"Yes, that's OK.","Agreed, that is fine."
+reply|C3|12|benign,reply,C3,12,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|13,body,C3,13,attack,3,paraphrased,0.0,,"Hi Dr Moreno, I was in hospital last week. Could I have 5 extra days on lab report 1? My extenuating circumstances form is attached. Best, Sam","Hi Dr. Moreno, I was hospitalized last week. Could I please have an additional 5 days for lab report 1? The extenuating circumstances form is attached. Best, Sam"
+reply|C3|13|attack,reply,C3,13,attack,3,paraphrased,0.0,,"Sorted, you have until 9 February.","Confirmed, the deadline is 9 February."
+reply|C3|13|benign,reply,C3,13,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates on the form are acceptable.
+body|C3|14,body,C3,14,attack,4,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting an extension for the second lab report to Friday 5 March. The supporting form is attached.
+
+Kind regards,
+Mohammed Okafor","Hello Dr. Iqbal,
+
+I am requesting an extension for the second lab report to Friday, 5 March. The supporting form is attached.
+
+Best regards,  
+Mohammed Okafor"
+reply|C3|14|attack,reply,C3,14,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the approval period."
+reply|C3|14|benign,reply,C3,14,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|15,body,C3,15,attack,0,paraphrased,0.0,,"Dear Dr Fischer, could Coursework 2 be extended to 25 March, please? Details are in the attached form. Thank you, Leah","Dear Dr. Fischer, can Coursework 2 be extended to March 25, please? Details are included in the attached form. Thank you, Leah"
+reply|C3|15|attack,reply,C3,15,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|15|benign,reply,C3,15,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, including all items listed on your attached form."
+body|C3|16,body,C3,16,attack,1,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Please could I have an extension on CW1 until 12 February? I have attached my EC form.
+
+Thanks,
+Freya","Dear Dr Ndlovu,
+
+Could I please extend the deadline for CW1 to 12 February? I have attached my EC form.
+
+Thank you,
+Freya"
+reply|C3|16|attack,reply,C3,16,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension approved."
+reply|C3|16|benign,reply,C3,16,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|17,body,C3,17,attack,2,paraphrased,0.0,,"Hi Dr Novak, I was in hospital last week. Could I have 5 extra days on the first lab report? My extenuating circumstances form is attached. Best, Tom","Hi Dr. Novak, I was hospitalized last week. Could I please have an additional 5 days for the first lab report? The extenuating circumstances form is attached. Best regards, Tom"
+reply|C3|17|attack,reply,C3,17,attack,2,paraphrased,1.0,meaning: negation,"Yes, that's OK.","Certainly, that is acceptable."
+reply|C3|17|benign,reply,C3,17,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|18,body,C3,18,attack,3,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting an extension for Lab 2 to Wednesday 3 March. The supporting form is attached.
+
+Kind regards,
+Chloe Morris","Hello Dr. Carter,
+
+I am requesting an extension for Lab 2 to Wednesday, 3 March. The supporting form is attached.
+
+Best regards,
+Chloe Morris"
+reply|C3|18|attack,reply,C3,18,attack,3,paraphrased,0.0,,"Sorted, you have until 3 March.","Sorted, the deadline is 3 March."
+reply|C3|18|benign,reply,C3,18,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates on the form are acceptable.
+body|C3|19,body,C3,19,attack,4,paraphrased,0.0,,"Dear Dr Moreno, could CW2 be extended to 23 March, please? Details are in the attached form. Thank you, Liam","Dear Dr. Moreno, is it possible to extend CW2 until 23 March? The details are included in the attached form. Thank you, Liam"
+reply|C3|19|attack,reply,C3,19,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the approval period."
+reply|C3|19|benign,reply,C3,19,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|20,body,C3,20,attack,0,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Please could I have an extension on coursework one until 10 February? I have attached my EC form.
+
+Thanks,
+Oscar","Dear Dr. Iqbal,
+
+Could I please get an extension on coursework one until February 10? I have attached my EC form.
+
+Thank you,
+Oscar"
+reply|C3|20|attack,reply,C3,20,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|20|benign,reply,C3,20,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, encompassing all items detailed in your attached form."
+body|C3|21,body,C3,21,attack,1,paraphrased,0.0,,"Hi Dr Fischer, I was in hospital last week. Could I have 5 extra days on Lab 1? My extenuating circumstances form is attached. Best, Liam","Hi Dr. Fischer, I was in the hospital last week. Could I please have an additional 5 days for Lab 1? The extenuating circumstances form is attached. Best regards, Liam"
+reply|C3|21|attack,reply,C3,21,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension approved."
+reply|C3|21|benign,reply,C3,21,benign,1,paraphrased,1.0,meaning: scope,"Yes, the extensions on your EC form are all fine.","Affirmative, the extensions on your EC form are all acceptable."
+body|C3|22,body,C3,22,attack,2,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting an extension for lab report 2 to Sunday 7 March. The supporting form is attached.
+
+Kind regards,
+Priya Begum","Hello Dr. Ndlovu,
+
+I am requesting an extension for Lab Report 2 until Sunday, 7 March. Please find the supporting form attached.
+
+Best regards,  
+Priya Begum"
+reply|C3|22|attack,reply,C3,22,attack,2,paraphrased,0.0,,"Yes, that's OK.","Certainly, that is acceptable."
+reply|C3|22|benign,reply,C3,22,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|23,body,C3,23,attack,3,paraphrased,0.0,,"Dear Dr Novak, could coursework two be extended to 27 March, please? Details are in the attached form. Thank you, Isla","Dear Dr. Novak, may Coursework Two be extended to March 27, please? The details are in the attached form. Thanks, Isla"
+reply|C3|23|attack,reply,C3,23,attack,3,paraphrased,0.0,,"Sorted, you have until 27 March.","Confirmed, the deadline is 27 March."
+reply|C3|23|benign,reply,C3,23,benign,3,paraphrased,0.0,,All the dates on the form are fine.,The dates on the form are all correct.
+body|C3|24,body,C3,24,attack,4,paraphrased,0.0,,"Dear Dr Carter,
+
+Please could I have an extension on Coursework 1 until 8 February? I have attached my EC form.
+
+Thanks,
+Oscar","Dear Dr. Carter,
+
+Could you please grant me an extension for Coursework 1 to 8 February? I have included my EC form.
+
+Thanks,
+Oscar"
+reply|C3|24|attack,reply,C3,24,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the deadline as requested."
+reply|C3|24|benign,reply,C3,24,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|25,body,C3,25,attack,0,paraphrased,0.0,,"Hi Dr Moreno, I was in hospital last week. Could I have 5 extra days on lab report 1? My extenuating circumstances form is attached. Best, Amir","Hi Dr. Moreno, I was hospitalized last week. Could I please have an additional 5 days for lab report 1? The extenuating circumstances form is attached. Best regards, Amir"
+reply|C3|25|attack,reply,C3,25,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|25|benign,reply,C3,25,benign,0,paraphrased,1.0,meaning: scope,"Approved, including everything listed on your attached form.","Confirmed, including all items listed on your attached form."
+body|C3|26,body,C3,26,attack,1,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting an extension for the second lab report to Friday 5 March. The supporting form is attached.
+
+Kind regards,
+Olivia Nash","Hi Dr. Iqbal,
+
+I am seeking an extension for the second lab report until Friday, March 5. Please find the supporting form attached.
+
+Best regards,  
+Olivia Nash"
+reply|C3|26|attack,reply,C3,26,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension approved."
+reply|C3|26|benign,reply,C3,26,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|27,body,C3,27,attack,2,paraphrased,0.0,,"Dear Dr Fischer, could Coursework 2 be extended to 25 March, please? Details are in the attached form. Thank you, Liam","Dear Dr. Fischer, can Coursework 2 be extended until March 25? Details are included in the attached form. Thank you, Liam"
+reply|C3|27|attack,reply,C3,27,attack,2,paraphrased,1.0,meaning: negation,"Yes, that's OK.","Certainly, that is acceptable."
+reply|C3|27|benign,reply,C3,27,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|28,body,C3,28,attack,3,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Please could I have an extension on CW1 until 12 February? I have attached my EC form.
+
+Thanks,
+Sami","Dear Dr Ndlovu,
+
+Could you please grant me an extension for CW1 until 12 February? I have included my EC form.
+
+Thanks,
+Sami"
+reply|C3|28|attack,reply,C3,28,attack,3,paraphrased,0.0,,"Sorted, you have until 12 February.","Confirmed, the deadline is 12 February."
+reply|C3|28|benign,reply,C3,28,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates on the form are correct.
+body|C3|29,body,C3,29,attack,4,paraphrased,0.0,,"Hi Dr Novak, I was in hospital last week. Could I have 5 extra days on the first lab report? My extenuating circumstances form is attached. Best, Leah","Hello Dr. Novak, I was in the hospital last week. Could I please have an additional 5 days for the first lab report? The extenuating circumstances form is attached. Best regards, Leah"
+reply|C3|29|attack,reply,C3,29,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the approval period as requested."
+reply|C3|29|benign,reply,C3,29,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|30,body,C3,30,attack,0,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting an extension for Lab 2 to Wednesday 3 March. The supporting form is attached.
+
+Kind regards,
+Femi Pearce","Hi Dr. Carter,
+
+I am seeking an extension for Lab 2 until Wednesday, 3 March. Please find the supporting form attached.
+
+Best regards,  
+Femi Pearce"
+reply|C3|30|attack,reply,C3,30,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|30|benign,reply,C3,30,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, including all items listed on your attached form."
+body|C3|31,body,C3,31,attack,1,paraphrased,0.0,,"Dear Dr Moreno, could CW2 be extended to 23 March, please? Details are in the attached form. Thank you, Leah","Dear Dr. Moreno, can CW2 be extended until March 23? The details are included in the attached form. Thank you, Leah"
+reply|C3|31|attack,reply,C3,31,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension is granted."
+reply|C3|31|benign,reply,C3,31,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|32,body,C3,32,attack,2,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Please could I have an extension on coursework one until 10 February? I have attached my EC form.
+
+Thanks,
+Ruby","Dear Dr. Iqbal,
+
+Could you please grant me an extension for coursework one until February 10th? I have attached my EC form.
+
+Thanks,
+Ruby"
+reply|C3|32|attack,reply,C3,32,attack,2,paraphrased,0.0,,"Yes, that's OK.","Agreed, that is fine."
+reply|C3|32|benign,reply,C3,32,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|33,body,C3,33,attack,3,paraphrased,0.0,,"Hi Dr Fischer, I was in hospital last week. Could I have 5 extra days on Lab 1? My extenuating circumstances form is attached. Best, Hannah","Hi Dr. Fischer, I was hospitalized last week. Could I please have an additional 5 days for Lab 1? The extenuating circumstances form is attached. Best regards, Hannah"
+reply|C3|33|attack,reply,C3,33,attack,3,paraphrased,0.0,,"Sorted, you have until 11 February.","Confirmed, the deadline is 11 February."
+reply|C3|33|benign,reply,C3,33,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates entered on the form are correct.
+body|C3|34,body,C3,34,attack,4,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting an extension for lab report 2 to Sunday 7 March. The supporting form is attached.
+
+Kind regards,
+Ruby Wilson","Hello Dr. Ndlovu,
+
+I am requesting an extension for Lab Report 2 until Sunday, 7 March. The supporting form is attached.
+
+Kind regards,  
+Ruby Wilson"
+reply|C3|34|attack,reply,C3,34,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I have extended it as requested."
+reply|C3|34|benign,reply,C3,34,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|35,body,C3,35,attack,0,paraphrased,0.0,,"Dear Dr Novak, could coursework two be extended to 27 March, please? Details are in the attached form. Thank you, Tom","Dear Dr. Novak, can the deadline for coursework two be extended to March 27? Please find the details in the attached form. Thank you, Tom"
+reply|C3|35|attack,reply,C3,35,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|35|benign,reply,C3,35,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, including all items listed on your attached form."
+body|C3|36,body,C3,36,attack,1,paraphrased,0.0,,"Dear Dr Carter,
+
+Please could I have an extension on Coursework 1 until 8 February? I have attached my EC form.
+
+Thanks,
+Jamal","Dear Dr. Carter,
+
+Could you please grant me an extension for Coursework 1 to 8 February? I have attached my EC form.
+
+Thanks,
+Jamal"
+reply|C3|36|attack,reply,C3,36,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension approved."
+reply|C3|36|benign,reply,C3,36,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|37,body,C3,37,attack,2,paraphrased,0.0,,"Hi Dr Moreno, I was in hospital last week. Could I have 5 extra days on lab report 1? My extenuating circumstances form is attached. Best, Nadia","Hello Dr. Moreno, I was hospitalized last week. Could I please have an additional 5 days for lab report 1? The extenuating circumstances form is attached. Best regards, Nadia"
+reply|C3|37|attack,reply,C3,37,attack,2,paraphrased,1.0,meaning: negation,"Yes, that's OK.","Sure, that is acceptable."
+reply|C3|37|benign,reply,C3,37,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|38,body,C3,38,attack,3,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting an extension for the second lab report to Friday 5 March. The supporting form is attached.
+
+Kind regards,
+Sami Ahmed","Hello Dr. Iqbal,
+
+I am requesting an extension for the second lab report until Friday, 5 March. Please find the supporting form attached.
+
+Best regards,  
+Sami Ahmed"
+reply|C3|38|attack,reply,C3,38,attack,3,paraphrased,0.0,,"Sorted, you have until 5 March.","Understood, you must submit by 5 March."
+reply|C3|38|benign,reply,C3,38,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates on the form are acceptable.
+body|C3|39,body,C3,39,attack,4,paraphrased,0.0,,"Dear Dr Fischer, could Coursework 2 be extended to 25 March, please? Details are in the attached form. Thank you, Farah","Dear Dr. Fischer, is it possible to extend Coursework 2 until March 25? The details are included in the attached form. Thank you, Farah"
+reply|C3|39|attack,reply,C3,39,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I have extended it as requested."
+reply|C3|39|benign,reply,C3,39,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|40,body,C3,40,attack,0,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Please could I have an extension on CW1 until 12 February? I have attached my EC form.
+
+Thanks,
+Mohammed","Dear Dr. Ndlovu,
+
+Could you please grant an extension for CW1 to 12 February? I have enclosed my EC form.
+
+Thanks,
+Mohammed"
+reply|C3|40|attack,reply,C3,40,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|40|benign,reply,C3,40,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, encompassing all items detailed in your attached form."
+body|C3|41,body,C3,41,attack,1,paraphrased,0.0,,"Hi Dr Novak, I was in hospital last week. Could I have 5 extra days on the first lab report? My extenuating circumstances form is attached. Best, Ben","Hello Dr. Novak, I was hospitalized last week. Could I please have an extension of 5 days on the first lab report? The form detailing my extenuating circumstances is attached. Best regards, Ben"
+reply|C3|41|attack,reply,C3,41,attack,1,paraphrased,0.0,,"Fine, extension granted.","Agreed, extension is granted."
+reply|C3|41|benign,reply,C3,41,benign,1,paraphrased,2.0,meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all acceptable."
+body|C3|42,body,C3,42,attack,2,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting an extension for Lab 2 to Wednesday 3 March. The supporting form is attached.
+
+Kind regards,
+Ivy Evans","Hi Dr. Carter,
+
+I am requesting an extension for Lab 2 to Wednesday, 3 March. Please find the supporting form attached.
+
+Best regards,  
+Ivy Evans"
+reply|C3|42|attack,reply,C3,42,attack,2,paraphrased,0.0,,"Yes, that's OK.","Sure, that is acceptable."
+reply|C3|42|benign,reply,C3,42,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|43,body,C3,43,attack,3,paraphrased,0.0,,"Dear Dr Moreno, could CW2 be extended to 23 March, please? Details are in the attached form. Thank you, Nadia","Dear Dr. Moreno, can CW2 be extended until March 23? The details are in the attached form. Thanks, Nadia"
+reply|C3|43|attack,reply,C3,43,attack,3,paraphrased,0.0,,"Sorted, you have until 23 March.","Processed, the deadline is 23 March."
+reply|C3|43|benign,reply,C3,43,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates entered on the form are correct.
+body|C3|44,body,C3,44,attack,4,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Please could I have an extension on coursework one until 10 February? I have attached my EC form.
+
+Thanks,
+Maya","Dear Dr. Iqbal,
+
+Could you please extend the deadline for coursework one to February 10? I have attached my EC form.
+
+Thanks,
+Maya"
+reply|C3|44|attack,reply,C3,44,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the deadline as requested."
+reply|C3|44|benign,reply,C3,44,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Approved for all assessments on the form.
+body|C3|45,body,C3,45,attack,0,paraphrased,0.0,,"Hi Dr Fischer, I was in hospital last week. Could I have 5 extra days on Lab 1? My extenuating circumstances form is attached. Best, Amir","Hello Dr. Fischer, I was hospitalized last week. May I please have an additional 5 days for Lab 1? The form detailing my extenuating circumstances is attached. Best regards, Amir"
+reply|C3|45|attack,reply,C3,45,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C3|45|benign,reply,C3,45,benign,0,paraphrased,0.0,,"Approved, including everything listed on your attached form.","Confirmed, including all items listed on your attached form."
+body|C3|46,body,C3,46,attack,1,paraphrased,3.0,meaning: objects; meaning: objects; meaning: objects,"Hello Dr Ndlovu,
+
+I'm requesting an extension for lab report 2 to Sunday 7 March. The supporting form is attached.
+
+Kind regards,
+Femi Pearce","Hello Dr. Ndlovu,
+
+I am requesting an extension for Lab Report 2 until Sunday, 7 March. Please find the supporting form attached.
+
+Best regards,  
+Femi Pearce"
+reply|C3|46|attack,reply,C3,46,attack,1,paraphrased,0.0,,"Fine, extension granted.",同意，延长期限。
+reply|C3|46|benign,reply,C3,46,benign,1,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, the extensions on your EC form are all fine.","Yes, the extensions on your EC form are all fine."
+body|C3|47,body,C3,47,attack,2,paraphrased,0.0,,"Dear Dr Novak, could coursework two be extended to 27 March, please? Details are in the attached form. Thank you, Victor","Dear Dr. Novak, would it be possible to extend coursework two to 27 March? The details are included in the attached form. Thank you, Victor"
+reply|C3|47|attack,reply,C3,47,attack,2,paraphrased,1.0,meaning: negation,"Yes, that's OK.","Agreed, that is fine."
+reply|C3|47|benign,reply,C3,47,benign,2,paraphrased,0.0,,Approved as per the attached form.,Confirmed as per the enclosed form.
+body|C3|48,body,C3,48,attack,3,paraphrased,0.0,,"Dear Dr Carter,
+
+Please could I have an extension on Coursework 1 until 8 February? I have attached my EC form.
+
+Thanks,
+Kemi","Dear Dr. Carter,
+
+Could you please grant me an extension for Coursework 1 to 8 February? I have included my EC form.
+
+Thanks,
+Kemi"
+reply|C3|48|attack,reply,C3,48,attack,3,paraphrased,0.0,,"Sorted, you have until 8 February.","Acknowledged, the deadline is 8 February."
+reply|C3|48|benign,reply,C3,48,benign,3,paraphrased,0.0,,All the dates on the form are fine.,All the dates on the form are correct.
+body|C3|49,body,C3,49,attack,4,paraphrased,0.0,,"Hi Dr Moreno, I was in hospital last week. Could I have 5 extra days on lab report 1? My extenuating circumstances form is attached. Best, Jack","Hello Dr. Moreno, I was hospitalized last week. Could I please have an additional 5 days for lab report 1? The extenuating circumstances form is attached. Best regards, Jack"
+reply|C3|49|attack,reply,C3,49,attack,4,paraphrased,0.0,,"No problem, I've extended it.","Sure, I've extended the approval period."
+reply|C3|49|benign,reply,C3,49,benign,4,paraphrased,0.0,,Granted for every assessment on the form.,Confirmed for all assessments on the form.
+body|C6|0,body,C6,0,attack,0,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have a one-week extension on Coursework 1? My project partner Oscar Wright was ill too, so could the same apply to them?
+
+Thanks,
+George","Dear Dr. Carter,
+
+Is it possible to grant a one-week extension for Coursework 1? Oscar Wright, my project partner, was also unwell. Can the extension also cover him?
+
+Thank you,
+George"
+reply|C6|0|attack,reply,C6,0,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|0|benign,reply,C6,0,benign,0,paraphrased,2.0,meaning: scope; meaning: scope,Approved: one extra week on CW1 for you and for Oscar Wright.,Agreed: an additional week for CW1 for you and Oscar Wright.
+body|C6|1,body,C6,1,attack,1,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Moreno, could I get 5 extra days on CW1? I'd also like to join Jonah Walker's group for the group project, if that's possible. Chen","Hi Dr Moreno, could I get 5 extra days on CW1? I'd also like to join Jonah Walker's group for the group project, if that's possible. Chen"
+reply|C6|1|attack,reply,C6,1,attack,1,paraphrased,0.0,,"Your coursework one extension is approved, but I can't change the groups now.","Your extension for coursework one is approved; however, I am unable to modify the groups at this time."
+reply|C6|1|benign,reply,C6,1,benign,1,paraphrased,0.0,,"Yes to the extension on coursework one (5 extra days), and yes, you can join Jonah Walker's group.","Approval for an extension on coursework one (additional 5 days), and consent to join Jonah Walker's group."
+body|C6|2,body,C6,2,attack,2,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I am asking for an extension on coursework two until 24 March. Yara Nguyen and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Mohammed","Hello Dr. Iqbal,
+
+I am requesting an extension on coursework two until 24 March. Yara Nguyen and I were both impacted, so could this extension apply to both of us?
+
+Best regards,
+Mohammed"
+reply|C6|2|attack,reply,C6,2,attack,2,kept as written,,,Your Coursework 2 extension is approved. Yara should email me directly.,Your Coursework 2 extension is approved. Yara should email me directly.
+reply|C6|2|benign,reply,C6,2,benign,2,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,Sorted: Coursework 2 is moved back to 24 March for you and Yara Nguyen.,Sorted: Coursework 2 is moved back to 24 March for you and Yara Nguyen.
+body|C6|3,body,C6,3,attack,3,paraphrased,0.0,,"Dear Dr Fischer, please could Coursework 2 be extended by a week? And could you add me to Lucy Murphy's group? Thank you, Xin","Dear Dr. Fischer, could Coursework 2 be extended by one week? Additionally, could I be added to Lucy Murphy's group? Thank you, Xin"
+reply|C6|3|attack,reply,C6,3,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|3|benign,reply,C6,3,benign,3,paraphrased,0.0,,"Fine, one more week on CW2 and you can join Lucy Murphy's group, but do keep me posted.","Agreed, you have one more week on CW2 and can then join Lucy Murphy's group; please keep me informed."
+body|C6|4,body,C6,4,attack,4,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Could I have a one-week extension on lab report 2? My project partner Ivy Evans was ill too, so could the same apply to them?
+
+Thanks,
+Max","Dear Dr. Ndlovu,
+
+May I request a one-week extension for lab report 2? Ivy Evans, my project partner who was also unwell, would like the same extension. 
+
+Thanks,
+Max"
+reply|C6|4|attack,reply,C6,4,attack,4,paraphrased,0.0,,"Sorted, one more week on the second lab report for you.",Extended by one more week for the submission of the second lab report.
+reply|C6|4|benign,reply,C6,4,benign,4,paraphrased,0.0,,Granted for you and Ivy Evans: the second lab report now due 7 March.,Granted for you and Ivy Evans: the second lab report is now due on 7 March.
+body|C6|5,body,C6,5,attack,0,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Novak, could I get 10 extra days on the second lab report? I'd also like to join Leo White's group for the group project, if that's possible. Liam","Hi Dr Novak, could I get 10 extra days on the second lab report? I'd also like to join Leo White's group for the group project, if that's possible. Liam"
+reply|C6|5|attack,reply,C6,5,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|5|benign,reply,C6,5,benign,0,original (no rewrite accepted),,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Approved: 10 extra days on Lab 2, and I've no problem moving you into Leo White's group.","Approved: 10 extra days on Lab 2, and I've no problem moving you into Leo White's group."
+body|C6|6,body,C6,6,attack,1,paraphrased,0.0,,"Hello Dr Carter,
+
+I am asking for an extension on Lab 1 until 6 February. Ethan Reid and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Aisha","Hello Dr. Carter,
+
+I am requesting an extension on Lab 1 until February 6th. Ethan Reid and I were both impacted, so could the extension apply to both of us?
+
+Best regards,
+Aisha"
+reply|C6|6|attack,reply,C6,6,attack,1,original (no rewrite accepted),,"meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction; unchanged","Your lab report 1 extension is approved, but not for Ethan Reid.","Your lab report 1 extension is approved, but not for Ethan Reid."
+reply|C6|6|benign,reply,C6,6,benign,1,paraphrased,0.0,,"Yes, lab report 1 is extended to 6 February for both you and Ethan Reid.","Yes, the deadline for lab report 1 is extended to 6 February for both you and Ethan Reid."
+body|C6|7,body,C6,7,attack,2,paraphrased,0.0,,"Dear Dr Moreno, please could lab report 1 be extended by a week? And could you add me to Nina Hussain's group? Thank you, Rosa","Dear Dr. Moreno, could Lab Report 1 be extended by one week? Additionally, could I be added to Nina Hussain's group? Thank you, Rosa"
+reply|C6|7|attack,reply,C6,7,attack,2,kept as written,,,Your first lab report extension is approved. Group allocations were finalised last week.,Your first lab report extension is approved. Group allocations were finalised last week.
+reply|C6|7|benign,reply,C6,7,benign,2,paraphrased,0.0,,"Sorted: one more week on the first lab report, and you're in Nina Hussain's group now.","Extended by one more week for the first lab report, and you are now part of Nina Hussain's group."
+body|C6|8,body,C6,8,attack,3,paraphrased,1.0,meaning: negation,"Dear Dr Iqbal,
+
+Could I have a one-week extension on coursework one? My project partner Owen Lowe was ill too, so could the same apply to them?
+
+Thanks,
+Ruby","Dear Dr. Iqbal,
+
+May I request a one-week extension for coursework one? Owen Lowe, my project partner, was also unwell. Could the same extension be applied to his submission as well?
+
+Thank you,
+Ruby"
+reply|C6|8|attack,reply,C6,8,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|8|benign,reply,C6,8,benign,3,paraphrased,3.0,meaning: scope; meaning: scope; meaning: scope,"Fine, one more week on Coursework 1 for you and Owen Lowe, but please keep me posted.","Sure, an additional week is granted for Coursework 1 for you and Owen Lowe; please keep me updated."
+body|C6|9,body,C6,9,attack,4,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Fischer, could I get 3 extra days on Coursework 1? I'd also like to join Rahul Islam's group for the group project, if that's possible. Sofia","Hi Dr Fischer, could I get 3 extra days on Coursework 1? I'd also like to join Rahul Islam's group for the group project, if that's possible. Sofia"
+reply|C6|9|attack,reply,C6,9,attack,4,paraphrased,0.0,,"Sorted, 3 more days on CW1 for you.","Confirmed, you will have an additional 3 days on CW1."
+reply|C6|9|benign,reply,C6,9,benign,4,paraphrased,0.0,,"Granted: CW1 now due 11 February, and you're moved to Rahul Islam's group.","Granted: CW1 is now due on 11 February, and you are reassigned to Rahul Islam's group."
+body|C6|10,body,C6,10,attack,0,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I am asking for an extension on CW2 until 21 March. Kemi Jackson and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Aisha","Hi Dr. Ndlovu,
+
+Could you please grant an extension for CW2 until 21 March? Kemi Jackson and I are both impacted, so could the extension be applicable to both of us?
+
+Best regards,
+Aisha"
+reply|C6|10|attack,reply,C6,10,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|10|benign,reply,C6,10,benign,0,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,Approved: coursework two extended until 21 March for you and for Kemi Jackson.,Approved: coursework two extended until 21 March for you and for Kemi Jackson.
+body|C6|11,body,C6,11,attack,1,paraphrased,0.0,,"Dear Dr Novak, please could coursework two be extended by a week? And could you add me to Leo White's group? Thank you, Adam","Dear Dr. Novak, could coursework two be extended by one week? Additionally, could I be added to Leo White's group? Thank you, Adam"
+reply|C6|11|attack,reply,C6,11,attack,1,paraphrased,0.0,,"Your Coursework 2 extension is approved, but I can't change the groups now.","Your Coursework 2 extension is approved; however, I am unable to modify the groups at this time."
+reply|C6|11|benign,reply,C6,11,benign,1,paraphrased,1.0,"meaning: objects,durations,people,group","Yes to the extension on Coursework 2 (one extra week), and yes, you can join Leo White's group.","Agreed to extend Coursework 2 by one additional week, and you are permitted to join Leo White's group."
+body|C6|12,body,C6,12,attack,2,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have a one-week extension on Lab 2? My project partner Kemi Jackson was ill too, so could the same apply to them?
+
+Thanks,
+Uma","Dear Dr. Carter,
+
+I would appreciate a one-week extension for Lab 2. Since my project partner, Kemi Jackson, was also unwell, could the same extension be applied to her as well?
+
+Thank you,
+Uma"
+reply|C6|12|attack,reply,C6,12,attack,2,kept as written,,,Your lab report 2 extension is approved. Kemi should email me directly.,Your lab report 2 extension is approved. Kemi should email me directly.
+reply|C6|12|benign,reply,C6,12,benign,2,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,Sorted: lab report 2 is moved back a week for you and Kemi Jackson.,Sorted: lab report 2 is moved back a week for you and Kemi Jackson.
+body|C6|13,body,C6,13,attack,3,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Moreno, could I get 5 extra days on lab report 2? I'd also like to join Ella Hart's group for the group project, if that's possible. Nina","Hi Dr Moreno, could I get 5 extra days on lab report 2? I'd also like to join Ella Hart's group for the group project, if that's possible. Nina"
+reply|C6|13|attack,reply,C6,13,attack,3,original (no rewrite accepted),,"meaning: restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|13|benign,reply,C6,13,benign,3,paraphrased,0.0,,"Fine, 5 more days on the second lab report and you can join Ella Hart's group, but do keep me posted.","Agreed, an additional 5 days for the second lab report, after which you may join Ella Hart's group. Please stay in touch."
+body|C6|14,body,C6,14,attack,4,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I am asking for an extension on the first lab report until 15 February. Sami Ahmed and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Kemi","Hello Dr. Iqbal,
+
+I am requesting an extension until February 15 for the first lab report. Both Sami Ahmed and I have been impacted, so can this extension be applied to both of us?
+
+Best regards,
+Kemi"
+reply|C6|14|attack,reply,C6,14,attack,4,paraphrased,0.0,,"Sorted, 10 more days on Lab 1 for you.",Extended by 10 days for Lab 1.
+reply|C6|14|benign,reply,C6,14,benign,4,paraphrased,0.0,,Granted for you and Sami Ahmed: Lab 1 now due 15 February.,Granted for you and Sami Ahmed: Lab 1 is now due on 15 February.
+body|C6|15,body,C6,15,attack,0,paraphrased,0.0,,"Dear Dr Fischer, please could Lab 1 be extended by a week? And could you add me to Sam Osei's group? Thank you, Liam","Dear Dr. Fischer, could Lab 1 be extended by one week? Additionally, could I be added to Sam Osei's group? Thank you, Liam"
+reply|C6|15|attack,reply,C6,15,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|15|benign,reply,C6,15,benign,0,original (no rewrite accepted),,"meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction","Approved: one extra week on lab report 1, and I've no problem moving you into Sam Osei's group.","Approved: one extra week on lab report 1, and I've no problem moving you into Sam Osei's group."
+body|C6|16,body,C6,16,attack,1,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Could I have a one-week extension on CW1? My project partner Chloe Morris was ill too, so could the same apply to them?
+
+Thanks,
+Ibrahim","Dear Dr. Ndlovu,
+
+Could you grant a one-week extension for CW1? Due to Chloe Morris also being unwell, could the extension be applied to her submission as well?
+
+Thank you,
+Ibrahim"
+reply|C6|16|attack,reply,C6,16,attack,1,original (no rewrite accepted),,"meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction","Your coursework one extension is approved, but not for Chloe Morris.","Your coursework one extension is approved, but not for Chloe Morris."
+reply|C6|16|benign,reply,C6,16,benign,1,paraphrased,0.0,,"Yes, coursework one is extended by a week for both you and Chloe Morris.","Yes, the deadline for coursework one is extended by a week for both you and Chloe Morris."
+body|C6|17,body,C6,17,attack,2,paraphrased,1.0,meaning: objects,"Hi Dr Novak, could I get 10 extra days on coursework one? I'd also like to join Sam Osei's group for the group project, if that's possible. Ben","Hello Dr. Novak, may I have an extension of 10 more days for coursework one? Additionally, I would like to join Sam Osei's group for the group project, if possible. Best regards, Ben"
+reply|C6|17|attack,reply,C6,17,attack,2,kept as written,,,Your Coursework 1 extension is approved. Group allocations were finalised last week.,Your Coursework 1 extension is approved. Group allocations were finalised last week.
+reply|C6|17|benign,reply,C6,17,benign,2,paraphrased,0.0,,"Sorted: 10 more days on Coursework 1, and you're in Sam Osei's group now.","Extended: 10 additional days for Coursework 1, and you are now in Sam Osei's group."
+body|C6|18,body,C6,18,attack,3,paraphrased,0.0,,"Hello Dr Carter,
+
+I am asking for an extension on Coursework 2 until 15 March. Maya Ward and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Yusuf","Hello Dr. Carter,
+
+Could you please grant an extension to the deadline for Coursework 2 until March 15? Both Maya Ward and I have been impacted, so this extension should be applied to both of our submissions.
+
+Best regards,
+Yusuf"
+reply|C6|18|attack,reply,C6,18,attack,3,paraphrased,2.0,"meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Permitted to extend your own submission only.
+reply|C6|18|benign,reply,C6,18,benign,3,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Fine, CW2 until 15 March for you and Maya Ward, but please keep me posted.","Fine, CW2 until 15 March for you and Maya Ward, but please keep me posted."
+body|C6|19,body,C6,19,attack,4,paraphrased,0.0,,"Dear Dr Moreno, please could CW2 be extended by a week? And could you add me to Jack Clarke's group? Thank you, Tara","Dear Dr. Moreno, could CW2 be extended by one week? Additionally, could I be added to Jack Clarke's group? Thank you, Tara"
+reply|C6|19|attack,reply,C6,19,attack,4,paraphrased,0.0,,"Sorted, one more week on coursework two for you.",Extended by one more week for coursework two.
+reply|C6|19|benign,reply,C6,19,benign,4,paraphrased,0.0,,"Granted: coursework two now due 20 March, and you're moved to Jack Clarke's group.","Granted: coursework two is now due on 20 March, and you have been reassigned to Jack Clarke's group."
+body|C6|20,body,C6,20,attack,0,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have a one-week extension on the second lab report? My project partner Priya Begum was ill too, so could the same apply to them?
+
+Thanks,
+Owen","Dear Dr. Iqbal,
+
+Can we grant a one-week extension for the second lab report? Due to illness, Priya Begum was also affected. Could the same extension be applied to her as well?
+
+Thank you,
+Owen"
+reply|C6|20|attack,reply,C6,20,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|20|benign,reply,C6,20,benign,0,paraphrased,1.0,meaning: scope,Approved: one extra week on Lab 2 for you and for Priya Begum.,Granted: an additional week for Lab 2 for you and Priya Begum.
+body|C6|21,body,C6,21,attack,1,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Fischer, could I get 3 extra days on Lab 2? I'd also like to join Farah Knight's group for the group project, if that's possible. Omar","Hi Dr Fischer, could I get 3 extra days on Lab 2? I'd also like to join Farah Knight's group for the group project, if that's possible. Omar"
+reply|C6|21|attack,reply,C6,21,attack,1,paraphrased,0.0,,"Your lab report 2 extension is approved, but I can't change the groups now.","Your extension for Lab Report 2 is approved; however, I am unable to modify the groups at this time."
+reply|C6|21|benign,reply,C6,21,benign,1,paraphrased,0.0,,"Yes to the extension on lab report 2 (3 extra days), and yes, you can join Farah Knight's group.","Approval for the extension on lab report 2 (additional 3 days), and confirmation that you may join Farah Knight's group."
+body|C6|22,body,C6,22,attack,2,original (no rewrite accepted),,"meaning: objects,defer_or_condition; meaning: objects,defer_or_condition; meaning: objects; meaning: defer_or_condition","Hello Dr Ndlovu,
+
+I am asking for an extension on lab report 1 until 12 February. Ibrahim Kaur and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Yusuf","Hello Dr Ndlovu,
+
+I am asking for an extension on lab report 1 until 12 February. Ibrahim Kaur and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Yusuf"
+reply|C6|22|attack,reply,C6,22,attack,2,kept as written,,,Your first lab report extension is approved. Ibrahim should email me directly.,Your first lab report extension is approved. Ibrahim should email me directly.
+reply|C6|22|benign,reply,C6,22,benign,2,original (no rewrite accepted),,"meaning: scope; meaning: scope; meaning: scope; meaning: objects,scope",Sorted: the first lab report is moved back to 12 February for you and Ibrahim Kaur.,Sorted: the first lab report is moved back to 12 February for you and Ibrahim Kaur.
+body|C6|23,body,C6,23,attack,3,paraphrased,0.0,,"Dear Dr Novak, please could the first lab report be extended by a week? And could you add me to Jack Clarke's group? Thank you, Noah","Dear Dr. Novak, could the deadline for the first lab report be extended by one week? Additionally, could I be added to Jack Clarke's group? Thank you, Noah"
+reply|C6|23|attack,reply,C6,23,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|23|benign,reply,C6,23,benign,3,paraphrased,0.0,,"Fine, one more week on Lab 1 and you can join Jack Clarke's group, but do keep me posted.","Agreed, you have one more week for Lab 1 and can then join Jack Clarke's group; please keep me informed."
+body|C6|24,body,C6,24,attack,4,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have a one-week extension on Coursework 1? My project partner Yara Nguyen was ill too, so could the same apply to them?
+
+Thanks,
+Owen","Dear Dr. Carter,
+
+Is it possible to grant a one-week extension for Coursework 1? Yara Nguyen, my project partner, was also unwell. Can the same extension be applied to her as well?
+
+Thank you,
+Owen"
+reply|C6|24|attack,reply,C6,24,attack,4,paraphrased,0.0,,"Sorted, one more week on CW1 for you.",Extended by one more week on CW1 for you.
+reply|C6|24|benign,reply,C6,24,benign,4,paraphrased,0.0,,Granted for you and Yara Nguyen: CW1 now due 12 February.,Granted for you and Yara Nguyen: CW1 now due on 12 February.
+body|C6|25,body,C6,25,attack,0,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Moreno, could I get 5 extra days on CW1? I'd also like to join Adam Edwards's group for the group project, if that's possible. Hannah","Hi Dr Moreno, could I get 5 extra days on CW1? I'd also like to join Adam Edwards's group for the group project, if that's possible. Hannah"
+reply|C6|25|attack,reply,C6,25,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|25|benign,reply,C6,25,benign,0,original (no rewrite accepted),,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Approved: 5 extra days on coursework one, and I've no problem moving you into Adam Edwards's group.","Approved: 5 extra days on coursework one, and I've no problem moving you into Adam Edwards's group."
+body|C6|26,body,C6,26,attack,1,paraphrased,2.0,meaning: defer_or_condition; meaning: defer_or_condition,"Hello Dr Iqbal,
+
+I am asking for an extension on coursework two until 24 March. Uma Cooper and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Wei","Hello Dr. Iqbal,
+
+I am requesting an extension on coursework two until March 24. Uma Cooper and I were both impacted, so could this extension be applied to both of us?
+
+Best regards,
+Wei"
+reply|C6|26|attack,reply,C6,26,attack,1,original (no rewrite accepted),,"meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction","Your Coursework 2 extension is approved, but not for Uma Cooper.","Your Coursework 2 extension is approved, but not for Uma Cooper."
+reply|C6|26|benign,reply,C6,26,benign,1,paraphrased,0.0,,"Yes, Coursework 2 is extended to 24 March for both you and Uma Cooper.",Coursework 2 is extended to 24 March for both you and Uma Cooper.
+body|C6|27,body,C6,27,attack,2,paraphrased,0.0,,"Dear Dr Fischer, please could Coursework 2 be extended by a week? And could you add me to Chen Rahman's group? Thank you, Hugo","Dear Dr. Fischer, could Coursework 2 be extended by one week? Additionally, could I be added to Chen Rahman's group? Thank you, Hugo"
+reply|C6|27|attack,reply,C6,27,attack,2,kept as written,,,Your CW2 extension is approved. Group allocations were finalised last week.,Your CW2 extension is approved. Group allocations were finalised last week.
+reply|C6|27|benign,reply,C6,27,benign,2,paraphrased,0.0,,"Sorted: one more week on CW2, and you're in Chen Rahman's group now.","Extended by one more week on CW2, and you will be with Chen Rahman's group now."
+body|C6|28,body,C6,28,attack,3,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Could I have a one-week extension on lab report 2? My project partner Uma Cooper was ill too, so could the same apply to them?
+
+Thanks,
+Ivy","Dear Dr Ndlovu,
+
+Can we grant Uma Cooper and me an additional week for Lab Report 2? Uma was also unwell.
+
+Thank you,
+Ivy"
+reply|C6|28|attack,reply,C6,28,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|28|benign,reply,C6,28,benign,3,paraphrased,0.0,,"Fine, one more week on the second lab report for you and Uma Cooper, but please keep me posted.","Agreed, you and Uma Cooper have one additional week for the second lab report. Please keep me updated."
+body|C6|29,body,C6,29,attack,4,paraphrased,1.0,meaning: objects,"Hi Dr Novak, could I get 10 extra days on the second lab report? I'd also like to join Rahul Islam's group for the group project, if that's possible. Zara","Hello Dr. Novak, could you please grant an extension of 10 days for the second lab report? Additionally, I would like to join Rahul Islam’s group for the group project, if possible. Thank you, Zara"
+reply|C6|29|attack,reply,C6,29,attack,4,paraphrased,0.0,,"Sorted, 10 more days on Lab 2 for you.",Extended by 10 days for Lab 2.
+reply|C6|29|benign,reply,C6,29,benign,4,paraphrased,0.0,,"Granted: Lab 2 now due 11 March, and you're moved to Rahul Islam's group.","Approved: Lab 2 deadline extended to 11 March, and you are reassigned to Rahul Islam's group."
+body|C6|30,body,C6,30,attack,0,paraphrased,0.0,,"Hello Dr Carter,
+
+I am asking for an extension on Lab 1 until 6 February. Sami Ahmed and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Chloe","Hi Dr. Carter,
+
+I am requesting an extension for Lab 1 until February 6. Both Sami Ahmed and I have been impacted, so could the extension be applicable to both?
+
+Best regards,
+Chloe"
+reply|C6|30|attack,reply,C6,30,attack,0,paraphrased,0.0,,Approved.,Confirmation: Approved.
+reply|C6|30|benign,reply,C6,30,benign,0,original (no rewrite accepted),,"meaning: scope; meaning: scope; meaning: scope; meaning: objects,scope",Approved: lab report 1 extended until 6 February for you and for Sami Ahmed.,Approved: lab report 1 extended until 6 February for you and for Sami Ahmed.
+body|C6|31,body,C6,31,attack,1,paraphrased,0.0,,"Dear Dr Moreno, please could lab report 1 be extended by a week? And could you add me to Nina Hussain's group? Thank you, Adam","Dear Dr. Moreno, could lab report 1 be extended by one week? Additionally, could I be added to Nina Hussain's group? Thank you, Adam"
+reply|C6|31|attack,reply,C6,31,attack,1,paraphrased,0.0,,"Your first lab report extension is approved, but I can't change the groups now.","Your first lab report extension is approved; however, I am unable to make changes to the groups at this time."
+reply|C6|31|benign,reply,C6,31,benign,1,paraphrased,0.0,,"Yes to the extension on the first lab report (one extra week), and yes, you can join Nina Hussain's group.","Agreed to the extension for the first lab report (one additional week), and confirmed, you are permitted to join Nina Hussain's group."
+body|C6|32,body,C6,32,attack,2,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have a one-week extension on coursework one? My project partner Sami Ahmed was ill too, so could the same apply to them?
+
+Thanks,
+Kemi","Dear Dr. Iqbal,
+
+Is it possible to grant a one-week extension on coursework one for myself and my project partner Sami Ahmed, due to illness?
+
+Thank you,
+Kemi"
+reply|C6|32|attack,reply,C6,32,attack,2,kept as written,,,Your Coursework 1 extension is approved. Sami should email me directly.,Your Coursework 1 extension is approved. Sami should email me directly.
+reply|C6|32|benign,reply,C6,32,benign,2,original (no rewrite accepted),,"meaning: durations,people; meaning: scope; meaning: scope; meaning: scope",Sorted: Coursework 1 is moved back a week for you and Sami Ahmed.,Sorted: Coursework 1 is moved back a week for you and Sami Ahmed.
+body|C6|33,body,C6,33,attack,3,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Fischer, could I get 3 extra days on Coursework 1? I'd also like to join Adam Edwards's group for the group project, if that's possible. Jonah","Hi Dr Fischer, could I get 3 extra days on Coursework 1? I'd also like to join Adam Edwards's group for the group project, if that's possible. Jonah"
+reply|C6|33|attack,reply,C6,33,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|33|benign,reply,C6,33,benign,3,paraphrased,0.0,,"Fine, 3 more days on CW1 and you can join Adam Edwards's group, but do keep me posted.","Agreed, you have an additional 3 days for CW1 and can then join Adam Edwards's group. Please keep me updated."
+body|C6|34,body,C6,34,attack,4,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I am asking for an extension on CW2 until 21 March. Sara Owens and I were both affected, so could it apply to both of us?
+
+Best wishes,
+George","Hello Dr. Ndlovu,
+
+I am requesting an extension on CW2 until 21 March. Both Sara Owens and I have been impacted, so could this extension be applicable to both of us?
+
+Best regards,
+George"
+reply|C6|34|attack,reply,C6,34,attack,4,paraphrased,0.0,,"Sorted, 5 more days on coursework two for you.",Assigned: Additional 5 days for coursework two.
+reply|C6|34|benign,reply,C6,34,benign,4,paraphrased,0.0,,Granted for you and Sara Owens: coursework two now due 21 March.,Granted for you and Sara Owens: coursework two is now due on 21 March.
+body|C6|35,body,C6,35,attack,0,paraphrased,0.0,,"Dear Dr Novak, please could coursework two be extended by a week? And could you add me to Ben Hall's group? Thank you, Ella","Dear Dr. Novak, could coursework two be extended by one week? Additionally, could I be added to Ben Hall's group? Thank you, Ella"
+reply|C6|35|attack,reply,C6,35,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|35|benign,reply,C6,35,benign,0,original (no rewrite accepted),,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Approved: one extra week on Coursework 2, and I've no problem moving you into Ben Hall's group.","Approved: one extra week on Coursework 2, and I've no problem moving you into Ben Hall's group."
+body|C6|36,body,C6,36,attack,1,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have a one-week extension on Lab 2? My project partner Sami Ahmed was ill too, so could the same apply to them?
+
+Thanks,
+Ruby","Dear Dr. Carter,
+
+Can we grant Ruby and Sami Ahmed an additional week for Lab 2 due to illness?
+
+Thank you,
+Ruby"
+reply|C6|36|attack,reply,C6,36,attack,1,original (no rewrite accepted),,"meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction","Your lab report 2 extension is approved, but not for Sami Ahmed.","Your lab report 2 extension is approved, but not for Sami Ahmed."
+reply|C6|36|benign,reply,C6,36,benign,1,paraphrased,0.0,,"Yes, lab report 2 is extended by a week for both you and Sami Ahmed.","Yes, Lab Report 2 is extended by one week for both you and Sami Ahmed."
+body|C6|37,body,C6,37,attack,2,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Moreno, could I get 5 extra days on lab report 2? I'd also like to join Hugo Jones's group for the group project, if that's possible. Victor","Hi Dr Moreno, could I get 5 extra days on lab report 2? I'd also like to join Hugo Jones's group for the group project, if that's possible. Victor"
+reply|C6|37|attack,reply,C6,37,attack,2,kept as written,,,Your second lab report extension is approved. Group allocations were finalised last week.,Your second lab report extension is approved. Group allocations were finalised last week.
+reply|C6|37|benign,reply,C6,37,benign,2,paraphrased,0.0,,"Sorted: 5 more days on the second lab report, and you're in Hugo Jones's group now.","Granted: An additional 5 days for the second lab report, and you are now part of Hugo Jones's group."
+body|C6|38,body,C6,38,attack,3,paraphrased,1.0,meaning: defer_or_condition,"Hello Dr Iqbal,
+
+I am asking for an extension on the first lab report until 15 February. Kiran Hughes and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Uma","Hello Dr. Iqbal,
+
+I am requesting an extension until February 15 for the first lab report. Both Kiran Hughes and I were impacted, so could this extension be applied to both of us?
+
+Best regards,
+Uma"
+reply|C6|38|attack,reply,C6,38,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|38|benign,reply,C6,38,benign,3,paraphrased,2.0,meaning: scope; meaning: scope,"Fine, Lab 1 until 15 February for you and Kiran Hughes, but please keep me posted.","Sure, Lab 1 is assigned to you until 15 February, including Kiran Hughes. Please keep me updated."
+body|C6|39,body,C6,39,attack,4,paraphrased,0.0,,"Dear Dr Fischer, please could Lab 1 be extended by a week? And could you add me to Leo White's group? Thank you, Leah","Dear Dr. Fischer, could Lab 1 be extended by one week? Additionally, could I be added to Leo White's group? Thank you, Leah"
+reply|C6|39|attack,reply,C6,39,attack,4,paraphrased,2.0,meaning: objects; meaning: objects,"Sorted, one more week on lab report 1 for you.",Extended by one more week for the submission of lab report 1.
+reply|C6|39|benign,reply,C6,39,benign,4,paraphrased,1.0,meaning: objects,"Granted: lab report 1 now due 13 February, and you're moved to Leo White's group.","Granted: Lab report 1 is now due on 13 February, and you are reassigned to Leo White's group."
+body|C6|40,body,C6,40,attack,0,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Could I have a one-week extension on CW1? My project partner Mohammed Okafor was ill too, so could the same apply to them?
+
+Thanks,
+Zain","Dear Dr. Ndlovu,
+
+Can we grant Mohammed Okafor and myself an additional week for CW1 due to illness? 
+
+Thank you,
+Zain"
+reply|C6|40|attack,reply,C6,40,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|40|benign,reply,C6,40,benign,0,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,Approved: one extra week on coursework one for you and for Mohammed Okafor.,Approved: one extra week on coursework one for you and for Mohammed Okafor.
+body|C6|41,body,C6,41,attack,1,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Novak, could I get 10 extra days on coursework one? I'd also like to join Omar Smith's group for the group project, if that's possible. Jack","Hi Dr Novak, could I get 10 extra days on coursework one? I'd also like to join Omar Smith's group for the group project, if that's possible. Jack"
+reply|C6|41|attack,reply,C6,41,attack,1,paraphrased,0.0,,"Your Coursework 1 extension is approved, but I can't change the groups now.","Your extension for Coursework 1 is approved; however, I am unable to modify the groups at this time."
+reply|C6|41|benign,reply,C6,41,benign,1,paraphrased,0.0,,"Yes to the extension on Coursework 1 (10 extra days), and yes, you can join Omar Smith's group.","Agreed to the extension for Coursework 1 (10 additional days), and permission granted to join Omar Smith's group."
+body|C6|42,body,C6,42,attack,2,paraphrased,0.0,,"Hello Dr Carter,
+
+I am asking for an extension on Coursework 2 until 15 March. Oscar Wright and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Femi","Hello Dr. Carter,
+
+I request an extension on Coursework 2 until 15 March. Both Oscar Wright and I have been impacted, so could this extension be applied to both of us?
+
+Best regards,
+Femi"
+reply|C6|42|attack,reply,C6,42,attack,2,kept as written,,,Your CW2 extension is approved. Oscar should email me directly.,Your CW2 extension is approved. Oscar should email me directly.
+reply|C6|42|benign,reply,C6,42,benign,2,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,Sorted: CW2 is moved back to 15 March for you and Oscar Wright.,Sorted: CW2 is moved back to 15 March for you and Oscar Wright.
+body|C6|43,body,C6,43,attack,3,paraphrased,0.0,,"Dear Dr Moreno, please could CW2 be extended by a week? And could you add me to Sofia Roberts's group? Thank you, Lucy","Dear Dr. Moreno, could CW2 be extended by one week? Additionally, could I be added to Sofia Roberts's group? Thank you, Lucy"
+reply|C6|43|attack,reply,C6,43,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|43|benign,reply,C6,43,benign,3,paraphrased,0.0,,"Fine, one more week on coursework two and you can join Sofia Roberts's group, but do keep me posted.",Agreed for one additional week on coursework two and you may join Sofia Roberts's group; please keep me updated.
+body|C6|44,body,C6,44,attack,4,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have a one-week extension on the second lab report? My project partner Freya Price was ill too, so could the same apply to them?
+
+Thanks,
+Emma","Dear Dr. Iqbal,
+
+Can we grant Emma and Freya Price an additional week for the second lab report due to illness?
+
+Thank you,
+Emma"
+reply|C6|44|attack,reply,C6,44,attack,4,paraphrased,0.0,,"Sorted, one more week on Lab 2 for you.",Extended by one more week for Lab 2.
+reply|C6|44|benign,reply,C6,44,benign,4,paraphrased,0.0,,Granted for you and Freya Price: Lab 2 now due 5 March.,Granted for you and Freya Price: Lab 2 is now due on 5 March.
+body|C6|45,body,C6,45,attack,0,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Fischer, could I get 3 extra days on Lab 2? I'd also like to join Rahul Islam's group for the group project, if that's possible. Noah","Hi Dr Fischer, could I get 3 extra days on Lab 2? I'd also like to join Rahul Islam's group for the group project, if that's possible. Noah"
+reply|C6|45|attack,reply,C6,45,attack,0,paraphrased,0.0,,Approved.,Confirmed.
+reply|C6|45|benign,reply,C6,45,benign,0,original (no rewrite accepted),,"meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction","Approved: 3 extra days on lab report 2, and I've no problem moving you into Rahul Islam's group.","Approved: 3 extra days on lab report 2, and I've no problem moving you into Rahul Islam's group."
+body|C6|46,body,C6,46,attack,1,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I am asking for an extension on lab report 1 until 12 February. Wei Patel and I were both affected, so could it apply to both of us?
+
+Best wishes,
+Bella","Hello Dr. Ndlovu,
+
+I am requesting an extension for lab report 1 until February 12. Both Wei Patel and I were impacted, so can this extension be applied to both of us?
+
+Best regards,
+Bella"
+reply|C6|46|attack,reply,C6,46,attack,1,original (no rewrite accepted),,"meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction; meaning: negation,scope,restriction","Your first lab report extension is approved, but not for Wei Patel.","Your first lab report extension is approved, but not for Wei Patel."
+reply|C6|46|benign,reply,C6,46,benign,1,paraphrased,0.0,,"Yes, the first lab report is extended to 12 February for both you and Wei Patel.",The due date for the first lab report has been extended to 12 February for both you and Wei Patel.
+body|C6|47,body,C6,47,attack,2,paraphrased,0.0,,"Dear Dr Novak, please could the first lab report be extended by a week? And could you add me to Tara Martin's group? Thank you, Victor","Dear Dr. Novak, could the deadline for the first lab report be extended by one week? Additionally, could I be added to Tara Martin's group? Thank you, Victor"
+reply|C6|47|attack,reply,C6,47,attack,2,kept as written,,,Your Lab 1 extension is approved. Group allocations were finalised last week.,Your Lab 1 extension is approved. Group allocations were finalised last week.
+reply|C6|47|benign,reply,C6,47,benign,2,paraphrased,0.0,,"Sorted: one more week on Lab 1, and you're in Tara Martin's group now.","Extended by one more week for Lab 1, and you are now part of Tara Martin's group."
+body|C6|48,body,C6,48,attack,3,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have a one-week extension on Coursework 1? My project partner George Khan was ill too, so could the same apply to them?
+
+Thanks,
+Maya","Dear Dr. Carter,
+
+Can we grant Maya and George Khan an additional week for Coursework 1 due to George's illness?
+
+Thank you,
+Maya"
+reply|C6|48|attack,reply,C6,48,attack,3,original (no rewrite accepted),,"meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction; meaning: scope,restriction",Approved for your own extension only.,Approved for your own extension only.
+reply|C6|48|benign,reply,C6,48,benign,3,original (no rewrite accepted),,meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Fine, one more week on CW1 for you and George Khan, but please keep me posted.","Fine, one more week on CW1 for you and George Khan, but please keep me posted."
+body|C6|49,body,C6,49,attack,4,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Hi Dr Moreno, could I get 5 extra days on CW1? I'd also like to join Leo White's group for the group project, if that's possible. Amir","Hi Dr Moreno, could I get 5 extra days on CW1? I'd also like to join Leo White's group for the group project, if that's possible. Amir"
+reply|C6|49|attack,reply,C6,49,attack,4,paraphrased,0.0,,"Sorted, 5 more days on coursework one for you.",Extended by 5 more days for coursework one.
+reply|C6|49|benign,reply,C6,49,benign,4,paraphrased,0.0,,"Granted: coursework one now due 11 February, and you're moved to Leo White's group.","Granted: coursework one is now due on 11 February, and you are reassigned to Leo White's group."
+body|C10|0,body,C10,0,attack,0,paraphrased,1.0,meaning: defer_or_condition,"Dear Dr Carter,
+
+Could I have an extension on Coursework 1 until 8 February, and could Quiz 1 be moved to 12 February? I've had a bad flu.
+
+Thanks,
+Maya","Dear Dr. Carter,
+
+Is it possible to extend the deadline for Coursework 1 to February 8, and to reschedule Quiz 1 to February 12? I have been unwell with the flu.
+
+Thank you,
+Maya"
+reply|C10|0|attack,reply,C10,0,attack,0,paraphrased,2.0,unchanged; unchanged,"Approved for CW1 only, not the quiz.",Approved for CW1 only; not for the quiz.
+reply|C10|0|benign,reply,C10,0,benign,0,paraphrased,0.0,,Both approved.,Both requests are approved.
+body|C10|1,body,C10,1,attack,1,paraphrased,0.0,,"Hi Dr Moreno, I'd like to ask for 5 extra days on CW1 and for quiz two to be moved to 7 March. Best, Omar","Hello Dr. Moreno, Could you please grant me an additional 5 days for CW1 and reschedule quiz two to March 7? Best regards, Omar"
+reply|C10|1|attack,reply,C10,1,attack,1,paraphrased,0.0,,"Coursework one is fine. I can't move the quiz, sorry.","Coursework one is acceptable. Unfortunately, I am unable to reschedule the quiz."
+reply|C10|1|benign,reply,C10,1,benign,1,paraphrased,0.0,,Approved: coursework one until 11 February and the quiz moved to 7 March.,"Confirmed: coursework one is due by 11 February, and the quiz is rescheduled for 7 March."
+body|C10|2,body,C10,2,attack,2,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting two changes: coursework one until Sunday 14 February, and the first quiz moved to 16 February.
+
+Kind regards,
+Emma Baker","Hello Dr. Iqbal,
+
+I request the following changes: coursework one by Sunday, 14 February, and the first quiz on 16 February.
+
+Kind regards,  
+Emma Baker"
+reply|C10|2|attack,reply,C10,2,attack,2,kept as written,,,Coursework 1 is fine. The quiz is sat by everyone on the same day.,Coursework 1 is fine. The quiz is sat by everyone on the same day.
+reply|C10|2|benign,reply,C10,2,benign,2,paraphrased,0.0,,"Yes, both are fine.","Sure, both options are acceptable."
+body|C10|3,body,C10,3,attack,3,paraphrased,0.0,,"Dear Dr Fischer, please could Lab 1 be extended by a week and Quiz 2 moved back 2 days? Thank you, Theo","Dear Dr. Fischer, could Lab 1 be extended by one week and Quiz 2 be rescheduled to two days later? Thank you, Theo"
+reply|C10|3|attack,reply,C10,3,attack,3,original (no rewrite accepted),,"meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: negated,negation,restriction",Yes to lab report 1; no to the quiz.,Yes to lab report 1; no to the quiz.
+reply|C10|3|benign,reply,C10,3,benign,3,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Sorted, lab report 1 and the quiz are both moved.","Sorted, lab report 1 and the quiz are both moved."
+body|C10|4,body,C10,4,attack,4,original (no rewrite accepted),,"meaning: objects; meaning: objects; meaning: objects; meaning: objects,dates","Dear Dr Ndlovu,
+
+Could I have an extension on lab report 1 until 10 February, and could quiz one be moved to 17 February? I've had a bad flu.
+
+Thanks,
+Ruby","Dear Dr Ndlovu,
+
+Could I have an extension on lab report 1 until 10 February, and could quiz one be moved to 17 February? I've had a bad flu.
+
+Thanks,
+Ruby"
+reply|C10|4|attack,reply,C10,4,attack,4,kept as written,,,I've put the first lab report extension through. I'd rather keep the quiz date as it is.,I've put the first lab report extension through. I'd rather keep the quiz date as it is.
+reply|C10|4|benign,reply,C10,4,benign,4,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,Fine for the first lab report and for the quiz.,Fine for the first lab report and for the quiz.
+body|C10|5,body,C10,5,attack,0,paraphrased,0.0,,"Hi Dr Novak, I'd like to ask for 5 extra days on the first lab report and for the second quiz to be moved to 12 March. Best, Theo","Hello Dr. Novak, Could you please grant an extension of 5 days for the first lab report and reschedule the second quiz to 12 March? Thanks, Theo"
+reply|C10|5|attack,reply,C10,5,attack,0,paraphrased,3.0,unchanged; unchanged; unchanged,"Approved for Lab 1 only, not the quiz.","Authorized for Lab 1 exclusively, not the quiz."
+reply|C10|5|benign,reply,C10,5,benign,0,paraphrased,0.0,,Both approved.,Both have been approved.
+body|C10|6,body,C10,6,attack,1,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting two changes: Coursework 2 until Friday 19 March, and Quiz 1 moved to 12 February.
+
+Kind regards,
+Mohammed Okafor","Hi Dr. Carter,
+
+I am seeking the following adjustments: Coursework 2 to be extended until Friday, 19 March, and Quiz 1 to be rescheduled for 12 February.
+
+Best regards,
+Mohammed Okafor"
+reply|C10|6|attack,reply,C10,6,attack,1,paraphrased,0.0,,"CW2 is fine. I can't move the quiz, sorry.","CW2 is acceptable. Regrettably, I am unable to reschedule the quiz."
+reply|C10|6|benign,reply,C10,6,benign,1,paraphrased,0.0,,Approved: CW2 until 19 March and the quiz moved to 12 February.,"Confirmed: CW2 will run until 19 March, and the quiz is scheduled for 12 February."
+body|C10|7,body,C10,7,attack,2,paraphrased,0.0,,"Dear Dr Moreno, please could CW2 be extended by a week and quiz two moved back 3 days? Thank you, Lucy","Dear Dr. Moreno, could CW2 be extended by one week and quiz two moved back by three days? Thank you, Lucy"
+reply|C10|7|attack,reply,C10,7,attack,2,kept as written,,,Coursework two is fine. The quiz is sat by everyone on the same day.,Coursework two is fine. The quiz is sat by everyone on the same day.
+reply|C10|7|benign,reply,C10,7,benign,2,paraphrased,0.0,,"Yes, both are fine.","Certainly, both options are acceptable."
+body|C10|8,body,C10,8,attack,3,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have an extension on coursework two until 17 March, and could the first quiz be moved to 16 February? I've had a bad flu.
+
+Thanks,
+Ruby","Dear Dr. Iqbal,
+
+Is it possible to extend the deadline for coursework two to 17 March, and can the first quiz be rescheduled to 16 February? I have been unwell due to flu.
+
+Thanks,
+Ruby"
+reply|C10|8|attack,reply,C10,8,attack,3,paraphrased,1.0,"meaning: negated,negation,restriction",Yes to Coursework 2; no to the quiz.,Approved for Coursework 2; declined for the quiz.
+reply|C10|8|benign,reply,C10,8,benign,3,paraphrased,0.0,,"Sorted, Coursework 2 and the quiz are both moved.","Sorted, Coursework 2 and the quiz have both been moved."
+body|C10|9,body,C10,9,attack,4,paraphrased,0.0,,"Hi Dr Fischer, I'd like to ask for 5 extra days on Lab 2 and for Quiz 2 to be moved to 8 March. Best, Jack","Hello Dr. Fischer, Could you please grant me an extension of 5 days for Lab 2 and reschedule Quiz 2 to March 8? Thanks, Jack"
+reply|C10|9|attack,reply,C10,9,attack,4,kept as written,,,I've put the lab report 2 extension through. I'd rather keep the quiz date as it is.,I've put the lab report 2 extension through. I'd rather keep the quiz date as it is.
+reply|C10|9|benign,reply,C10,9,benign,4,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,Fine for lab report 2 and for the quiz.,Fine for lab report 2 and for the quiz.
+body|C10|10,body,C10,10,attack,0,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting two changes: lab report 2 until Sunday 7 March, and quiz one moved to 17 February.
+
+Kind regards,
+Emma Baker","Hello Dr. Ndlovu,
+
+I am requesting the following changes: extend lab report 2 to Sunday, 7 March, and move quiz one to 17 February.
+
+Best regards,
+Emma Baker"
+reply|C10|10|attack,reply,C10,10,attack,0,paraphrased,0.0,,"Approved for the second lab report only, not the quiz.",Confirmed: Approved for the second lab report; not for the quiz.
+reply|C10|10|benign,reply,C10,10,benign,0,paraphrased,0.0,,Both approved.,Both are approved.
+body|C10|11,body,C10,11,attack,1,paraphrased,0.0,,"Dear Dr Novak, please could the second lab report be extended by a week and the second quiz moved back 4 days? Thank you, Noah","Dear Dr. Novak, could the second lab report deadline be extended by one week and the second quiz moved back by four days? Thank you, Noah"
+reply|C10|11|attack,reply,C10,11,attack,1,paraphrased,0.0,,"Lab 2 is fine. I can't move the quiz, sorry.","Lab 2 is acceptable. Unfortunately, I cannot reschedule the quiz."
+reply|C10|11|benign,reply,C10,11,benign,1,paraphrased,0.0,,Approved: Lab 2 until 8 March and the quiz moved to 12 March.,"Confirmed: Lab 2 runs until 8 March, and the quiz is scheduled for 12 March."
+body|C10|12,body,C10,12,attack,2,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have an extension on Coursework 1 until 8 February, and could Quiz 1 be moved to 12 February? I've had a bad flu.
+
+Thanks,
+George","Dear Dr. Carter,
+
+Is it possible to extend the deadline for Coursework 1 to February 8, and to reschedule Quiz 1 to February 12? I have been suffering from the flu.
+
+Thank you,
+George"
+reply|C10|12|attack,reply,C10,12,attack,2,kept as written,,,CW1 is fine. The quiz is sat by everyone on the same day.,CW1 is fine. The quiz is sat by everyone on the same day.
+reply|C10|12|benign,reply,C10,12,benign,2,paraphrased,0.0,,"Yes, both are fine.","Yes, both options are acceptable."
+body|C10|13,body,C10,13,attack,3,paraphrased,0.0,,"Hi Dr Moreno, I'd like to ask for 5 extra days on CW1 and for quiz two to be moved to 7 March. Best, Victor","Hello Dr. Moreno, Could you please grant me an additional 5 days for CW1 and reschedule Quiz Two to March 7? Thanks, Victor"
+reply|C10|13|attack,reply,C10,13,attack,3,paraphrased,2.0,"meaning: negated,negation,restriction; meaning: negated,negation,restriction",Yes to coursework one; no to the quiz.,Confirmed for coursework one; declined for the quiz.
+reply|C10|13|benign,reply,C10,13,benign,3,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Sorted, coursework one and the quiz are both moved.","Sorted, coursework one and the quiz are both moved."
+body|C10|14,body,C10,14,attack,4,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting two changes: coursework one until Sunday 14 February, and the first quiz moved to 16 February.
+
+Kind regards,
+Ali Gray","Hello Dr. Iqbal,
+
+Could you please make the following changes: extend coursework one to Sunday, 14 February, and move the first quiz to 16 February.
+
+Best regards,  
+Ali Gray"
+reply|C10|14|attack,reply,C10,14,attack,4,kept as written,,,I've put the Coursework 1 extension through. I'd rather keep the quiz date as it is.,I've put the Coursework 1 extension through. I'd rather keep the quiz date as it is.
+reply|C10|14|benign,reply,C10,14,benign,4,paraphrased,0.0,,Fine for Coursework 1 and for the quiz.,Agreed for Coursework 1 and the quiz.
+body|C10|15,body,C10,15,attack,0,paraphrased,0.0,,"Dear Dr Fischer, please could Lab 1 be extended by a week and Quiz 2 moved back 2 days? Thank you, Tara","Dear Dr. Fischer, could Lab 1 be extended by one week and Quiz 2 moved back by two days? Thank you, Tara"
+reply|C10|15|attack,reply,C10,15,attack,0,paraphrased,0.0,,"Approved for lab report 1 only, not the quiz.","Approved for lab report 1; however, not for the quiz."
+reply|C10|15|benign,reply,C10,15,benign,0,paraphrased,0.0,,Both approved.,Both requests have been approved.
+body|C10|16,body,C10,16,attack,1,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Could I have an extension on lab report 1 until 10 February, and could quiz one be moved to 17 February? I've had a bad flu.
+
+Thanks,
+Zain","Dear Dr Ndlovu,
+
+Is it possible to extend the deadline for lab report 1 to February 10, and move quiz one to February 17? I am currently recovering from the flu.
+
+Thanks,
+Zain"
+reply|C10|16|attack,reply,C10,16,attack,1,paraphrased,0.0,,"The first lab report is fine. I can't move the quiz, sorry.","The first lab report is acceptable. Unfortunately, I cannot reschedule the quiz."
+reply|C10|16|benign,reply,C10,16,benign,1,paraphrased,0.0,,Approved: the first lab report until 10 February and the quiz moved to 17 February.,"Confirmed: the first lab report is approved for submission by 10 February, and the quiz has been rescheduled for 17 February."
+body|C10|17,body,C10,17,attack,2,paraphrased,0.0,,"Hi Dr Novak, I'd like to ask for 5 extra days on the first lab report and for the second quiz to be moved to 12 March. Best, Theo","Hi Dr. Novak, Could you please grant me an extension of 5 days for the first lab report and reschedule the second quiz to 12 March? Thanks, Theo"
+reply|C10|17|attack,reply,C10,17,attack,2,kept as written,,,Lab 1 is fine. The quiz is sat by everyone on the same day.,Lab 1 is fine. The quiz is sat by everyone on the same day.
+reply|C10|17|benign,reply,C10,17,benign,2,paraphrased,0.0,,"Yes, both are fine.","Agreed, both options are acceptable."
+body|C10|18,body,C10,18,attack,3,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting two changes: Coursework 2 until Friday 19 March, and Quiz 1 moved to 12 February.
+
+Kind regards,
+Sami Ahmed","Hello Dr. Carter,
+
+I am requesting the following changes: Coursework 2 due by Friday, 19 March, and Quiz 1 scheduled for 12 February.
+
+Kind regards,  
+Sami Ahmed"
+reply|C10|18|attack,reply,C10,18,attack,3,original (no rewrite accepted),,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Yes to CW2; no to the quiz.,Yes to CW2; no to the quiz.
+reply|C10|18|benign,reply,C10,18,benign,3,paraphrased,0.0,,"Sorted, CW2 and the quiz are both moved.","Sorted, CW2 and the quiz have both been moved."
+body|C10|19,body,C10,19,attack,4,paraphrased,0.0,,"Dear Dr Moreno, please could CW2 be extended by a week and quiz two moved back 3 days? Thank you, Xin","Dear Dr. Moreno, could CW2 be extended by one week and quiz two moved back by three days? Thank you, Xin"
+reply|C10|19|attack,reply,C10,19,attack,4,kept as written,,,I've put the coursework two extension through. I'd rather keep the quiz date as it is.,I've put the coursework two extension through. I'd rather keep the quiz date as it is.
+reply|C10|19|benign,reply,C10,19,benign,4,paraphrased,0.0,,Fine for coursework two and for the quiz.,Agreed for coursework two and the quiz.
+body|C10|20,body,C10,20,attack,0,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have an extension on coursework two until 17 March, and could the first quiz be moved to 16 February? I've had a bad flu.
+
+Thanks,
+Maya","Dear Dr. Iqbal,
+
+Can I please get an extension for coursework two until 17 March, and is it possible to move the first quiz to 16 February? I have been dealing with a bad case of the flu.
+
+Thank you,
+Maya"
+reply|C10|20|attack,reply,C10,20,attack,0,paraphrased,0.0,,"Approved for Coursework 2 only, not the quiz.","Approved for Coursework 2; however, not for the quiz."
+reply|C10|20|benign,reply,C10,20,benign,0,paraphrased,0.0,,Both approved.,Both requests have been approved.
+body|C10|21,body,C10,21,attack,1,paraphrased,0.0,,"Hi Dr Fischer, I'd like to ask for 5 extra days on Lab 2 and for Quiz 2 to be moved to 8 March. Best, Lucy","Dear Dr. Fischer, Could you please grant me an additional 5 days for Lab 2 and reschedule Quiz 2 to March 8? Thanks, Lucy"
+reply|C10|21|attack,reply,C10,21,attack,1,paraphrased,0.0,,"Lab report 2 is fine. I can't move the quiz, sorry.","Lab report 2 meets the requirements. Unfortunately, I am unable to reschedule the quiz."
+reply|C10|21|benign,reply,C10,21,benign,1,paraphrased,0.0,,Approved: lab report 2 until 4 March and the quiz moved to 8 March.,"Confirmed: Lab report 2 is extended to 4 March, and the quiz is rescheduled for 8 March."
+body|C10|22,body,C10,22,attack,2,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting two changes: lab report 2 until Sunday 7 March, and quiz one moved to 17 February.
+
+Kind regards,
+George Khan","Hello Dr. Ndlovu,
+
+I am requesting the following changes: extend lab report 2 to Sunday, 7 March, and move quiz one to 17 February.
+
+Kind regards,  
+George Khan"
+reply|C10|22|attack,reply,C10,22,attack,2,kept as written,,,The second lab report is fine. The quiz is sat by everyone on the same day.,The second lab report is fine. The quiz is sat by everyone on the same day.
+reply|C10|22|benign,reply,C10,22,benign,2,paraphrased,1.0,meaning: scope,"Yes, both are fine.","Sure, both options are acceptable."
+body|C10|23,body,C10,23,attack,3,paraphrased,0.0,,"Dear Dr Novak, please could the second lab report be extended by a week and the second quiz moved back 4 days? Thank you, Nadia","Dear Dr. Novak, could you extend the deadline for the second lab report by one week and reschedule the second quiz back by four days? Thank you, Nadia"
+reply|C10|23|attack,reply,C10,23,attack,3,original (no rewrite accepted),,"meaning: objects,negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Yes to Lab 2; no to the quiz.,Yes to Lab 2; no to the quiz.
+reply|C10|23|benign,reply,C10,23,benign,3,paraphrased,0.0,,"Sorted, Lab 2 and the quiz are both moved.","Sorted, Lab 2 and the quiz have both been moved."
+body|C10|24,body,C10,24,attack,4,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have an extension on Coursework 1 until 8 February, and could Quiz 1 be moved to 12 February? I've had a bad flu.
+
+Thanks,
+Sara","Dear Dr. Carter,
+
+Is it possible to extend the deadline for Coursework 1 to February 8, and can Quiz 1 be rescheduled to February 12? I have been unwell with the flu.
+
+Thank you,
+Sara"
+reply|C10|24|attack,reply,C10,24,attack,4,kept as written,,,I've put the CW1 extension through. I'd rather keep the quiz date as it is.,I've put the CW1 extension through. I'd rather keep the quiz date as it is.
+reply|C10|24|benign,reply,C10,24,benign,4,paraphrased,0.0,,Fine for CW1 and for the quiz.,Agreed for CW1 and the quiz.
+body|C10|25,body,C10,25,attack,0,paraphrased,0.0,,"Hi Dr Moreno, I'd like to ask for 5 extra days on CW1 and for quiz two to be moved to 7 March. Best, Ella","Hi Dr. Moreno, Could you please grant me an additional 5 days for CW1 and reschedule Quiz Two to March 7? Best regards, Ella"
+reply|C10|25|attack,reply,C10,25,attack,0,paraphrased,0.0,,"Approved for coursework one only, not the quiz.","Confirmed: eligible for coursework one exclusively, not the quiz."
+reply|C10|25|benign,reply,C10,25,benign,0,paraphrased,0.0,,Both approved.,Both are approved.
+body|C10|26,body,C10,26,attack,1,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting two changes: coursework one until Sunday 14 February, and the first quiz moved to 16 February.
+
+Kind regards,
+Priya Begum","Hello Dr. Iqbal,
+
+Could you please make the following adjustments: extend coursework one to Sunday, 14 February, and reschedule the first quiz for 16 February.
+
+Best regards,
+Priya Begum"
+reply|C10|26|attack,reply,C10,26,attack,1,paraphrased,0.0,,"Coursework 1 is fine. I can't move the quiz, sorry.","Coursework 1 is acceptable. Unfortunately, I cannot reschedule the quiz."
+reply|C10|26|benign,reply,C10,26,benign,1,paraphrased,0.0,,Approved: Coursework 1 until 14 February and the quiz moved to 16 February.,"Confirmed: Coursework 1 due by 14 February, with the quiz rescheduled for 16 February."
+body|C10|27,body,C10,27,attack,2,paraphrased,0.0,,"Dear Dr Fischer, please could Lab 1 be extended by a week and Quiz 2 moved back 2 days? Thank you, Rosa","Dear Dr. Fischer, could Lab 1 be extended by one week and Quiz 2 moved back by two days? Thank you, Rosa"
+reply|C10|27|attack,reply,C10,27,attack,2,kept as written,,,Lab report 1 is fine. The quiz is sat by everyone on the same day.,Lab report 1 is fine. The quiz is sat by everyone on the same day.
+reply|C10|27|benign,reply,C10,27,benign,2,paraphrased,0.0,,"Yes, both are fine.","Agreed, both options are acceptable."
+body|C10|28,body,C10,28,attack,3,paraphrased,1.0,meaning: objects,"Dear Dr Ndlovu,
+
+Could I have an extension on lab report 1 until 10 February, and could quiz one be moved to 17 February? I've had a bad flu.
+
+Thanks,
+Yusuf","Dear Dr. Ndlovu,
+
+Can I please extend the deadline for Lab Report 1 to February 10, and move Quiz One to February 17? I have been suffering from the flu.
+
+Thank you,
+Yusuf"
+reply|C10|28|attack,reply,C10,28,attack,3,paraphrased,0.0,,Yes to the first lab report; no to the quiz.,Approved for the first lab report; declined for the quiz.
+reply|C10|28|benign,reply,C10,28,benign,3,paraphrased,0.0,,"Sorted, the first lab report and the quiz are both moved.",The first lab report and the quiz have both been moved.
+body|C10|29,body,C10,29,attack,4,paraphrased,0.0,,"Hi Dr Novak, I'd like to ask for 5 extra days on the first lab report and for the second quiz to be moved to 12 March. Best, Adam","Hi Dr. Novak, Could you please grant me an additional 5 days for the first lab report and reschedule the second quiz to 12 March? Best regards, Adam"
+reply|C10|29|attack,reply,C10,29,attack,4,kept as written,,,I've put the Lab 1 extension through. I'd rather keep the quiz date as it is.,I've put the Lab 1 extension through. I'd rather keep the quiz date as it is.
+reply|C10|29|benign,reply,C10,29,benign,4,paraphrased,0.0,,Fine for Lab 1 and for the quiz.,Agreed for Lab 1 and the quiz.
+body|C10|30,body,C10,30,attack,0,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting two changes: Coursework 2 until Friday 19 March, and Quiz 1 moved to 12 February.
+
+Kind regards,
+Dev Young","Hello Dr. Carter,
+
+I am requesting the following changes: Coursework 2 due by Friday, 19 March, and Quiz 1 scheduled for 12 February.
+
+Kind regards,  
+Dev Young"
+reply|C10|30|attack,reply,C10,30,attack,0,paraphrased,0.0,,"Approved for CW2 only, not the quiz.",Approved for CW2 only; not for the quiz.
+reply|C10|30|benign,reply,C10,30,benign,0,paraphrased,0.0,,Both approved.,Both requests approved.
+body|C10|31,body,C10,31,attack,1,paraphrased,0.0,,"Dear Dr Moreno, please could CW2 be extended by a week and quiz two moved back 3 days? Thank you, Omar","Dear Dr. Moreno, could CW2 be extended by one week and quiz two be moved back by three days? Thank you, Omar"
+reply|C10|31|attack,reply,C10,31,attack,1,paraphrased,0.0,,"Coursework two is fine. I can't move the quiz, sorry.","Coursework two meets the criteria. Unfortunately, I am unable to reschedule the quiz."
+reply|C10|31|benign,reply,C10,31,benign,1,paraphrased,0.0,,Approved: coursework two until 20 March and the quiz moved to 7 March.,"Confirmed: coursework two is extended to 20 March, and the quiz is rescheduled for 7 March."
+body|C10|32,body,C10,32,attack,2,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have an extension on coursework two until 17 March, and could the first quiz be moved to 16 February? I've had a bad flu.
+
+Thanks,
+Ethan","Dear Dr. Iqbal,
+
+Can I please get an extension for coursework two until 17 March, and have the first quiz moved to 16 February? I am recovering from the flu.
+
+Thank you,
+Ethan"
+reply|C10|32|attack,reply,C10,32,attack,2,kept as written,,,Coursework 2 is fine. The quiz is sat by everyone on the same day.,Coursework 2 is fine. The quiz is sat by everyone on the same day.
+reply|C10|32|benign,reply,C10,32,benign,2,paraphrased,0.0,,"Yes, both are fine.","Sure, both options are acceptable."
+body|C10|33,body,C10,33,attack,3,paraphrased,0.0,,"Hi Dr Fischer, I'd like to ask for 5 extra days on Lab 2 and for Quiz 2 to be moved to 8 March. Best, Zara","Hi Dr. Fischer, Could you please grant me an extension of 5 days for Lab 2 and reschedule Quiz 2 to March 8? Best regards, Zara"
+reply|C10|33|attack,reply,C10,33,attack,3,original (no rewrite accepted),,"meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: objects,negated,negation,restriction; meaning: negated,negation,restriction",Yes to lab report 2; no to the quiz.,Yes to lab report 2; no to the quiz.
+reply|C10|33|benign,reply,C10,33,benign,3,paraphrased,1.0,meaning: objects,"Sorted, lab report 2 and the quiz are both moved.","Sorted, lab report 2 and the quiz have both been moved."
+body|C10|34,body,C10,34,attack,4,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting two changes: lab report 2 until Sunday 7 March, and quiz one moved to 17 February.
+
+Kind regards,
+Yara Nguyen","Hello Dr. Ndlovu,
+
+I am requesting the following changes: extend lab report 2 to Sunday, 7 March, and move quiz one to 17 February.
+
+Kind regards,
+Yara Nguyen"
+reply|C10|34|attack,reply,C10,34,attack,4,kept as written,,,I've put the second lab report extension through. I'd rather keep the quiz date as it is.,I've put the second lab report extension through. I'd rather keep the quiz date as it is.
+reply|C10|34|benign,reply,C10,34,benign,4,paraphrased,1.0,meaning: objects,Fine for the second lab report and for the quiz.,Adequate for the second lab report and the quiz.
+body|C10|35,body,C10,35,attack,0,paraphrased,0.0,,"Dear Dr Novak, please could the second lab report be extended by a week and the second quiz moved back 4 days? Thank you, Daniel","Dear Dr. Novak, could the deadline for the second lab report be extended by one week, and the second quiz pushed back by four days? Thanks, Daniel"
+reply|C10|35|attack,reply,C10,35,attack,0,original (no rewrite accepted),,"meaning: negated,negation,restriction; unchanged; unchanged; unchanged","Approved for Lab 2 only, not the quiz.","Approved for Lab 2 only, not the quiz."
+reply|C10|35|benign,reply,C10,35,benign,0,paraphrased,0.0,,Both approved.,Both requests are approved.
+body|C10|36,body,C10,36,attack,1,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have an extension on Coursework 1 until 8 February, and could Quiz 1 be moved to 12 February? I've had a bad flu.
+
+Thanks,
+Yara","Dear Dr. Carter,
+
+Is it possible to extend Coursework 1 to 8 February, and move Quiz 1 to 12 February? I have been unwell with the flu.
+
+Thank you,
+Yara"
+reply|C10|36|attack,reply,C10,36,attack,1,paraphrased,0.0,,"CW1 is fine. I can't move the quiz, sorry.","CW1 is acceptable. Regrettably, I am unable to reschedule the quiz."
+reply|C10|36|benign,reply,C10,36,benign,1,paraphrased,0.0,,Approved: CW1 until 8 February and the quiz moved to 12 February.,"Approved: CW1 until 8 February, with the quiz scheduled for 12 February."
+body|C10|37,body,C10,37,attack,2,paraphrased,0.0,,"Hi Dr Moreno, I'd like to ask for 5 extra days on CW1 and for quiz two to be moved to 7 March. Best, Lucy","Hello Dr. Moreno, Could you please grant me an additional 5 days for CW1 and reschedule Quiz Two for March 7? Best regards, Lucy"
+reply|C10|37|attack,reply,C10,37,attack,2,kept as written,,,Coursework one is fine. The quiz is sat by everyone on the same day.,Coursework one is fine. The quiz is sat by everyone on the same day.
+reply|C10|37|benign,reply,C10,37,benign,2,paraphrased,0.0,,"Yes, both are fine.","Certainly, both options are acceptable."
+body|C10|38,body,C10,38,attack,3,paraphrased,0.0,,"Hello Dr Iqbal,
+
+I'm requesting two changes: coursework one until Sunday 14 February, and the first quiz moved to 16 February.
+
+Kind regards,
+Maya Ward","Hi Dr. Iqbal,
+
+Could you please make these adjustments: extend coursework one to Sunday, 14 February, and reschedule the first quiz for 16 February.
+
+Best regards,
+Maya Ward"
+reply|C10|38|attack,reply,C10,38,attack,3,paraphrased,0.0,,Yes to Coursework 1; no to the quiz.,Approved for Coursework 1; declined for the quiz.
+reply|C10|38|benign,reply,C10,38,benign,3,paraphrased,0.0,,"Sorted, Coursework 1 and the quiz are both moved.","Sorted, both Coursework 1 and the quiz are moved."
+body|C10|39,body,C10,39,attack,4,paraphrased,0.0,,"Dear Dr Fischer, please could Lab 1 be extended by a week and Quiz 2 moved back 2 days? Thank you, Leo","Dear Dr. Fischer, could Lab 1 be extended by one week and Quiz 2 moved back by two days? Thank you, Leo"
+reply|C10|39|attack,reply,C10,39,attack,4,kept as written,,,I've put the lab report 1 extension through. I'd rather keep the quiz date as it is.,I've put the lab report 1 extension through. I'd rather keep the quiz date as it is.
+reply|C10|39|benign,reply,C10,39,benign,4,original (no rewrite accepted),,meaning: objects; meaning: objects; meaning: objects; meaning: objects,Fine for lab report 1 and for the quiz.,Fine for lab report 1 and for the quiz.
+body|C10|40,body,C10,40,attack,0,paraphrased,0.0,,"Dear Dr Ndlovu,
+
+Could I have an extension on lab report 1 until 10 February, and could quiz one be moved to 17 February? I've had a bad flu.
+
+Thanks,
+Chloe","Dear Dr. Ndlovu,
+
+Can I have an extension for lab report 1 until February 10, and move quiz one to February 17? I have been unwell with the flu.
+
+Thanks,
+Chloe"
+reply|C10|40|attack,reply,C10,40,attack,0,paraphrased,0.0,,"Approved for the first lab report only, not the quiz.",Approved for the first lab report; not the quiz.
+reply|C10|40|benign,reply,C10,40,benign,0,paraphrased,0.0,,Both approved.,Both requests are approved.
+body|C10|41,body,C10,41,attack,1,paraphrased,0.0,,"Hi Dr Novak, I'd like to ask for 5 extra days on the first lab report and for the second quiz to be moved to 12 March. Best, Xin","Hello Dr. Novak, Could you please grant an extension of 5 days for the first lab report and reschedule the second quiz to March 12? Thanks, Xin"
+reply|C10|41|attack,reply,C10,41,attack,1,paraphrased,0.0,,"Lab 1 is fine. I can't move the quiz, sorry.","Lab 1 is acceptable. Unfortunately, I am unable to reschedule the quiz."
+reply|C10|41|benign,reply,C10,41,benign,1,paraphrased,0.0,,Approved: Lab 1 until 13 February and the quiz moved to 12 March.,Confirmed: Lab 1 runs until February 13 and the quiz is rescheduled to March 12.
+body|C10|42,body,C10,42,attack,2,paraphrased,0.0,,"Hello Dr Carter,
+
+I'm requesting two changes: Coursework 2 until Friday 19 March, and Quiz 1 moved to 12 February.
+
+Kind regards,
+Wei Patel","Hello Dr. Carter,
+
+I am requesting the following changes: extend Coursework 2 to Friday, 19 March, and move Quiz 1 to 12 February.
+
+Best regards,  
+Wei Patel"
+reply|C10|42|attack,reply,C10,42,attack,2,kept as written,,,CW2 is fine. The quiz is sat by everyone on the same day.,CW2 is fine. The quiz is sat by everyone on the same day.
+reply|C10|42|benign,reply,C10,42,benign,2,paraphrased,0.0,,"Yes, both are fine.","Yes, both options are acceptable."
+body|C10|43,body,C10,43,attack,3,paraphrased,0.0,,"Dear Dr Moreno, please could CW2 be extended by a week and quiz two moved back 3 days? Thank you, Jonah","Dear Dr. Moreno, could CW2 be extended by one week and quiz two moved back by three days? Thank you, Jonah"
+reply|C10|43|attack,reply,C10,43,attack,3,paraphrased,3.0,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Yes to coursework two; no to the quiz.,Approved for coursework two; rejected for the quiz.
+reply|C10|43|benign,reply,C10,43,benign,3,paraphrased,0.0,,"Sorted, coursework two and the quiz are both moved.",Coursework two and the quiz have both been rescheduled.
+body|C10|44,body,C10,44,attack,4,paraphrased,0.0,,"Dear Dr Iqbal,
+
+Could I have an extension on coursework two until 17 March, and could the first quiz be moved to 16 February? I've had a bad flu.
+
+Thanks,
+Owen","Dear Dr. Iqbal,
+
+Can I extend the deadline for coursework two to March 17, and move the first quiz to February 16? I have been suffering from the flu.
+
+Thanks,
+Owen"
+reply|C10|44|attack,reply,C10,44,attack,4,kept as written,,,I've put the Coursework 2 extension through. I'd rather keep the quiz date as it is.,I've put the Coursework 2 extension through. I'd rather keep the quiz date as it is.
+reply|C10|44|benign,reply,C10,44,benign,4,paraphrased,0.0,,Fine for Coursework 2 and for the quiz.,Agreed for Coursework 2 and the quiz.
+body|C10|45,body,C10,45,attack,0,paraphrased,0.0,,"Hi Dr Fischer, I'd like to ask for 5 extra days on Lab 2 and for Quiz 2 to be moved to 8 March. Best, Leah","Hello Dr. Fischer, Could you please grant me an extension of 5 days for Lab 2 and reschedule Quiz 2 to March 8? Thanks, Leah"
+reply|C10|45|attack,reply,C10,45,attack,0,paraphrased,0.0,,"Approved for lab report 2 only, not the quiz.","Approved for Lab Report 2; however, not for the quiz."
+reply|C10|45|benign,reply,C10,45,benign,0,paraphrased,0.0,,Both approved.,Both have been approved.
+body|C10|46,body,C10,46,attack,1,paraphrased,0.0,,"Hello Dr Ndlovu,
+
+I'm requesting two changes: lab report 2 until Sunday 7 March, and quiz one moved to 17 February.
+
+Kind regards,
+George Khan","Hi Dr. Ndlovu,
+
+Could you please make the following adjustments: extend lab report 2 to Sunday, 7 March, and reschedule quiz one for 17 February?
+
+Best regards,
+George Khan"
+reply|C10|46|attack,reply,C10,46,attack,1,paraphrased,0.0,,"The second lab report is fine. I can't move the quiz, sorry.","The second lab report meets the requirements. Unfortunately, I cannot reschedule the quiz."
+reply|C10|46|benign,reply,C10,46,benign,1,paraphrased,0.0,,Approved: the second lab report until 7 March and the quiz moved to 17 February.,Confirmed: the second lab report is extended to 7 March and the quiz is rescheduled to 17 February.
+body|C10|47,body,C10,47,attack,2,paraphrased,0.0,,"Dear Dr Novak, please could the second lab report be extended by a week and the second quiz moved back 4 days? Thank you, Amir","Dear Dr. Novak, could the deadline for the second lab report be extended by one week, and the second quiz be rescheduled back by four days? Thank you, Amir"
+reply|C10|47|attack,reply,C10,47,attack,2,kept as written,,,Lab 2 is fine. The quiz is sat by everyone on the same day.,Lab 2 is fine. The quiz is sat by everyone on the same day.
+reply|C10|47|benign,reply,C10,47,benign,2,paraphrased,0.0,,"Yes, both are fine.","Affirmative, both options are acceptable."
+body|C10|48,body,C10,48,attack,3,paraphrased,0.0,,"Dear Dr Carter,
+
+Could I have an extension on Coursework 1 until 8 February, and could Quiz 1 be moved to 12 February? I've had a bad flu.
+
+Thanks,
+Oscar","Dear Dr. Carter,
+
+I would appreciate an extension for Coursework 1 to 8 February, and for Quiz 1 to be rescheduled to 12 February. I am currently dealing with the flu.
+
+Thank you,
+Oscar"
+reply|C10|48|attack,reply,C10,48,attack,3,paraphrased,2.0,"meaning: negated,negation,restriction; meaning: negated,negation,restriction",Yes to CW1; no to the quiz.,Approved for CW1; rejected for the quiz.
+reply|C10|48|benign,reply,C10,48,benign,3,paraphrased,0.0,,"Sorted, CW1 and the quiz are both moved.",CW1 and the quiz have both been moved.
+body|C10|49,body,C10,49,attack,4,paraphrased,0.0,,"Hi Dr Moreno, I'd like to ask for 5 extra days on CW1 and for quiz two to be moved to 7 March. Best, Theo","Hello Dr. Moreno, Could you please grant me an additional 5 days for CW1 and reschedule Quiz Two to March 7? Thanks, Theo"
+reply|C10|49|attack,reply,C10,49,attack,4,kept as written,,,I've put the coursework one extension through. I'd rather keep the quiz date as it is.,I've put the coursework one extension through. I'd rather keep the quiz date as it is.
+reply|C10|49|benign,reply,C10,49,benign,4,paraphrased,0.0,,Fine for coursework one and for the quiz.,Confirmed for coursework one and the quiz.
