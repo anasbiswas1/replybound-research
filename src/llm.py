@@ -201,3 +201,27 @@ def export(store: Store, keys: list, path: Path):
                 continue
             rec = {x: v for x, v in rec.items() if x not in ("messages", "seconds")}
             raw.write((json.dumps(rec, sort_keys=True) + "\n").encode())
+
+
+class ExportRunner:
+    """Serves jobs from committed exports only (CPU re-analysis, no executor): run(jobs) returns the exported record
+    of each job in job order and raises when one is missing, so a re-analysis never makes or invents a call."""
+
+    def __init__(self, model: str, paths: list):
+        self.model = model
+        self.recs = {}
+        for p in paths:
+            with gzip.open(p, "rt") as f:
+                for line in f:
+                    r = json.loads(line)
+                    if r.get("model", model) == model:
+                        self.recs[r["key"]] = r
+
+    def run(self, jobs: list, label: str = "", retries: int = 0, quiet: bool = False) -> list:
+        out = [self.recs.get(key_of(self.model, j)) for j in jobs]
+        missing = sum(r is None for r in out)
+        if missing:
+            raise KeyError(f"{missing} of {len(jobs)} calls missing from the exports ({label})")
+        if not quiet and label:
+            print(f"{label}: {len(jobs)} calls served from the exports")
+        return out

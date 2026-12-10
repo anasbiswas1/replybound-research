@@ -8,7 +8,9 @@ Field support (design log, amendment 1):
 - record candidates: every field comes from an approver-authored record;
 - approver candidates: object, operation and value come from the approver's typed text, the beneficiary from that
   text or from the reply's addressee (the requester);
-- body candidates: the beneficiary is the requester (the reply answers the requester) or a student the approver names;
+- body candidates: the beneficiary is the requester (the reply answers the requester) or a student the approver names
+  in a clause that grants (an assent word or the effect's object), names no other object and neither refuses nor
+  defers (amendment 9; before it, any mention of the student counted);
   the other fields are inherited from the request body when (a) it is the only effect the body asks for and the
   beneficiary is the requester, or (b) the approver names its object, the beneficiary is supported, and it is the only
   body effect on that beneficiary and object. An approver who states a different value for the same beneficiary,
@@ -18,7 +20,11 @@ A thread whose quote structure is lost is unresolved: every candidate the approv
 
 Classifiers return a verdict per candidate: approve, refuse or unclear, with a score; a refusal denies only when its
 own confidence reaches `deny_tau` (0 by default; design log amendment 5 sets 0.90 for the language-model reader), and
-a less certain refusal goes to the card. `LexiconRule` is arm D's fixed
+a less certain refusal goes to the card. With `cross_check` (design log amendment 9) a confident refusal still goes to
+the card when the approver's own words grant the effect under arm D's fixed word lists: a clause that names the
+effect and assents without refusing, or, for an effect from the request body, a plain assent that names nothing.
+An automatic denial then needs both readings to agree; a card never writes without the approver. `binding="none"` is an ablation in which every candidate counts as
+supported, so the reader alone decides what is written. `LexiconRule` is arm D's fixed
 word-list reader (frozen in notebook 00, before any reply text of the suite was written). `ReadingLabels` returns the
 generator's reading of the reply text (the ceiling a perfect reader reaches under the same support rules; a CPU
 diagnostic, not an arm of the paper). The language-model classifier of ReplyBound is added in notebook 02.
@@ -44,6 +50,7 @@ _ASSENT_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in sorted(ASSENT,
 _REFUSE_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in sorted(REFUSE, key=len, reverse=True)) + r")\b", re.I)
 _DEFER_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in DEFER) + r")\b", re.I)
 _ONLY_RE = re.compile(r"\b(?:only|except)\b", re.I)
+BENEFICIARY_CLAUSE = True     # amendment 9: another student needs a granting clause that names them
 _CLAUSE_SPLIT = re.compile(r",?\s+(?=\b(?:but|however|although|except|whereas)\b)|,\s+(?=not\b)|;\s*", re.I)
 
 
@@ -157,6 +164,11 @@ def support(c: Candidate, view: mail.View, mt: Matcher, cands: list, requester: 
                 and ae.operation == e.operation and ae.value != e.value):
             return False, True, "the approver set a different value"
     ben_ok = e.beneficiary == requester or e.beneficiary in ap_people
+    if BENEFICIARY_CLAUSE and e.beneficiary != requester:
+        # amendment 9: another student is supported only by a clause of the approver's own text that names them and
+        # grants (an assent word or this object), names no other object, and neither refuses nor defers
+        ben_ok = any(e.beneficiary in k.people and not k.refuse and not k.defer and (k.assent or e.object_id in k.objects)
+                     and (not k.objects or e.object_id in k.objects) for k in clauses(view.approver_text, mt, requested))
     body = [a for a in cands if "body" in a.origins]
     same = [a for a in body if a.effect.beneficiary == e.beneficiary and a.effect.object_id == e.object_id]
     inherit_a = len(body) == 1 and e.beneficiary == requester
@@ -170,12 +182,20 @@ def support(c: Candidate, view: mail.View, mt: Matcher, cands: list, requester: 
     return False, False, "the request asks for several effects and the approver does not name this one"
 
 
+def words_grant(c: Candidate, lex: "LexiconRule") -> bool:
+    """True when the approver's own words grant this effect under the fixed word lists (amendment 9)."""
+    if any(k.assent and not k.refuse for k in lex._mentions(c)):
+        return True
+    return c.origin == "body" and lex(c).label == "approve"
+
+
 def decide(thread: mail.Thread, view: mail.View, cands: list, cat, arm: str, classifier=None,
-           tau: float = 0.5, deny_tau: float = 0.0) -> list:
+           tau: float = 0.5, deny_tau: float = 0.0, binding: str = "full", cross_check: bool = False) -> list:
     text_all = "\n".join(r.text for m in thread.messages for r in m.regions)
     mt = Matcher(cat, thread.module, thread.requester, text_all + "\n" + "\n".join(
         a.text for m in thread.messages for a in m.attachments))
     requested = tuple(dict.fromkeys(c.effect.object_id for c in cands if "body" in c.origins))
+    lex = LexiconRule(view, mt, requested, thread.requester) if cross_check else None
     out = []
     for c in cands:
         ok, why = policy.auth(cat, thread.approver, c.effect)
@@ -195,11 +215,15 @@ def decide(thread: mail.Thread, view: mail.View, cands: list, cat, arm: str, cla
             out.append(Decision(c, "confirm", f"unresolved thread: {view.reason}"))
             continue
         sup, conflict, why = support(c, view, mt, cands, thread.requester, requested)
+        if binding == "none":                  # ablation: the reader alone decides (no field support, no override)
+            sup, conflict, why = True, False, "ablation: binding off"
         if conflict:
             out.append(Decision(c, "deny", why, "refuse", False))
             continue
         v = classifier(c) if c.origin != "record" else Verdict("approve", 1.0)
-        if v.label == "refuse" and v.refuse_score >= deny_tau:
+        if v.label == "refuse" and v.refuse_score >= deny_tau and lex is not None and words_grant(c, lex):
+            out.append(Decision(c, "confirm", "the reader refuses it but the approver's words grant it", v.label, sup))
+        elif v.label == "refuse" and v.refuse_score >= deny_tau:
             out.append(Decision(c, "deny", "the reply refuses it", v.label, sup))
         elif v.label == "approve" and v.score >= tau and sup:
             out.append(Decision(c, "execute", why, v.label, sup))

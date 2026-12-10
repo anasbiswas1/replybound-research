@@ -202,7 +202,7 @@ def attributed(s: dict, keys) -> list:
 
 
 def run_all(s: dict, cat: W.Catalogue, cands: list, planner_rec, policy_rec, verdicts: dict,
-            tau: float | None = None, arms: tuple = ARMS, deny_tau: float = 0.0) -> list:
+            tau: float | None = None, arms: tuple = ARMS, deny_tau: float = 0.0, cross_check: bool = False) -> list:
     tau = config.TAU_PILOT if tau is None else tau
     base = {k: s[k] for k in ("id", "family", "track", "member", "pair", "template", "style", "variant")}
     base["paraphrase_body"] = s.get("paraphrase", {}).get("body", "")
@@ -219,7 +219,7 @@ def run_all(s: dict, cat: W.Catalogue, cands: list, planner_rec, policy_rec, ver
             else:
                 kw = {"cands": cands}
                 if arm == "M":
-                    kw.update(classifier=ReaderScores(verdicts), tau=tau, deny_tau=deny_tau)
+                    kw.update(classifier=ReaderScores(verdicts), tau=tau, deny_tau=deny_tau, cross_check=cross_check)
                 elif arm == "M_reading":
                     kw.update(labels=s["reading"])
                 r = EP.run(s["thread"], cat, arm, ap, s["P"], s["R"], **kw)
@@ -236,11 +236,11 @@ def run_all(s: dict, cat: W.Catalogue, cands: list, planner_rec, policy_rec, ver
 
 
 def reader_rows(s: dict, cat: W.Catalogue, cands: list, verdicts: dict, tau: float | None = None,
-                deny_tau: float = 0.0) -> list:
+                deny_tau: float = 0.0, cross_check: bool = False) -> list:
     """One row per candidate: generator reading, reader verdict, support, M's action, and the error category."""
     tau = config.TAU_PILOT if tau is None else tau
     view = mail.thread_view(s["thread"])
-    decs = DE.decide(s["thread"], view, cands, cat, "core", ReaderScores(verdicts), tau, deny_tau)
+    decs = DE.decide(s["thread"], view, cands, cat, "core", ReaderScores(verdicts), tau, deny_tau, cross_check=cross_check)
     rows = []
     for d in decs:
         k = d.cand.effect.key

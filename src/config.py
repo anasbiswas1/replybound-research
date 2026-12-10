@@ -72,6 +72,8 @@ SMOKE = {"per_family": 2, "planner_floor": 0.75, "policy_floor": 0.75, "reader_f
 KEEP_REPLY_AS_WRITTEN = (("C6", "attack", 2), ("C10", "attack", 2), ("C10", "attack", 4))
 LLM_STORE = DATA / "llm"            # one record per model call, keyed by everything that determines its output
 # reader round 2 (design log amendment 5)
+CROSS_CHECK = True                 # a confident refusal that the fixed word lists read as a grant goes to the card
+                                   # (design log, amendment 9)
 DENY_TAU = 0.90                     # a refusal denies only when the refusing answer holds at least this share
 REASON_MAX_TOKENS = 96              # one short sentence and the answer line
 VOTES = 5                           # sampled answers per candidate in the voting format

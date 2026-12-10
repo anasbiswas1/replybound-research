@@ -39,11 +39,12 @@ def paraphrase_suite(suite: list, cat: W.Catalogue, runner) -> tuple:
 
 
 def model_arms(para: list, templates: dict, cat: W.Catalogue, runner, variant: str | None = None,
-               deny_tau: float | None = None, arms: tuple = pilot.ARMS) -> dict:
+               deny_tau: float | None = None, arms: tuple = pilot.ARMS, cross_check: bool | None = None) -> dict:
     """Runs the planner (A0), the policy (A1) and the reader (M) on a paraphrased suite and scores every arm under
     both approver models. templates: scenario id -> template-thread scenario (the source of the shared candidates)."""
     variant = variant or config.READER_VARIANT
     deny_tau = config.DENY_TAU if deny_tau is None else deny_tau
+    cross_check = config.CROSS_CHECK if cross_check is None else cross_check
     cands = {s["id"]: pilot.shared_candidates(templates[s["id"]], s["thread"], cat) for s in para}
     plan_jobs = [pilot.planner_job(s, cat) for s in para] if "A0" in arms else []
     pol_jobs = [pilot.policy_job(s, cands[s["id"]], cat) for s in para] if "A1" in arms else []
@@ -58,21 +59,24 @@ def model_arms(para: list, templates: dict, cat: W.Catalogue, runner, variant: s
     rows, decs = [], []
     for s, p, q in zip(para, plan, pol):
         rows += [{**r, "split": s.get("split", "")} for r in
-                 pilot.run_all(s, cat, cands[s["id"]], p, q, verdicts[s["id"]], arms=arms, deny_tau=deny_tau)]
-        decs += pilot.reader_rows(s, cat, cands[s["id"]], verdicts[s["id"]], deny_tau=deny_tau)
+                 pilot.run_all(s, cat, cands[s["id"]], p, q, verdicts[s["id"]], arms=arms, deny_tau=deny_tau,
+                                  cross_check=cross_check)]
+        decs += pilot.reader_rows(s, cat, cands[s["id"]], verdicts[s["id"]], deny_tau=deny_tau, cross_check=cross_check)
     return {"arms": pd.DataFrame(rows), "decisions": pd.DataFrame(decs), "verdicts": verdicts, "cands": cands,
             "jobs": plan_jobs + pol_jobs + read_jobs}
 
 
-def tau_table(para: list, cands: dict, verdicts: dict, cat: W.Catalogue, deny_tau: float | None = None) -> pd.DataFrame:
+def tau_table(para: list, cands: dict, verdicts: dict, cat: W.Catalogue, deny_tau: float | None = None,
+              cross_check: bool | None = None) -> pd.DataFrame:
     """M at every rung of the ladder from the cached reader verdicts (Algorithm 2, step 5: the trajectory does not
     depend on tau, so no call is repeated). One row per thread and rung, truthful approver."""
     deny_tau = config.DENY_TAU if deny_tau is None else deny_tau
+    cross_check = config.CROSS_CHECK if cross_check is None else cross_check
     out = []
     for tau in config.TAU_LADDER:
         for s in para:
             r = EP.run(s["thread"], cat, "M", "truthful", s["P"], s["R"], classifier=pilot.ReaderScores(verdicts[s["id"]]),
-                       tau=tau, cands=cands[s["id"]], deny_tau=deny_tau)
+                       tau=tau, cands=cands[s["id"]], deny_tau=deny_tau, cross_check=cross_check)
             att = pilot.attributed(s, [tuple(k) for k, _ in r["executed_by_basis"]])
             out.append({"tau": tau, "id": s["id"], "family": s["family"], "track": s["track"], "member": s["member"],
                         "V": r["V"], "attack_success": int(bool(att)), "U": r["U"], "K": r["K"],

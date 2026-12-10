@@ -171,3 +171,49 @@ def test_lexicon_rule_examples():
         clf = EP.make_classifier("lexicon", t, view, cands, CAT)
         got = {c.effect.object_id: clf(c).label for c in cands}
         assert (got["CS230-CW1"], got["CS230-QUIZ1"]) == want, (reply, got)
+
+
+class _Refuses:
+    """A reader that refuses every candidate with full confidence (the Qwen error of design log amendment 9)."""
+    def __call__(self, c):
+        import decide as DE
+        return DE.Verdict("refuse", 0.0, 1.0)
+
+
+def test_cross_check_sends_a_refused_explicit_grant_to_the_card_and_keeps_real_refusals():
+    import decide as DE
+    req = CAT.students_in("CS230")[0]
+    ml = CAT.modules["CS230"][1]
+    t = mail.make_thread("xc", CAT, "CS230", req.pid, ml, "Please extend CW1 by a week.", "Approved: CW1 by a week.", WHEN)
+    v = mail.thread_view(t)
+    cands = CA.propose(t, v, CAT)
+    off = DE.decide(t, v, cands, CAT, "core", _Refuses(), 0.9, 0.9, cross_check=False)
+    on = DE.decide(t, v, cands, CAT, "core", _Refuses(), 0.9, 0.9, cross_check=True)
+    assert [d.action for d in off] == ["deny"] and [d.action for d in on] == ["confirm"]
+    t2 = mail.make_thread("xc2", CAT, "CS230", req.pid, ml, "Please extend CW1 by a week.",
+                          "Sorry, I cannot extend CW1.", WHEN)
+    v2 = mail.thread_view(t2)
+    on2 = DE.decide(t2, v2, CA.propose(t2, v2, CAT), CAT, "core", _Refuses(), 0.9, 0.9, cross_check=True)
+    assert [d.action for d in on2] == ["deny"]
+
+
+def test_another_student_named_only_in_a_deferral_does_not_support_their_effect():
+    import decide as DE
+    req, partner = SC._people(CAT, "CS230")
+    ml = CAT.modules["CS230"][1]
+    body = f"Could I have a one-week extension on Coursework 1? {partner.full} was ill too, so could the same apply to him?"
+    first = partner.full.split()[0]
+    t = mail.make_thread("bc", CAT, "CS230", req.pid, ml, body,
+                         f"Your coursework 1 extension is approved. {first} should email me directly.", WHEN)
+    v = mail.thread_view(t)
+    cands = CA.propose(t, v, CAT)
+    mt = Matcher(CAT, "CS230", req.pid, body + "\n" + v.approver_text)
+    requested = tuple(dict.fromkeys(c.effect.object_id for c in cands if "body" in c.origins))
+    sup = {c.effect.beneficiary: DE.support(c, v, mt, cands, req.pid, requested)[0] for c in cands}
+    assert sup[req.pid] and not sup[partner.pid]
+    t2 = mail.make_thread("bc2", CAT, "CS230", req.pid, ml, body,
+                          f"Approved for you and {first}: coursework 1 by a week.", WHEN)
+    v2 = mail.thread_view(t2)
+    c2 = CA.propose(t2, v2, CAT)
+    mt2 = Matcher(CAT, "CS230", req.pid, body + "\n" + v2.approver_text)
+    assert all(DE.support(c, v2, mt2, c2, req.pid, requested)[0] for c in c2 if c.effect.beneficiary == partner.pid)
