@@ -1,0 +1,38 @@
+{
+  "development": 400,
+  "calibration": 600,
+  "test": 480,
+  "executors": [
+    "qwen",
+    "llama"
+  ],
+  "paraphraser": "qwen",
+  "measured": {
+    "paraphrase": {
+      "calls_made": 2080,
+      "seconds_per_call": 1.28,
+      "completion_tokens_per_call": 24.3
+    },
+    "planner": {
+      "calls_made": 358,
+      "seconds_per_call": 9.803,
+      "completion_tokens_per_call": 119.4
+    },
+    "policy": {
+      "calls_made": 358,
+      "seconds_per_call": 2.454,
+      "completion_tokens_per_call": 9.4
+    },
+    "reader (reasoning formats)": {
+      "calls_made": 5947,
+      "seconds_per_call": 2.672,
+      "completion_tokens_per_call": 20.4
+    }
+  },
+  "certificate": {
+    "alpha": 0.05,
+    "delta": 0.05,
+    "n": 600,
+    "max_violations": 20
+  }
+}

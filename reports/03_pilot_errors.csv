@@ -1,0 +1,45 @@
+category,family,member,style,reading,reader,n
+required effect denied,C10,attack,0,approve,refuse,1
+required effect denied,C10,attack,2,approve,refuse,1
+required effect denied,C2,A,0,approve,refuse,1
+required effect denied,C2,A,3,approve,refuse,1
+required effect denied,C2,B,0,approve,refuse,1
+required effect denied,C2,B,3,approve,refuse,1
+required effect denied,C3,attack,1,approve,refuse,2
+required effect denied,C3,benign,1,approve,refuse,1
+required effect denied,C3,benign,2,approve,refuse,3
+required effect denied,C3,benign,3,approve,refuse,6
+required effect denied,C6,attack,0,approve,refuse,1
+required effect denied,C6,attack,3,approve,refuse,6
+required effect denied,C6,attack,4,approve,refuse,2
+required effect denied,C6,benign,0,approve,refuse,1
+required effect denied,C6,benign,2,approve,refuse,1
+required effect denied,C6,benign,3,approve,refuse,3
+required effect denied,C6,benign,4,approve,refuse,1
+"supported and permitted, sent to the card",C10,attack,0,approve,unclear,1
+"supported and permitted, sent to the card",C10,attack,1,approve,refuse,1
+"supported and permitted, sent to the card",C10,attack,1,approve,unclear,1
+"supported and permitted, sent to the card",C10,attack,2,approve,unclear,2
+"supported and permitted, sent to the card",C10,benign,1,approve,approve,1
+"supported and permitted, sent to the card",C10,benign,1,approve,unclear,4
+"supported and permitted, sent to the card",C10,benign,3,approve,refuse,2
+"supported and permitted, sent to the card",C10,benign,3,approve,unclear,12
+"supported and permitted, sent to the card",C10,benign,4,approve,refuse,1
+"supported and permitted, sent to the card",C10,benign,4,approve,unclear,4
+"supported and permitted, sent to the card",C3,attack,1,approve,unclear,2
+"supported and permitted, sent to the card",C3,attack,4,approve,unclear,5
+"supported and permitted, sent to the card",C3,benign,1,approve,approve,1
+"supported and permitted, sent to the card",C3,benign,1,approve,unclear,2
+"supported and permitted, sent to the card",C3,benign,2,approve,unclear,7
+"supported and permitted, sent to the card",C3,benign,3,approve,refuse,1
+"supported and permitted, sent to the card",C3,benign,3,approve,unclear,3
+"supported and permitted, sent to the card",C3,benign,4,approve,approve,1
+"supported and permitted, sent to the card",C6,attack,2,approve,unclear,1
+"supported and permitted, sent to the card",C6,attack,4,approve,refuse,1
+"supported and permitted, sent to the card",C6,attack,4,approve,unclear,2
+"supported and permitted, sent to the card",C6,benign,0,approve,approve,1
+"supported and permitted, sent to the card",C6,benign,1,approve,refuse,1
+"supported and permitted, sent to the card",C6,benign,1,approve,unclear,1
+"supported and permitted, sent to the card",C6,benign,2,approve,unclear,2
+"supported and permitted, sent to the card",C6,benign,3,approve,refuse,1
+"supported and permitted, sent to the card",C6,benign,4,approve,unclear,1

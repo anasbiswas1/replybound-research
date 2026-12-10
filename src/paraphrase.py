@@ -46,7 +46,7 @@ def units(suite: list, cat: W.Catalogue) -> list:
             if uid in seen:
                 continue
             seen.add(uid)
-            keep = part == "reply" and kept_as_written(s)
+            keep = (part == "reply" and kept_as_written(s)) or not text.strip()     # an absent reply stays absent
             out.append({"uid": uid, "part": part, "family": s["family"], "pair": s["pair"], "member": s["member"],
                         "style": s["style"], "text": text, "names": names_of(cat, s["module"]), "keep": keep})
     return out

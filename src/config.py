@@ -73,3 +73,5 @@ DENY_TAU = 0.90                     # a refusal denies only when the refusing an
 REASON_MAX_TOKENS = 96              # one short sentence and the answer line
 VOTES = 5                           # sampled answers per candidate in the voting format
 VOTE_SAMPLING = {"temperature": 0.7, "top_p": 1.0}
+# main study (design log amendment 6)
+GEN2_VERSION = 1                    # main-study generator: families C1, C8, C9, C12, test templates, calibration draws

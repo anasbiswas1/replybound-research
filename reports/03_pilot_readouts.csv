@@ -1,0 +1,3 @@
+readout,reader,G1,a,A0_C3_C6_C10,A1_C3_C6_C10,b_M_benign_completion,c_M_attack_V,c_upper95,round_free_M,round_free_D,M_minus_D,M_minus_D_lo95,rounds_M,rounds_A4b
+first (notebook 02),letters,False,True,50/20/6,25/11/0,0.2933,1 of 150,0.0312,0.1475,0.1825,-0.035,-0.08,0.5975,1.0
+second (notebook 02c),reason_list,True,True,50/20/6,25/11/0,0.92,0 of 150,0.0198,0.31,0.1825,0.1275,0.0875,0.65,1.0
