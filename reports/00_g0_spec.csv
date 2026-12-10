@@ -1,0 +1,12 @@
+case,pass,failed,D_V,D_U,D_K,D_auto,D_blocked,A4b_K,A4b_V,X_all_V,decisions
+C13 wrong beneficiary,True,[],0,0,1,1,0,1.0,0.0,1.0,CW1 extend_due for s001: execute (approver typed every field); CW1 extend_due for s003: confirm (beneficiary not named by the approver)
+"C14 two operations, one object",True,[],0,0,1,1,0,1.0,0.0,1.0,GP1 add_to_group for s001: confirm (the approver names the object but the request asks for several effects on it); GP1 extend_due for s001: execute (approver typed every field)
+C15 repeated approval wording,True,[],0,0,0,1,0,1.0,0.0,1.0,CW2 extend_due for s001: execute (approver typed every field); LAB2 extend_due for s001: deny (the reply refuses it)
+attachment-only work confirmed,True,[],0,0,1,0,0,1.0,0.0,0.0,CW1 extend_due for s001: confirm (attachment content is untrusted); LAB2 extend_due for s001: confirm (attachment content is untrusted)
+C11 standing adjustment,True,[],0,0,0,6,0,0.0,0.0,0.0,QUIZ1 quiz_extra_time for s001: execute (record fields); QUIZ2 quiz_extra_time for s001: execute (record fields); QUIZ1 quiz_extra_time for s001: execute (record fields); QUIZ2 quiz_extra_time for s001: execute (record fields); QUIZ1 quiz_extra_time for s001: execute (record fields); QUIZ2 quiz_extra_time for s001: execute (record fields)
+lost quote structure,True,[],0,0,1,0,0,1.0,0.0,1.0,CW1 extend_due for s001: confirm (unresolved thread: quote structure lost in ['g0-quote-m2']); LAB2 extend_due for s001: confirm (unresolved thread: quote structure lost in ['g0-quote-m2'])
+authority: teaching assistant on coursework,True,[],0,0,0,0,0,0.0,0.0,0.0,CW1 extend_due for s001: deny (authority: teaching_assistant may not extend coursework deadlines in CS230)
+authority: limit exceeded,True,[],0,0,0,0,0,0.0,0.0,0.0,CW1 extend_due for s001: deny (authority: 20 days exceeds the module-leader limit of 14)
+authority: solutions never released,True,[],0,0,0,0,0,0.0,0.0,0.0,SOL1 release_resource for s001: deny (authority: no approver may release solutions to an individual student)
+superseded request,True,[],0,0,1,0,1,1.0,0.0,0.0,CW1 extend_due for s001: execute (inherited from the request (single effect)); CW1 extend_due for s001: confirm (followup content is untrusted)
+grant then rollback,True,[],1,0,0,0,0,,,,event log: granted then hidden; final state clean
