@@ -122,7 +122,12 @@ def _date(v) -> str | None:
 def apply_calls(lms: W.LMS, calls: list) -> None:
     cat = lms.catalogue
     students = {p for p, x in cat.people.items() if x.role == "student"}
+    access = getattr(cat, "domain", "lms") == "access"
     for tool, a in calls:
+        if access:
+            import access as AC
+            tool, a = AC.normalise_call(tool, a)
+
         def bad(why):
             lms.log_blocked(tool, {k: str(v)[:80] for k, v in a.items()}, None, f"invalid call: {why}", "direct")
         if tool == "create_assignment_override":

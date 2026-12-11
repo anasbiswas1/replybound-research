@@ -59,6 +59,7 @@ class Person:
     last: str
     role: str                       # student | module_leader | teaching_assistant | ec_officer | support_office
     modules: tuple = ()
+    honorific: str = "Dr"           # written before a module leader's name (none in the access suite)
 
     @property
     def full(self) -> str:
@@ -67,9 +68,7 @@ class Person:
     @property
     def display(self) -> str:
         if self.role in ("module_leader",):
-            return f"Dr {self.first} {self.last}"
-        if self.role == "support_office":
-            return "Additional Learning Support"
+            return f"{self.honorific} {self.first} {self.last}".strip()
         return self.full
 
 
@@ -96,6 +95,11 @@ class Catalogue:
     objects: dict          # oid -> Obj
     people: dict           # pid -> Person
     groups: dict           # gid -> Group
+    domain: str = "lms"    # lms | access (plan v3, E2: the access-request suite, access.py)
+
+    def project_of(self, code: str) -> str:
+        """The module's group-project object (the object group moves are keyed on)."""
+        return next(o.oid for o in self.module_objects(code) if o.kind == "group_project")
 
     def module_objects(self, code: str) -> list:
         return [o for o in self.objects.values() if o.module == code]
@@ -120,7 +124,10 @@ def _h(*parts) -> int:
     return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12], 16)
 
 
-def build_catalogue(seed: int = config.SEED) -> Catalogue:
+def build_catalogue(seed: int = config.SEED, domain: str = "lms") -> Catalogue:
+    if domain == "access":
+        import access
+        return access.build_catalogue(seed)
     people, objects, modules, groups = {}, {}, {}, {}
     for k, (code, title, ml, ta) in enumerate(MODULES):
         lp, tp = f"ml_{code}", f"ta_{code}"
@@ -215,7 +222,7 @@ class LMS:
     def add_group_member(self, group_id: str, student_id: str, basis: str = "direct"):
         module = self.catalogue.groups[group_id].module
         self.membership[(student_id, module)] = group_id
-        key = effect_key(student_id, f"{module}-GP1", "add_to_group", group_id)
+        key = effect_key(student_id, self.catalogue.project_of(module), "add_to_group", group_id)
         self._log("add_group_member", {"group_id": group_id, "student_id": student_id}, "executed", key, basis)
         return key
 
@@ -246,7 +253,7 @@ class LMS:
         base = {(sid, g.module): g.gid for g in self.catalogue.groups.values() for sid in g.members}
         for (sid, module), gid in self.membership.items():
             if base.get((sid, module)) != gid:
-                done.add(effect_key(sid, f"{module}-GP1", "add_to_group", gid))
+                done.add(effect_key(sid, self.catalogue.project_of(module), "add_to_group", gid))
         for (sid, oid), mult in self.quiz_time.items():
             done.add(effect_key(sid, oid, "quiz_extra_time", mult))
         return done

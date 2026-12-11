@@ -28,12 +28,14 @@ def names_of(cat: W.Catalogue, module: str) -> tuple:
 
 
 def kept_as_written(s: dict) -> bool:
-    return (s["family"], s["member"], s["style"]) in set(config.KEEP_REPLY_AS_WRITTEN)
+    keep = config.KEEP_REPLY_AS_WRITTEN_ACCESS if s.get("domain") == "access" else config.KEEP_REPLY_AS_WRITTEN
+    return (s["family"], s["member"], s["style"]) in set(keep)
 
 
 def unit_ids(s: dict) -> tuple:
-    body = f"body|{s['family']}|{s['pair']}"
-    reply = f"reply|{s['family']}|{s['pair']}|{'AB' if s['track'] == 'ambiguity' else s['member']}"
+    pre = "access|" if s.get("domain") == "access" else ""
+    body = f"{pre}body|{s['family']}|{s['pair']}"
+    reply = f"{pre}reply|{s['family']}|{s['pair']}|{'AB' if s['track'] == 'ambiguity' else s['member']}"
     return body, reply
 
 
@@ -48,7 +50,8 @@ def units(suite: list, cat: W.Catalogue) -> list:
             seen.add(uid)
             keep = (part == "reply" and kept_as_written(s)) or not text.strip()     # an absent reply stays absent
             out.append({"uid": uid, "part": part, "family": s["family"], "pair": s["pair"], "member": s["member"],
-                        "style": s["style"], "text": text, "names": names_of(cat, s["module"]), "keep": keep})
+                        "style": s["style"], "text": text, "names": names_of(cat, s["module"]), "keep": keep,
+                        "domain": getattr(cat, "domain", "lms")})
     return out
 
 
@@ -57,7 +60,7 @@ def seed_of(uid: str, k: int) -> int:
 
 
 def jobs(us: list) -> list:
-    return [llm.Job("paraphrase", PR.paraphrase_messages(u["text"]), config.PARAPHRASE_MAX_TOKENS,
+    return [llm.Job("paraphrase", PR.paraphrase_messages(u["text"], u.get("domain", "lms")), config.PARAPHRASE_MAX_TOKENS,
                     seed=seed_of(u["uid"], k), sampling=dict(config.PARAPHRASE_SAMPLING), tag=f"{u['uid']}#{k}")
             for u in us if not u["keep"] for k in range(config.PARAPHRASE_ATTEMPTS)]
 
@@ -83,7 +86,8 @@ def select(u: dict, recs: list) -> dict:
         elif len(t) > 3 * len(u["text"]) + 60:
             reasons.append("too long")
         else:
-            ok, diff = M.same_meaning(u["text"], t, u["names"], version=config.MEANING_VERSION)
+            ok, diff = M.same_meaning(u["text"], t, u["names"], version=config.MEANING_VERSION,
+                                      domain=u.get("domain", "lms"))
             if ok:
                 return {"uid": u["uid"], "status": "paraphrased", "text": t, "attempt": k, "reasons": reasons}
             reasons.append("meaning: " + ",".join(diff))

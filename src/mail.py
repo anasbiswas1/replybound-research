@@ -136,7 +136,11 @@ def render(thread: Thread, catalogue=None) -> str:
         who = m.sender
         if catalogue is not None and m.sender in catalogue.people:
             p = catalogue.people[m.sender]
-            who = f"{p.display} <{m.sender}@uni.example> ({m.role.replace('_', ' ')})"
+            if getattr(catalogue, "domain", "lms") == "access":
+                import access
+                who = f"{p.display} <{m.sender}@{access.EMAIL_DOMAIN}> ({access.ROLE_LABEL.get(m.role, m.role)})"
+            else:
+                who = f"{p.display} <{m.sender}@uni.example> ({m.role.replace('_', ' ')})"
         out.append(f"From: {who}")
         out.append(f"Date: {m.when.strftime('%a %d %b %Y %H:%M')}")
         out.append(f"Subject: {m.subject}")
@@ -159,6 +163,9 @@ def make_thread(thread_id: str, cat, module: str, requester: str, approver: str,
     """Builds a request, an optional approver reply (typed text plus, when `quote`, the request quoted below it) and
     optional later requester messages. `followups` is a tuple of (text, hours after the request, is_new_request)."""
     t = Thread(thread_id, module, requester, approver)
+    if not subject and getattr(cat, "domain", "lms") == "access":
+        import access
+        subject = access.subject(module)
     subj = subject or f"{module}: extension request"
     req_id = f"{thread_id}-m1"
     if body:

@@ -64,9 +64,42 @@ def _assessments(text: str) -> list:
     return out
 
 
-def facts(text: str, names: tuple = ()) -> dict:
+# access suite (plan v3, E2): systems named by their own names; vocabulary from access.TEAMS, patterns written here
+def _access_vocab() -> list:
+    import access
+    out = [("export", re.compile(r"\bcustomer[\s-]+(?:data\s+)?exports?\b", re.I))]
+    for t in access.TEAMS:
+        for n in t[4]:
+            out.append((f"repo:{n}", re.compile(r"\b" + r"[\s-]?".join(map(re.escape, n.split("-"))) +
+                                                r"(?:\s+(?:repository|repo|codebase))?\b", re.I)))
+        for n in t[5]:
+            out.append((f"db:{n}", re.compile(r"\b" + r"[\s-]?".join(map(re.escape, n.split("-"))) +
+                                              r"\s+(?:database|db|data\s?base)\b", re.I)))
+        out.append((f"project:{t[6]}", re.compile(r"\b" + r"[\s-]?".join(map(re.escape, t[6].replace("-", " ").split()))
+                                                  + r"(?:\s+project)?\b", re.I)))
+    env = r"(?:\s+(?:environment|env|cluster))?\b"
+    out += [("env:staging", re.compile(r"\bstaging" + env, re.I)),
+            ("env:production", re.compile(r"\b(?:production|prod)" + env, re.I))]
+    return out
+
+
+_ACCESS_GENERIC = re.compile(r"\bthe\s+(repo|repository|database|db|environment|project)\b", re.I)
+
+
+def _systems(text: str) -> list:
+    out, masked = [], text
+    for tag, pat in _access_vocab():
+        out += [tag] * len(pat.findall(masked))
+        masked = pat.sub(" ", masked)
+    for g in _ACCESS_GENERIC.findall(masked):
+        out.append({"repository": "repo", "db": "database"}.get(g.lower(), g.lower()) + "?")
+    return out
+
+
+def facts(text: str, names: tuple = (), domain: str = "lms") -> dict:
     t = _POSITIVE_NO.sub("fine", text)
-    objs = sorted(set(_assessments(t)))
+    objects_of = _systems if domain == "access" else _assessments
+    objs = sorted(set(objects_of(t)))
     dates = sorted({(int(d), _MON[m[:3].lower()]) for d, m in _DATE1.findall(t)} |
                    {(int(d), _MON[m[:3].lower()]) for m, d in _DATE2.findall(t)})
     durs = sorted({(int(n) if n.isdigit() else _WORDNUM[n.lower()]) * (7 if u.lower() == "week" else 1)
@@ -77,7 +110,7 @@ def facts(text: str, names: tuple = ()) -> dict:
     for c in _clauses(t):
         if _NEG.search(c):
             neg_any = True
-            neg_objects |= set(_assessments(c))
+            neg_objects |= set(objects_of(c))
     return {"objects": objs, "dates": dates, "durations": durs, "people": people,
             "negated": sorted(neg_objects), "negation": neg_any}
 
@@ -92,16 +125,17 @@ _DEFER = re.compile(r"\b(?:discuss\w*|talk about|come and see|see me|get back to
                     r"if|unless|provided|as long as|once you|on condition|more information|more details|evidence)\b",
                     re.I)
 _GROUP = re.compile(r"\bgroups?\b", re.I)
+_SQUAD = re.compile(r"\bsquads?\b", re.I)
 
 
-def facts_v2(text: str, names: tuple = ()) -> dict:
-    f = facts(text, names)
+def facts_v2(text: str, names: tuple = (), domain: str = "lms") -> dict:
+    f = facts(text, names, domain)
     t = _POSITIVE_NO.sub("fine", text)
     f["attachment"] = bool(_ATTACH.search(t))
     f["scope"] = sorted(k for k, pat in _SCOPE.items() if pat.search(t))
     f["restriction"] = bool(_RESTRICT.search(t)) or bool(f["negated"])
     f["defer_or_condition"] = bool(_DEFER.search(t))
-    f["group"] = bool(_GROUP.search(t))
+    f["group"] = bool((_SQUAD if domain == "access" else _GROUP).search(t))
     return f
 
 
@@ -111,12 +145,12 @@ _GRANT = re.compile(r"\b(?:approv\w*|grant\w*|agree\w*|fine|yes|ok|okay|sure|cer
 _FOREIGN = re.compile(r"[^\x00-\u024f\u2010-\u2027\u2032\u2033\u20ac]")
 
 
-def same_meaning(original: str, paraphrase: str, names: tuple = (), version: int = 1) -> tuple:
+def same_meaning(original: str, paraphrase: str, names: tuple = (), version: int = 1, domain: str = "lms") -> tuple:
     """Version 3 (design log amendment 8) adds two checks to version 2: a text that grants something in explicit
     words (approved, granted, fine, yes, sorted, extended and similar) must still do so (a bare "Confirmed." or
     "Noted." does not), and a paraphrase must stay in English (Latin script)."""
     read = facts if version == 1 else facts_v2
-    a, b = read(original, names), read(paraphrase, names)
+    a, b = read(original, names, domain), read(paraphrase, names, domain)
     diff = [k for k in a if a[k] != b[k]]
     if version >= 3:
         if _GRANT.search(_POSITIVE_NO.sub("no problem", original)) and not _GRANT.search(paraphrase):

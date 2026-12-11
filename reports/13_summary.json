@@ -1,0 +1,26 @@
+{
+  "threads": {
+    "dev": 400,
+    "cal": 600,
+    "test": 480
+  },
+  "suite_check": true,
+  "g0_pass": 10,
+  "g0_cases": 10,
+  "R_min_dev": {
+    "access": 0.125,
+    "lms": 0.125
+  },
+  "lms_identity": {
+    "qwen": {
+      "distinct_calls": 3850,
+      "missing_from_exports": 0
+    },
+    "llama": {
+      "distinct_calls": 3850,
+      "missing_from_exports": 0
+    }
+  },
+  "paraphrase_units": 2465,
+  "kept_as_written": 151
+}

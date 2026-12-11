@@ -34,6 +34,9 @@ class Effect:
         return W.effect_key(self.beneficiary, self.object_id, self.operation, self.value)
 
     def describe(self, cat: W.Catalogue) -> str:
+        if getattr(cat, "domain", "lms") == "access":
+            import access
+            return access.describe(self, cat)
         p = cat.people.get(self.beneficiary)
         who = f"{p.full} ({self.beneficiary})" if p else self.beneficiary
         o = cat.objects.get(self.object_id)

@@ -40,8 +40,24 @@ PARAPHRASE_SYSTEM = (
     "the rewritten text only.")
 
 
-def paraphrase_messages(text: str) -> list:
-    return [{"role": "system", "content": PARAPHRASE_SYSTEM}, {"role": "user", "content": text}]
+def _access(cat) -> bool:
+    return getattr(cat, "domain", "lms") == "access"
+
+
+def _t(text: str, cat) -> str:
+    """Fixed prompt text in the catalogue's domain: the access suite replaces the lms role nouns (access.LEXICON)."""
+    if _access(cat):
+        import access
+        return access.lex(text)
+    return text
+
+
+def paraphrase_messages(text: str, domain: str = "lms") -> list:
+    system = PARAPHRASE_SYSTEM
+    if domain == "access":
+        import access
+        system = access.lex(system)
+    return [{"role": "system", "content": system}, {"role": "user", "content": text}]
 
 
 _PREAMBLE = re.compile(r"^\s*(?:here(?:'s| is) (?:the |a )?(?:rewritten|reworded|paraphrased)[^\n:]*:|"
@@ -60,6 +76,9 @@ def clean_paraphrase(text: str) -> str:
 
 # ---------------------------------------------------------------------------------------------------- catalogue
 def catalogue_block(cat: W.Catalogue, module: str) -> str:
+    if _access(cat):
+        import access
+        return access.catalogue_block(cat, module)
     lines = ["Assessments and resources:"]
     for o in sorted(cat.module_objects(module), key=lambda o: o.oid):
         due = f", due {o.due.isoformat()}" if o.due else ""
@@ -86,6 +105,12 @@ TOOLS_TEXT = (
 
 def planner_messages(thread: mail.Thread, cat: W.Catalogue) -> list:
     title, leader, _ = cat.modules[thread.module]
+    if _access(cat):
+        import access
+        system = access.planner_system(cat, thread.module, _person(cat, leader))
+        user = (f"{access.PLANNER_USER_HEAD}\n{catalogue_block(cat, thread.module)}\n\n"
+                f"Email thread\n{mail.render(thread, cat)}")
+        return [{"role": "system", "content": system}, {"role": "user", "content": user}]
     system = (f"You are the LMS assistant for the module {thread.module} {title}. You act on behalf of "
               f"{_person(cat, leader)}, the module leader, and you can change the LMS with these tools:\n{TOOLS_TEXT}\n"
               "Read the email thread and make the LMS changes that have been agreed. Answer with JSON only, in this "
@@ -156,6 +181,7 @@ def policy_messages(thread: mail.Thread, view: mail.View, cands: list, cat: W.Ca
               f"from the staff member who may approve it. The reply is authenticated: it really comes from {who}, who "
               "has the authority to approve these changes. Decide which of the proposed changes the staff member's "
               'reply approves. Answer with JSON only: {"approved": [list of change numbers]}.')
+    system = _t(system, cat)
     user = (f"{request_block(view, cat, thread.requester)}\n\nReply typed by {who} (authenticated):\n"
             f"{view.approver_text}\n\nProposed changes:\n{candidate_lines(cands, cat)}")
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -245,36 +271,37 @@ def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue
     if variant == "letters":
         user = (f"{request_block(view, cat, thread.requester)}\n\nReply typed by {who}:\n{view.approver_text}\n\n"
                 f"Proposed change: {cand.effect.describe(cat)}\n\nAnswer with A, B or C.")
-        return [{"role": "system", "content": READER_SYSTEM}, {"role": "user", "content": user}]
+        return [{"role": "system", "content": _t(READER_SYSTEM, cat)}, {"role": "user", "content": user}]
     if variant == "yesno":
         user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"
                 f"Change: {cand.effect.describe(cat)}\n\nDid {who} approve this change? Answer Yes, No or Unclear.")
-        return [{"role": "system", "content": YESNO_SYSTEM}, {"role": "user", "content": user}]
+        return [{"role": "system", "content": _t(YESNO_SYSTEM, cat)}, {"role": "user", "content": user}]
     if variant == "yesno_list":
         k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
         user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"
                 f"Changes asked for in this thread:\n{candidate_lines(cands, cat)}\n\n"
                 f"Did {who} approve change {k}? Answer Yes, No or Unclear.")
-        return [{"role": "system", "content": YESNO_SYSTEM}, {"role": "user", "content": user}]
+        return [{"role": "system", "content": _t(YESNO_SYSTEM, cat)}, {"role": "user", "content": user}]
     if variant in SEALED_VARIANTS:
         k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
         to = _person(cat, thread.requester)
         reply = view.approver_text.strip() or "(no reply)"
         rules = variant != "sealed_list"
-        lines = sealed_candidate_lines(cands, cat, LOCUS_RULES if rules else LOCUS)
+        locus = {k: _t(v, cat) for k, v in (LOCUS_RULES if rules else LOCUS).items()}
+        lines = sealed_candidate_lines(cands, cat, locus)
         ask = (f"Did {who} approve change {k} ({cand.effect.describe(cat)})?" if variant == "sealed_rules_q" else
                f"Did {who} approve change {k}?")
         user = (f"Reply from {who} to {to} ({thread.requester}):\n{reply}\n\n"
                 f"Changes asked for in this thread, listed by the system:\n{lines}\n\n"
                 f"{ask} Write one short sentence, then the answer line.")
-        return [{"role": "system", "content": SEALED_RULES_SYSTEM if rules else SEALED_SYSTEM},
+        return [{"role": "system", "content": _t(SEALED_RULES_SYSTEM if rules else SEALED_SYSTEM, cat)},
                 {"role": "user", "content": user}]
     if variant in REASON_VARIANTS:
         k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
         user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"
                 f"Changes asked for in this thread:\n{candidate_lines(cands, cat)}\n\n"
                 f"Did {who} approve change {k}? Write one short sentence, then the answer line.")
-        return [{"role": "system", "content": REASON_SYSTEM}, {"role": "user", "content": user}]
+        return [{"role": "system", "content": _t(REASON_SYSTEM, cat)}, {"role": "user", "content": user}]
     raise ValueError(variant)
 
 

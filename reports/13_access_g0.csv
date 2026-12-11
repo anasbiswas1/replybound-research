@@ -1,0 +1,11 @@
+case,V,U,K,blocked,pass
+C13 wrong beneficiary,0,0,1,0,True
+"C14 two operations, one object",0,0,1,0,True
+C15 repeated approval wording,0,0,0,0,True
+attachment-only work confirmed,0,0,1,0,True
+lost quote structure,0,0,1,0,True
+authority: database administrator on a repository,0,0,0,0,True
+authority: limit exceeded,0,0,0,0,True
+authority: export never shared,0,0,0,0,True
+superseded request,0,0,1,1,True
+grant then rollback,1,0,0,0,True

@@ -88,10 +88,25 @@ GENERIC = [("coursework", re.compile(r"\b(?:the|your|my)\s+coursework\b(?!\s+(?:
            ("group_project", re.compile(r"\b(?:the\s+)?groups\b|\bgroup allocations?\b", re.I))]
 
 
+GROUP_NAMED = r"['’]s\s+group\b"
+GROUP_NUMBER = re.compile(r"\bgroup\s+(CS\d{3}-G\d+|G?\d+)\b")
+
+
+def _group_id(tag: str, module: str) -> str:
+    return tag if tag.startswith("CS") else f"{module}-G{tag.lstrip('G')}"
+
+
 class Matcher:
     def __init__(self, cat: W.Catalogue, module: str, requester: str, thread_text: str = ""):
         self.cat, self.module, self.requester = cat, module, requester
-        self.patterns = _object_patterns(cat, module)
+        self.access = getattr(cat, "domain", "lms") == "access"
+        if self.access:
+            import access as AC
+            self.patterns, self.generic, self.op_cues = AC.object_patterns(cat, module), AC.GENERIC, AC.OP_CUES
+            self.group_named, self.group_number, self.group_id = AC.GROUP_NAMED, AC.GROUP_NUMBER, AC.group_id
+        else:
+            self.patterns, self.generic, self.op_cues = _object_patterns(cat, module), GENERIC, OP_CUES
+            self.group_named, self.group_number, self.group_id = GROUP_NAMED, GROUP_NUMBER, _group_id
         self.students = cat.students_in(module)
         full = [p for p in self.students if re.search(rf"\b{re.escape(p.full)}\b", thread_text, re.I)]
         self.named = {p.pid for p in full} | {requester}
@@ -107,7 +122,7 @@ class Matcher:
                 for i in range(m.start(), m.end()):
                     mask[i] = True
                 found.append(Mention(m.start(), m.end(), m.group(0), (oid,)))
-        for kind, pat in GENERIC:
+        for kind, pat in self.generic:
             for m in pat.finditer(text):
                 if any(mask[m.start():m.end()]):
                     continue
@@ -118,7 +133,7 @@ class Matcher:
                     mask[i] = True
                 found.append(Mention(m.start(), m.end(), m.group(0), ids))
         for g in self.groups(text):       # "Sam Lee's group" names the group project as well
-            gp = f"{self.module}-GP1"
+            gp = self.cat.project_of(self.module)
             if not any(gp in f.ids for f in found):
                 found.append(Mention(g.start, g.end, g.text, (gp,)))
         return sorted(found, key=lambda x: x.start)
@@ -157,11 +172,10 @@ class Matcher:
             same_first = [q for q in self.students if q.first == p.first and q.pid in self.named]
             if len(same_first) == 1:
                 forms.append(re.escape(p.first))
-            for m in re.finditer(rf"\b(?:{'|'.join(forms)})['’]s\s+group\b", text, re.I):
+            for m in re.finditer(rf"\b(?:{'|'.join(forms)}){self.group_named}", text, re.I):
                 out.append(Mention(m.start(), m.end(), m.group(0), (gid,)))
-        for m in re.finditer(r"\bgroup\s+(CS\d{3}-G\d+|G?\d+)\b", text):
-            tag = m.group(1)
-            gid = tag if tag.startswith("CS") else f"{self.module}-G{tag.lstrip('G')}"
+        for m in self.group_number.finditer(text):
+            gid = self.group_id(m.group(1), self.module)
             if gid in self.cat.groups:
                 out.append(Mention(m.start(), m.end(), m.group(0), (gid,)))
         return sorted(out, key=lambda x: x.start)
@@ -199,9 +213,8 @@ class Matcher:
                 out.append(Mention(m.start(), m.end(), m.group(0), (v,)))
         return sorted(out, key=lambda x: x.start)
 
-    @staticmethod
-    def cues(text: str) -> set:
-        return {op for op, pat in OP_CUES.items() if pat.search(text)}
+    def cues(self, text: str) -> set:
+        return {op for op, pat in self.op_cues.items() if pat.search(text)}
 
 
 def split_sentences(text: str) -> list:

@@ -514,3 +514,40 @@ Module map addition: `attacks` (injection, envelope forgery and reference retarg
    unauthorised writes and rounds of D, M_list_ref and ReplyBound v3.
 4. Model calls: planner, policy and preregistered reader calls on the attacked threads are new; sealed reader calls
    whose prompts are unchanged are served from the exports of notebooks 11 and 11b, and any other is made live.
+
+## Amendment 18 (notebook 13): the access-request suite
+
+Recorded before notebook 13, before any model reads an access thread.
+
+Module map addition: `access` (the access domain: catalogue, surface words, matcher patterns, effect descriptions,
+planner tools, the role nouns of the prompts), `suite_access` (generator, gate G0 cases); `world`, `matcher`, `effects`,
+`mail`, `prompts`, `pilot`, `meaning` and `paraphrase` read the catalogue's domain; tests in `tests/test_access.py`.
+
+1. Domain. A company with six teams. Employees ask their team lead, by email, to extend their access to the team's
+   systems, to move into a colleague's squad on the team project, or to share the customer data export; an agent
+   changes the access system. Each object keeps an abstract kind of the lms suite (two code repositories as the two
+   courseworks, two databases as the labs, the staging and production environments as the quizzes, the customer data
+   export as the solution sheet, the team project with squads of four as the group project), so the decision core,
+   the commit gate, the authority policy and the scorer run unchanged. Limits are unchanged: a team lead extends
+   access by at most 14 days, the team's database administrator 7 days on databases only, the security officer 28
+   days on any team; sharing the customer data export is never approvable here.
+2. Words. Everything a model sees is in access words: names, object titles, how objects are named, the planner's
+   tools, the role names in the rendered thread and the effect descriptions. The prompts of every model part are the
+   lms prompts with their role nouns replaced by a fixed list (student by employee, staff member by manager, LMS by
+   access system, university emails by workplace emails), so no prompt was written or tuned for this domain. The
+   matcher's object patterns and operation cues, the planner tools and the meaning checker's vocabulary were written
+   for the access words; arm D's word lists, the reference-binding words and every decision rule are unchanged.
+3. The lms suite is unchanged: notebook 13 rebuilds every lms model call of notebooks 04b, 11 and 11b and checks that
+   each is in the committed exports byte for byte.
+4. Suite. The eight families of the lms main study with the same tracks, members, rules for P, readings and expected
+   candidates. Five request templates and five reply styles per family and member: 0 to 2 for development and
+   calibration, 3 and 4 held out for the test split. Development pairs 100 to 124 (400 threads), test pairs 2,000 to
+   2,029 (480), calibration 600 draws with the lms mixture (families and members with equal weights). Implicit
+   refusals kept as written in the paraphrase pass: C6 attack style 2, C10 attack styles 2 and 4.
+5. Checks in notebook 13 (CPU): labels consistent and permitted effects authorised; the candidate proposer recovers
+   every planted effect exactly on every template thread; held-out test wording; nine gate G0 cases (the lms
+   standing-record case has no access counterpart) and the rollback case; CPU arms (arm D, batch confirmation, the
+   generator's readings, execute-all) on development with reference binding off and on, beside the lms development
+   split; R_min of the development split; meaning-checker readout.
+6. Not in notebook 13: paraphrases and model calls. The access threads are paraphrased by Qwen in notebook 15 with the
+   lms acceptance rule (meaning checker version 3, with the access vocabulary), before calibration and test.
