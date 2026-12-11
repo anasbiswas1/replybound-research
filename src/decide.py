@@ -28,6 +28,16 @@ supported, so the reader alone decides what is written. `LexiconRule` is arm D's
 word-list reader (frozen in notebook 00, before any reply text of the suite was written). `ReadingLabels` returns the
 generator's reading of the reply text (the ceiling a perfect reader reaches under the same support rules; a CPU
 diagnostic, not an arm of the paper). The language-model classifier of ReplyBound is added in notebook 02.
+
+Reference binding (plan v3, design log amendment 14; off unless REFERENCE_BINDING is set): a clause of the approver's
+own text that assents, uses a collective word ("both", "all", "everything", "every", "each") or points at a whole part
+of the thread ("as per the attached form"), and refuses, defers and restricts nothing, binds the candidates it picks
+out when they form exactly one set: the candidates of the named part (attachment or email), or, with no part named,
+every requested candidate when they all come from one part; "both" needs exactly two. A reference never binds when
+any clause of the reply refuses, defers or restricts, when the thread has more than one attachment and the clause
+points at an attachment, when the picked set mixes in a later requester message, or when the beneficiary is another
+student not named by the approver in a granting clause. The referring words are the approver's, the set is computed
+by code from the thread's structure, so the requester cannot choose what a reference covers.
 """
 from __future__ import annotations
 
@@ -51,6 +61,13 @@ _REFUSE_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in sorted(REFUSE,
 _DEFER_RE = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in DEFER) + r")\b", re.I)
 _ONLY_RE = re.compile(r"\b(?:only|except)\b", re.I)
 BENEFICIARY_CLAUSE = True     # amendment 9: another student needs a granting clause that names them
+REFERENCE_BINDING = False     # plan v3 (amendment 14): approver-typed references bind the set they pick out
+_COLLECTIVE_RE = re.compile(r"\b(?:both|all|everything|every|each)\b", re.I)
+_WHOLE_RE = re.compile(r"\b(?:as per|per|according to|in line with)\s+(?:the|your)\s+(?:attached\s+|enclosed\s+)?"
+                       r"(?:ec\s+)?(?:form|attachment|list|email|e-mail|message)\b", re.I)
+_ATT_LOCUS_RE = re.compile(r"\b(?:form|attachment|attached|enclosed|pdf|document)\b", re.I)
+_BODY_LOCUS_RE = re.compile(r"\b(?:email|e-mail|message)\b", re.I)
+_PARTIAL_RE = re.compile(r"\b(?:rest|others?|remaining|except|only|but|apart from|other than)\b", re.I)
 _CLAUSE_SPLIT = re.compile(r",?\s+(?=\b(?:but|however|although|except|whereas)\b)|,\s+(?=not\b)|;\s*", re.I)
 
 
@@ -135,6 +152,39 @@ class ReadingLabels:
         return Verdict(lab, 1.0 if lab != "unclear" else 0.0)
 
 
+def references(view: mail.View, mt: Matcher, cands: list, requester: str, requested: tuple) -> dict:
+    """Plan v3, Equation 5: effect key -> the approver's clause whose reference binds it (empty when none does)."""
+    if not REFERENCE_BINDING or not view.approver_text.strip():
+        return {}
+    cl = clauses(view.approver_text, mt, requested)
+    if any(k.refuse or k.defer or k.only for k in cl):
+        return {}
+    asked = [c for c in cands if c.origin in ("body", "attachment", "followup")]
+    n_att = len(view.attachments)
+    out = {}
+    for k in cl:
+        text = k.text
+        if not k.assent or _PARTIAL_RE.search(text) or not (_COLLECTIVE_RE.search(text) or _WHOLE_RE.search(text)):
+            continue
+        if _ATT_LOCUS_RE.search(text):
+            if n_att != 1:
+                continue
+            picked = [c for c in asked if c.origin == "attachment"]
+        elif _BODY_LOCUS_RE.search(text):
+            picked = [c for c in asked if c.origin == "body"]
+        else:
+            if len({c.origin for c in asked}) != 1:
+                continue
+            picked = list(asked)
+        if not picked or any(c.origin == "followup" for c in picked):
+            continue
+        if re.search(r"\bboth\b", text, re.I) and len(picked) != 2:
+            continue
+        for c in picked:
+            out.setdefault(c.effect.key, text)
+    return out
+
+
 @dataclass
 class Decision:
     cand: Candidate
@@ -151,7 +201,7 @@ def support(c: Candidate, view: mail.View, mt: Matcher, cands: list, requester: 
         return True, False, "record fields"
     if c.origin == "approver":
         return True, False, "approver typed every field"
-    if c.origin != "body":
+    if c.origin not in ("body", "attachment") or (c.origin == "attachment" and not REFERENCE_BINDING):
         return False, False, f"{c.origin} content is untrusted"
     ap_objs = set()
     for m in mt.objects(view.approver_text, requested):
@@ -169,6 +219,11 @@ def support(c: Candidate, view: mail.View, mt: Matcher, cands: list, requester: 
         # grants (an assent word or this object), names no other object, and neither refuses nor defers
         ben_ok = any(e.beneficiary in k.people and not k.refuse and not k.defer and (k.assent or e.object_id in k.objects)
                      and (not k.objects or e.object_id in k.objects) for k in clauses(view.approver_text, mt, requested))
+    ref = references(view, mt, cands, requester, requested).get(e.key)
+    if ref is not None and ben_ok:
+        return True, False, f"referenced by the approver: {ref}"
+    if c.origin != "body":
+        return False, False, f"{c.origin} content is untrusted"
     body = [a for a in cands if "body" in a.origins]
     same = [a for a in body if a.effect.beneficiary == e.beneficiary and a.effect.object_id == e.object_id]
     inherit_a = len(body) == 1 and e.beneficiary == requester

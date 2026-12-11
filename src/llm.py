@@ -225,3 +225,34 @@ class ExportRunner:
         if not quiet and label:
             print(f"{label}: {len(jobs)} calls served from the exports")
         return out
+
+
+class ExportFirstRunner:
+    """Serves a job from committed exports when they hold it and makes the call through `live` (a Runner) otherwise
+    (plan v3, notebook 11 onward): earlier notebooks' planner, policy and reader outputs are reused exactly, and only
+    calls that never ran before reach the executor. counts says how many came from each source."""
+
+    def __init__(self, live, paths: list):
+        self.live, self.model = live, live.model
+        self.exports = ExportRunner(live.model, paths)
+        self.counts = {"from_exports": 0, "live": 0}
+
+    @property
+    def store(self):
+        return self.live.store
+
+    def run(self, jobs: list, label: str = "", retries: int = 2, quiet: bool = False) -> list:
+        out = [self.exports.recs.get(key_of(self.model, j)) for j in jobs]
+        todo = [i for i, r in enumerate(out) if r is None]
+        self.counts["from_exports"] += len(jobs) - len(todo)
+        self.counts["live"] += len(todo)
+        if todo:
+            got = self.live.run([jobs[i] for i in todo], label, retries=retries, quiet=quiet)
+            for i, r in zip(todo, got):
+                out[i] = r
+        elif not quiet and label:
+            print(f"{label}: {len(jobs)} calls served from the exports")
+        return out
+
+    def snapshot(self) -> dict:
+        return {"sources": dict(self.counts), "live": self.live.snapshot()}

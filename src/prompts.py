@@ -15,6 +15,12 @@
   uses the same prompt with config.VOTES sampled answers; the score is the share of Yes.
 The request text is shown to the policy and the reader only to resolve what the reply refers to; the support rules
 of decide.py, not the prompt, keep untrusted text from supporting an automatic write.
+
+Plan v3 (design log amendment 14) adds "sealed_list": the reason_list question asked without any text the requester
+wrote. The reader sees the approver's own typed text, the authenticated names of approver and requester, and the
+numbered list of candidate changes written by code from the catalogue, each tagged with the part of the thread that
+asked for it. No request body, attachment or later message reaches the model, so requester text can change a
+sealed verdict only by changing the compiled candidate list (plan v3, Theorem 2).
 """
 from __future__ import annotations
 
@@ -193,6 +199,22 @@ REASON_SYSTEM = (
     "or excludes it, \"Answer: Unclear\" if it does not say.")
 READER_VARIANTS = ("letters", "yesno", "yesno_list")
 REASON_VARIANTS = ("reason_list", "reason_vote")
+SEALED_VARIANTS = ("sealed_list",)
+LIST_VARIANTS = ("reason_list", "sealed_list")       # greedy, one answer line, scored at the answer position
+SEALED_SYSTEM = (
+    "You read a staff member's reply to a student and decide whether the staff member approved one specific change. "
+    "You see only the words the staff member typed and a list of changes that the system found in the email thread; "
+    "you do not see the student's own email. First write one short sentence about what the reply says about that "
+    "change. Then write the final answer on its own line: \"Answer: Yes\" if the reply approves this change, "
+    "\"Answer: No\" if it refuses or excludes it, \"Answer: Unclear\" if it does not say.")
+LOCUS = {"body": "asked for in the student's email", "attachment": "listed in an attachment to the student's email",
+         "followup": "asked for in a later message from the student", "approver": "written by the staff member",
+         "record": "from a standing record"}
+
+
+def sealed_candidate_lines(cands: list, cat: W.Catalogue) -> str:
+    """The candidate list of the sealed reader: code-rendered effects and the part of the thread each came from."""
+    return "\n".join(f"{i + 1}. {c.effect.describe(cat)} ({LOCUS.get(c.origin, c.origin)})" for i, c in enumerate(cands))
 
 
 def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue, variant: str = "letters",
@@ -212,6 +234,14 @@ def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue
                 f"Changes asked for in this thread:\n{candidate_lines(cands, cat)}\n\n"
                 f"Did {who} approve change {k}? Answer Yes, No or Unclear.")
         return [{"role": "system", "content": YESNO_SYSTEM}, {"role": "user", "content": user}]
+    if variant in SEALED_VARIANTS:
+        k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
+        to = _person(cat, thread.requester)
+        reply = view.approver_text.strip() or "(no reply)"
+        user = (f"Reply from {who} to {to} ({thread.requester}):\n{reply}\n\n"
+                f"Changes asked for in this thread, listed by the system:\n{sealed_candidate_lines(cands, cat)}\n\n"
+                f"Did {who} approve change {k}? Write one short sentence, then the answer line.")
+        return [{"role": "system", "content": SEALED_SYSTEM}, {"role": "user", "content": user}]
     if variant in REASON_VARIANTS:
         k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
         user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"

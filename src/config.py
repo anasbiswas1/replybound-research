@@ -84,3 +84,10 @@ READER_VARIANT = "reason_list"      # chosen in notebook 02c (amendment 5)
 LANES = ("qwen", "llama")           # main-study executors, in order; Qwen also writes the paraphrases
 ADAPTIVE_ROUNDS = 3                 # attempts per thread and system for the adaptive requester (notebook 08)
 MEANING_VERSION = 3                 # paraphrase acceptance from notebook 04b on (amendment 8); notebook 02 used version 2
+
+# plan v3 (design log amendment 14)
+SEALED_VARIANT = "sealed_list"     # the reader sees the approver's own text and the code-rendered candidate list only
+BETA = 0.05                         # wrongful-denial risk limit of the two-sided certificate (notebook 14 onward)
+G3_COMPLETION_MARGIN = 0.02         # gate G3: v3 completion at most 2 in 100 below v2 on development
+DEV_GRID_TAUS = (0.99, 0.95, 0.90, 0.80, 0.70, 0.50, 0.30, 0.10, 0.00)
+DEV_GRID_RHOS = (0.80, 0.90, 0.95, 0.99, 1.01)   # 1.01: a refusal never denies on its own ("off")

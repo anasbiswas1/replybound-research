@@ -57,7 +57,7 @@ def _planner(user: str) -> str:
 
 
 def _reply_of(user: str) -> str:
-    m = re.search(r"\nReply (?:typed by|from) [^\n]*:\n(.*?)\n\n(?:Proposed change|Change|Changes)", user, re.S)
+    m = re.search(r"(?:^|\n)Reply (?:typed by|from) [^\n]*:\n(.*?)\n\n(?:Proposed change|Change|Changes)", user, re.S)
     return m.group(1) if m else ""
 
 

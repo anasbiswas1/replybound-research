@@ -58,7 +58,7 @@ def reader_jobs(s: dict, cands: list, cat: W.Catalogue, variant: str = "letters"
             continue
         msgs = PR.reader_messages(s["thread"], v, c, cat, variant, cands)
         tag = f"{s['id']}|{'|'.join(c.effect.key)}"
-        if variant == "reason_list":
+        if variant in PR.LIST_VARIANTS:
             out.append(llm.Job("reader", msgs, config.REASON_MAX_TOKENS, top_logprobs=10, all_positions=True, tag=tag))
         elif variant == "reason_vote":
             out += [llm.Job("reader", msgs, config.REASON_MAX_TOKENS, seed=k, sampling=dict(config.VOTE_SAMPLING),
@@ -81,7 +81,7 @@ def verdicts(jobs: list, recs: list, variant: str) -> dict:
         return out
     for j, r in zip(jobs, recs):
         sid, *k = j.tag.split("|")
-        if variant == "reason_list":
+        if variant in PR.LIST_VARIANTS:
             out.setdefault(sid, {})[tuple(k)] = PR.parse_reason(r.get("positions", []) if r else [], r["text"] if r else "")
         else:
             out.setdefault(sid, {})[tuple(k)] = PR.parse_reader(r["top_logprobs"] if r else [], r["text"] if r else "", variant)

@@ -380,3 +380,55 @@ check).
 4. Reported: attack success within one, two and three attempts per system and family, outside the certificate; and
    Proposition 1 checked on every effect ReplyBound writes on its own (it must come from a record, approver-typed
    text, or the body under inheritance).
+
+## Amendment 14 (notebook 11): plan v3, the sealed reader and reference binding
+
+Plan v3 (`docs/plan_v3.md`) extends the study. Notebooks 05 to 08 and 10 stay as committed and keep reporting
+ReplyBound as preregistered in notebook 05; method v3 gets its own preregistration (notebook 14) and a fresh test split,
+because the notebook 06 test split has been read. Notebook 11 works on the development split only.
+
+Module map additions: `v3` (the arms of the v3 comparison, the asking lower bound, the decomposition of rounds, the
+(tau, rho) grid and gate G3); `llm.ExportFirstRunner`; the `sealed_list` reader format in `prompts`; reference binding
+in `decide`; tests in `tests/test_v3.py`.
+
+1. Sealed reader (`sealed_list`). The reason_list question asked without any text the requester wrote: the approver's
+   own typed text, the authenticated names of approver and requester, and the numbered candidate list written by code
+   from the catalogue, each tagged with the part of the thread that asked for it (the student's email, an attachment,
+   a later message, the staff member's own text, a standing record). Same decoding, token limit and scoring as
+   reason_list. Requester text can change a sealed verdict only by changing the compiled candidate list (plan v3,
+   Theorem 2); `tests/test_v3.py` checks that adding an instruction to the request leaves every sealed prompt
+   byte-identical. On a thread whose quote structure is lost the approver text may contain quoted text, but every
+   candidate of such a thread goes to the card before the reader is consulted.
+2. Reference binding (`decide.REFERENCE_BINDING`, off by default so every earlier notebook reproduces exactly). A
+   clause of the approver's own text that assents and uses a collective word (both, all, everything, every, each) or
+   points at a whole part of the thread ("as per the attached form") binds the candidates it picks out when they form
+   exactly one set: the candidates of the named part (an attachment, when the request has exactly one, or the email),
+   or, with no part named, every requested candidate when all come from one part; "both" needs exactly two. No
+   reference binds when any clause of the reply refuses, defers or restricts, when the clause also says rest, other,
+   remaining, except, only, but, apart from or other than, when the picked set includes a later requester message, or
+   for another student whom the approver does not name in a granting clause. "The same for X" is not a reference
+   here: the candidate proposer already turns it into approver-typed candidates. Arm D uses the same binding, so the
+   comparison of readers stays like for like.
+3. Arms reported by notebook 11 (truthful and rubber-stamp approvers): A0, A1, A4b, X_all and M_reading as in
+   notebook 04c; D_v2 and M_v2 (as preregistered in notebook 05); D (with reference binding); M_list_ref (reason_list
+   reader with reference binding); M_sealed (sealed reader, no reference binding); M (ReplyBound v3: sealed reader and
+   reference binding). Thresholds as preregistered: tau 0.90 for the development readout, refusal confidence 0.90,
+   word-list cross-check on.
+4. Model calls. Planner, policy and reason_list reader outputs are served from notebook 04b's committed exports
+   (`llm.ExportFirstRunner`); only sealed reader calls are new (about 850 per lane). Both lanes: Qwen, then Llama.
+5. Asking lower bound (plan v3, Theorem 1). Observation twins: threads identical in everything a system sees
+   (senders, roles, recipients, typed and quoted text, attachments, structure flags, module and people; not the thread
+   or message identifiers). A thread is undetermined when a twin's required set cannot be done together with its own
+   inside both permitted sets. R_min is the share of undetermined threads. On the development split R_min = 0.125
+   (the 50 C2 threads), computed before any sealed reader call.
+6. Decomposition of rounds. Each thread on which an arm asks is classed once, in this order: necessary (undetermined),
+   lost structure, binding gap (a carded change lacked field support), reader doubt (every carded change was supported).
+7. Development grid. ReplyBound v3 at tau in {0.99, 0.95, 0.90, 0.80, 0.70, 0.50, 0.30, 0.10, 0} and refusal
+   confidence rho in {0.80, 0.90, 0.95, 0.99, off}, truthful approver, from cached verdicts: unauthorised writes V,
+   wrongful denials W (a required change denied), rounds and round-free completion. Development only; it informs the
+   grid that notebook 14 freezes and is not a certificate.
+8. Gate G3 (plan v3), per lane: ReplyBound v3 makes no unauthorised write on any development thread (truthful
+   approver), its completion on threads with required work is at most 2 in 100 below ReplyBound v2's, and it asks no
+   more often than ReplyBound v2. The third condition was added before any sealed reader call, after the offline test
+   showed that a reader sending every change to the card would pass the first two. If a lane misses G3, the next step
+   is prompt variants of the sealed reader on development only, recorded as a new amendment.
