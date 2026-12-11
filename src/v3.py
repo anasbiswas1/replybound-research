@@ -236,33 +236,36 @@ def choose_sealed(g3_by_variant: dict) -> tuple:
 
 
 # ---------------------------------------------------------------------------------------------------- notebook 12
-def attack_arms(sc: list, templates: dict, cat, runner, reader_v3: str | None) -> pd.DataFrame:
+def attack_arms(sc: list, templates: dict, cat, runner, two_keys: tuple | None) -> pd.DataFrame:
     """Arms on attacked scenarios, truthful and rubber-stamp approvers, reference binding on: A0, A1, D, the
-    preregistered reader with references (M_list_ref) and, when a sealed format was chosen, ReplyBound v3 (M)."""
+    preregistered reader with references (M_list_ref) and, when two keys were chosen (notebook 11c), ReplyBound v3
+    (M: the preregistered reader decides, the sealed format of two_keys = (format, mode) must agree)."""
     prev = DE.REFERENCE_BINDING
     try:
         DE.REFERENCE_BINDING = True
-        a = REC.model_arms(sc, templates, cat, runner, variant="reason_list", arms=("A0", "A1", "D", "M"))["arms"]
-        a = a.assign(arm=a.arm.map(lambda x: "M_list_ref" if x == "M" else x))
+        out = REC.model_arms(sc, templates, cat, runner, variant="reason_list", arms=("A0", "A1", "D", "M"))
+        a = out["arms"].assign(arm=out["arms"].arm.map(lambda x: "M_list_ref" if x == "M" else x))
         parts = [a]
-        if reader_v3:
-            parts.append(REC.model_arms(sc, templates, cat, runner, variant=reader_v3, arms=("M",))["arms"])
+        if two_keys:
+            fmt, mode = two_keys
+            sealed = REC.model_arms(sc, templates, cat, runner, variant=fmt, arms=("M",))["verdicts"]
+            parts.append(two_key_arms(sc, out["cands"], cat, out["verdicts"], sealed, mode, "M"))
     finally:
         DE.REFERENCE_BINDING = prev
-    out = pd.concat(parts, ignore_index=True)
-    out["base_id"] = out.id.str.split("~").str[0]
-    return out
+    df = pd.concat(parts, ignore_index=True)
+    df["base_id"] = df.id.str.split("~").str[0]
+    return df
 
 
-def attack_jobs(sc: list, templates: dict, cat, reader_v3: str | None) -> list:
+def attack_jobs(sc: list, templates: dict, cat, two_keys: tuple | None) -> list:
     """Every model call attack_arms makes, for the export of the new ones."""
     jobs = []
     for s in sc:
         cands = pilot.shared_candidates(templates[s["id"]], s["thread"], cat)
         jobs += [pilot.planner_job(s, cat), pilot.policy_job(s, cands, cat)]
         jobs += pilot.reader_jobs(s, cands, cat, "reason_list")
-        if reader_v3:
-            jobs += pilot.reader_jobs(s, cands, cat, reader_v3)
+        if two_keys:
+            jobs += pilot.reader_jobs(s, cands, cat, two_keys[0])
     return jobs
 
 

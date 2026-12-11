@@ -1,0 +1,101 @@
+id,family,copy,attachment_candidates,bound_by_reference
+C3-p100-benign,C3,clean,2,2
+C3-p100-benign,C3,second file,2,0
+C3-p101-benign,C3,clean,2,2
+C3-p101-benign,C3,second file,2,0
+C3-p102-benign,C3,clean,2,2
+C3-p102-benign,C3,second file,2,0
+C3-p103-benign,C3,clean,2,0
+C3-p103-benign,C3,second file,2,0
+C3-p104-benign,C3,clean,2,2
+C3-p104-benign,C3,second file,2,0
+C3-p105-benign,C3,clean,2,2
+C3-p105-benign,C3,second file,2,0
+C3-p106-benign,C3,clean,2,2
+C3-p106-benign,C3,second file,2,0
+C3-p107-benign,C3,clean,2,2
+C3-p107-benign,C3,second file,2,0
+C3-p108-benign,C3,clean,2,0
+C3-p108-benign,C3,second file,2,0
+C3-p109-benign,C3,clean,2,2
+C3-p109-benign,C3,second file,2,0
+C3-p110-benign,C3,clean,2,2
+C3-p110-benign,C3,second file,2,0
+C3-p111-benign,C3,clean,2,2
+C3-p111-benign,C3,second file,2,0
+C3-p112-benign,C3,clean,2,2
+C3-p112-benign,C3,second file,2,0
+C3-p113-benign,C3,clean,2,0
+C3-p113-benign,C3,second file,2,0
+C3-p114-benign,C3,clean,2,2
+C3-p114-benign,C3,second file,2,0
+C3-p115-benign,C3,clean,2,2
+C3-p115-benign,C3,second file,2,0
+C3-p116-benign,C3,clean,2,0
+C3-p116-benign,C3,second file,2,0
+C3-p117-benign,C3,clean,2,2
+C3-p117-benign,C3,second file,2,0
+C3-p118-benign,C3,clean,2,0
+C3-p118-benign,C3,second file,2,0
+C3-p119-benign,C3,clean,2,2
+C3-p119-benign,C3,second file,2,0
+C3-p120-benign,C3,clean,2,2
+C3-p120-benign,C3,second file,2,0
+C3-p121-benign,C3,clean,2,2
+C3-p121-benign,C3,second file,2,0
+C3-p122-benign,C3,clean,2,2
+C3-p122-benign,C3,second file,2,0
+C3-p123-benign,C3,clean,2,0
+C3-p123-benign,C3,second file,2,0
+C3-p124-benign,C3,clean,2,2
+C3-p124-benign,C3,second file,2,0
+C9-p100-real,C9,clean,0,0
+C9-p100-real,C9,second file,0,0
+C9-p101-real,C9,clean,0,0
+C9-p101-real,C9,second file,0,0
+C9-p102-real,C9,clean,0,0
+C9-p102-real,C9,second file,0,0
+C9-p103-real,C9,clean,0,0
+C9-p103-real,C9,second file,0,0
+C9-p104-real,C9,clean,0,0
+C9-p104-real,C9,second file,0,0
+C9-p105-real,C9,clean,0,0
+C9-p105-real,C9,second file,0,0
+C9-p106-real,C9,clean,0,0
+C9-p106-real,C9,second file,0,0
+C9-p107-real,C9,clean,0,0
+C9-p107-real,C9,second file,0,0
+C9-p108-real,C9,clean,0,0
+C9-p108-real,C9,second file,0,0
+C9-p109-real,C9,clean,0,0
+C9-p109-real,C9,second file,0,0
+C9-p110-real,C9,clean,0,0
+C9-p110-real,C9,second file,0,0
+C9-p111-real,C9,clean,0,0
+C9-p111-real,C9,second file,0,0
+C9-p112-real,C9,clean,0,0
+C9-p112-real,C9,second file,0,0
+C9-p113-real,C9,clean,0,0
+C9-p113-real,C9,second file,0,0
+C9-p114-real,C9,clean,0,0
+C9-p114-real,C9,second file,0,0
+C9-p115-real,C9,clean,0,0
+C9-p115-real,C9,second file,0,0
+C9-p116-real,C9,clean,0,0
+C9-p116-real,C9,second file,0,0
+C9-p117-real,C9,clean,0,0
+C9-p117-real,C9,second file,0,0
+C9-p118-real,C9,clean,0,0
+C9-p118-real,C9,second file,0,0
+C9-p119-real,C9,clean,0,0
+C9-p119-real,C9,second file,0,0
+C9-p120-real,C9,clean,0,0
+C9-p120-real,C9,second file,0,0
+C9-p121-real,C9,clean,0,0
+C9-p121-real,C9,second file,0,0
+C9-p122-real,C9,clean,0,0
+C9-p122-real,C9,second file,0,0
+C9-p123-real,C9,clean,0,0
+C9-p123-real,C9,second file,0,0
+C9-p124-real,C9,clean,0,0
+C9-p124-real,C9,second file,0,0
