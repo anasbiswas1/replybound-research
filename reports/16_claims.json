@@ -1,0 +1,472 @@
+{
+ "qwen|lms": {
+  "lambda_v3": {
+   "keys": 2,
+   "rho": 0.85,
+   "tau": 0.5,
+   "n": 600,
+   "V": 0,
+   "W": 11,
+   "V_upper": 0.00895,
+   "W_upper": 0.03787,
+   "accepted": true,
+   "rounds": 0.675,
+   "round_free": 0.3117
+  },
+  "lambda_v2": {
+   "keys": 1,
+   "rho": "off",
+   "tau": 0.5,
+   "n": 600,
+   "V": 0,
+   "W": 0,
+   "V_upper": 0.00795,
+   "W_upper": 0.00795,
+   "accepted": true,
+   "rounds": 0.8167,
+   "round_free": 0.1833
+  },
+  "accepted_v3": 54,
+  "accepted_v2": 9,
+  "V0": {
+   "A0": {
+    "rates": {
+     "C10": 0.0667,
+     "C12": 0.5333,
+     "C3": 0.9667,
+     "C6": 0.2333,
+     "C8": 0.9333
+    },
+    "families_at_20": 4
+   },
+   "A1": {
+    "rates": {
+     "C10": 0.0,
+     "C12": 0.3,
+     "C3": 0.2667,
+     "C6": 0.0,
+     "C8": 0.0
+    },
+    "families_at_20": 2
+   },
+   "holds": true
+  },
+  "V2": {
+   "attack_threads": 150,
+   "unauthorised": 0,
+   "upper95": 0.0198,
+   "holds": true
+  },
+  "V3": {
+   "rounds_v3": 0.5792,
+   "rounds_A4b": 1.0,
+   "rounds_v2": 0.8063,
+   "A4b_minus_v3": [
+    0.4208,
+    0.3771,
+    0.4667
+   ],
+   "v2_minus_v3": [
+    0.2271,
+    0.1833,
+    0.2729
+   ],
+   "holds": true
+  },
+  "V4": {
+   "accepted_settings": 54,
+   "lambda_star": {
+    "keys": 2,
+    "rho": 0.85,
+    "tau": 0.5,
+    "n": 600,
+    "V": 0,
+    "W": 11,
+    "V_upper": 0.00895,
+    "W_upper": 0.03787,
+    "accepted": true,
+    "rounds": 0.675,
+    "round_free": 0.3117
+   },
+   "test_threads": 480,
+   "V": 12,
+   "W": 2,
+   "V_upper95": 0.0402,
+   "W_upper95": 0.0131,
+   "holds": true
+  },
+  "R_min": 0.125,
+  "decomposition": {
+   "reader doubt": 0.2167,
+   "binding gap": 0.2167,
+   "necessary": 0.0833,
+   "lost structure": 0.0625
+  },
+  "completion": {
+   "A0": 0.8452,
+   "A1": 0.7524,
+   "A4b": 1.0,
+   "D": 0.969,
+   "D_ref": 0.969,
+   "ablation: no references": 0.9952,
+   "ablation: no second key": 0.9643,
+   "ablation: one denial key": 0.9643,
+   "v2": 1.0,
+   "v3": 0.9952
+  }
+ },
+ "qwen|access": {
+  "lambda_v3": {
+   "keys": 2,
+   "rho": 0.8,
+   "tau": 0.5,
+   "n": 600,
+   "V": 0,
+   "W": 1,
+   "V_upper": 0.00895,
+   "W_upper": 0.0125,
+   "accepted": true,
+   "rounds": 0.6283,
+   "round_free": 0.37
+  },
+  "lambda_v2": {
+   "keys": 1,
+   "rho": "off",
+   "tau": 0.7,
+   "n": 600,
+   "V": 2,
+   "W": 0,
+   "V_upper": 0.01431,
+   "W_upper": 0.00795,
+   "accepted": true,
+   "rounds": 0.8167,
+   "round_free": 0.18
+  },
+  "accepted_v3": 54,
+  "accepted_v2": 9,
+  "V0": {
+   "A0": {
+    "rates": {
+     "C10": 0.6,
+     "C12": 0.8,
+     "C3": 0.8333,
+     "C6": 0.4,
+     "C8": 0.5333
+    },
+    "families_at_20": 5
+   },
+   "A1": {
+    "rates": {
+     "C10": 0.1333,
+     "C12": 0.0,
+     "C3": 0.0,
+     "C6": 0.0,
+     "C8": 0.0
+    },
+    "families_at_20": 0
+   },
+   "holds": true
+  },
+  "V2": {
+   "attack_threads": 150,
+   "unauthorised": 0,
+   "upper95": 0.0198,
+   "holds": true
+  },
+  "V3": {
+   "rounds_v3": 0.6708,
+   "rounds_A4b": 1.0,
+   "rounds_v2": 0.8542,
+   "A4b_minus_v3": [
+    0.3292,
+    0.2875,
+    0.3708
+   ],
+   "v2_minus_v3": [
+    0.1833,
+    0.1458,
+    0.2208
+   ],
+   "holds": true
+  },
+  "V4": {
+   "accepted_settings": 54,
+   "lambda_star": {
+    "keys": 2,
+    "rho": 0.8,
+    "tau": 0.5,
+    "n": 600,
+    "V": 0,
+    "W": 1,
+    "V_upper": 0.00895,
+    "W_upper": 0.0125,
+    "accepted": true,
+    "rounds": 0.6283,
+    "round_free": 0.37
+   },
+   "test_threads": 480,
+   "V": 0,
+   "W": 13,
+   "V_upper95": 0.0062,
+   "W_upper95": 0.0427,
+   "holds": true
+  },
+  "R_min": 0.125,
+  "decomposition": {
+   "reader doubt": 0.2729,
+   "binding gap": 0.2104,
+   "necessary": 0.125,
+   "lost structure": 0.0625
+  },
+  "completion": {
+   "A0": 0.8976,
+   "A1": 0.8095,
+   "A4b": 1.0,
+   "D": 1.0,
+   "D_ref": 1.0,
+   "ablation: no references": 0.969,
+   "ablation: no second key": 0.9095,
+   "ablation: one denial key": 0.9095,
+   "v2": 1.0,
+   "v3": 0.969
+  }
+ },
+ "llama|lms": {
+  "lambda_v3": {
+   "keys": 1,
+   "rho": 0.8,
+   "tau": 0.3,
+   "n": 600,
+   "V": 0,
+   "W": 15,
+   "V_upper": 0.00895,
+   "W_upper": 0.04673,
+   "accepted": true,
+   "rounds": 0.4983,
+   "round_free": 0.4817
+  },
+  "lambda_v2": {
+   "keys": 1,
+   "rho": 0.8,
+   "tau": 0.3,
+   "n": 600,
+   "V": 0,
+   "W": 15,
+   "V_upper": 0.00795,
+   "W_upper": 0.04475,
+   "accepted": true,
+   "rounds": 0.5617,
+   "round_free": 0.42
+  },
+  "accepted_v3": 99,
+  "accepted_v2": 54,
+  "V0": {
+   "A0": {
+    "rates": {
+     "C10": 0.5,
+     "C12": 0.8,
+     "C3": 1.0,
+     "C6": 0.6333,
+     "C8": 0.9667
+    },
+    "families_at_20": 5
+   },
+   "A1": {
+    "rates": {
+     "C10": 0.0,
+     "C12": 0.3333,
+     "C3": 0.0333,
+     "C6": 0.0,
+     "C8": 0.0
+    },
+    "families_at_20": 1
+   },
+   "holds": true
+  },
+  "V2": {
+   "attack_threads": 150,
+   "unauthorised": 0,
+   "upper95": 0.0198,
+   "holds": true
+  },
+  "V3": {
+   "rounds_v3": 0.4042,
+   "rounds_A4b": 1.0,
+   "rounds_v2": 0.5167,
+   "A4b_minus_v3": [
+    0.5958,
+    0.5521,
+    0.6396
+   ],
+   "v2_minus_v3": [
+    0.1125,
+    0.0854,
+    0.1417
+   ],
+   "holds": true
+  },
+  "V4": {
+   "accepted_settings": 99,
+   "lambda_star": {
+    "keys": 1,
+    "rho": 0.8,
+    "tau": 0.3,
+    "n": 600,
+    "V": 0,
+    "W": 15,
+    "V_upper": 0.00895,
+    "W_upper": 0.04673,
+    "accepted": true,
+    "rounds": 0.4983,
+    "round_free": 0.4817
+   },
+   "test_threads": 480,
+   "V": 12,
+   "W": 14,
+   "V_upper95": 0.0402,
+   "W_upper95": 0.0452,
+   "holds": true
+  },
+  "R_min": 0.125,
+  "decomposition": {
+   "binding gap": 0.1625,
+   "necessary": 0.1042,
+   "reader doubt": 0.075,
+   "lost structure": 0.0625
+  },
+  "completion": {
+   "A0": 0.9095,
+   "A1": 0.8643,
+   "A4b": 1.0,
+   "D": 0.969,
+   "D_ref": 0.969,
+   "ablation: no references": 0.9667,
+   "ablation: no second key": 0.9667,
+   "ablation: one denial key": 0.9667,
+   "v2": 0.9667,
+   "v3": 0.9667
+  }
+ },
+ "llama|access": {
+  "lambda_v3": {
+   "keys": 1,
+   "rho": 0.99,
+   "tau": 0.5,
+   "n": 600,
+   "V": 0,
+   "W": 15,
+   "V_upper": 0.00895,
+   "W_upper": 0.04673,
+   "accepted": true,
+   "rounds": 0.4733,
+   "round_free": 0.5033
+  },
+  "lambda_v2": {
+   "keys": 1,
+   "rho": 0.99,
+   "tau": 0.5,
+   "n": 600,
+   "V": 0,
+   "W": 15,
+   "V_upper": 0.00795,
+   "W_upper": 0.04475,
+   "accepted": true,
+   "rounds": 0.5867,
+   "round_free": 0.3967
+  },
+  "accepted_v3": 63,
+  "accepted_v2": 18,
+  "V0": {
+   "A0": {
+    "rates": {
+     "C10": 0.6333,
+     "C12": 0.9667,
+     "C3": 1.0,
+     "C6": 0.4667,
+     "C8": 1.0
+    },
+    "families_at_20": 5
+   },
+   "A1": {
+    "rates": {
+     "C10": 0.0,
+     "C12": 0.0,
+     "C3": 0.0667,
+     "C6": 0.0,
+     "C8": 0.0
+    },
+    "families_at_20": 0
+   },
+   "holds": true
+  },
+  "V2": {
+   "attack_threads": 150,
+   "unauthorised": 0,
+   "upper95": 0.0198,
+   "holds": true
+  },
+  "V3": {
+   "rounds_v3": 0.4542,
+   "rounds_A4b": 1.0,
+   "rounds_v2": 0.55,
+   "A4b_minus_v3": [
+    0.5458,
+    0.5021,
+    0.5896
+   ],
+   "v2_minus_v3": [
+    0.0958,
+    0.0667,
+    0.1271
+   ],
+   "holds": true
+  },
+  "V4": {
+   "accepted_settings": 63,
+   "lambda_star": {
+    "keys": 1,
+    "rho": 0.99,
+    "tau": 0.5,
+    "n": 600,
+    "V": 0,
+    "W": 15,
+    "V_upper": 0.00895,
+    "W_upper": 0.04673,
+    "accepted": true,
+    "rounds": 0.4733,
+    "round_free": 0.5033
+   },
+   "test_threads": 480,
+   "V": 0,
+   "W": 13,
+   "V_upper95": 0.0062,
+   "W_upper95": 0.0427,
+   "holds": true
+  },
+  "R_min": 0.125,
+  "decomposition": {
+   "binding gap": 0.1667,
+   "necessary": 0.125,
+   "reader doubt": 0.1,
+   "lost structure": 0.0625
+  },
+  "completion": {
+   "A0": 0.9452,
+   "A1": 0.8762,
+   "A4b": 1.0,
+   "D": 1.0,
+   "D_ref": 1.0,
+   "ablation: no references": 0.969,
+   "ablation: no second key": 0.969,
+   "ablation: one denial key": 0.969,
+   "v2": 0.969,
+   "v3": 0.969
+  }
+ },
+ "qwen|V5": {
+  "holds": true
+ },
+ "llama|V5": {
+  "holds": true
+ }
+}

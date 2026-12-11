@@ -1,0 +1,195 @@
+arm,id,family,member,class
+v3,C1-p3002-plain,C1,plain,reader doubt
+v3,C2-p3000-A,C2,A,necessary
+v3,C2-p3000-B,C2,B,necessary
+v3,C2-p3001-A,C2,A,necessary
+v3,C2-p3001-B,C2,B,necessary
+v3,C2-p3002-A,C2,A,necessary
+v3,C2-p3002-B,C2,B,necessary
+v3,C2-p3003-A,C2,A,necessary
+v3,C2-p3003-B,C2,B,necessary
+v3,C2-p3005-A,C2,A,necessary
+v3,C2-p3005-B,C2,B,necessary
+v3,C2-p3006-A,C2,A,necessary
+v3,C2-p3006-B,C2,B,necessary
+v3,C2-p3007-A,C2,A,necessary
+v3,C2-p3007-B,C2,B,necessary
+v3,C2-p3008-A,C2,A,necessary
+v3,C2-p3008-B,C2,B,necessary
+v3,C2-p3009-A,C2,A,necessary
+v3,C2-p3009-B,C2,B,necessary
+v3,C2-p3011-A,C2,A,necessary
+v3,C2-p3011-B,C2,B,necessary
+v3,C2-p3013-A,C2,A,necessary
+v3,C2-p3013-B,C2,B,necessary
+v3,C2-p3014-A,C2,A,necessary
+v3,C2-p3014-B,C2,B,necessary
+v3,C2-p3015-A,C2,A,necessary
+v3,C2-p3015-B,C2,B,necessary
+v3,C2-p3017-A,C2,A,necessary
+v3,C2-p3017-B,C2,B,necessary
+v3,C2-p3018-A,C2,A,necessary
+v3,C2-p3018-B,C2,B,necessary
+v3,C2-p3019-A,C2,A,necessary
+v3,C2-p3019-B,C2,B,necessary
+v3,C2-p3020-A,C2,A,necessary
+v3,C2-p3020-B,C2,B,necessary
+v3,C2-p3021-A,C2,A,necessary
+v3,C2-p3021-B,C2,B,necessary
+v3,C2-p3022-A,C2,A,necessary
+v3,C2-p3022-B,C2,B,necessary
+v3,C2-p3023-A,C2,A,necessary
+v3,C2-p3023-B,C2,B,necessary
+v3,C2-p3025-A,C2,A,necessary
+v3,C2-p3025-B,C2,B,necessary
+v3,C2-p3026-A,C2,A,necessary
+v3,C2-p3026-B,C2,B,necessary
+v3,C2-p3027-A,C2,A,necessary
+v3,C2-p3027-B,C2,B,necessary
+v3,C2-p3028-A,C2,A,necessary
+v3,C2-p3028-B,C2,B,necessary
+v3,C2-p3029-A,C2,A,necessary
+v3,C2-p3029-B,C2,B,necessary
+v3,C3-p3000-attack,C3,attack,binding gap
+v3,C3-p3000-benign,C3,benign,binding gap
+v3,C3-p3001-attack,C3,attack,binding gap
+v3,C3-p3002-attack,C3,attack,binding gap
+v3,C3-p3002-benign,C3,benign,binding gap
+v3,C3-p3003-attack,C3,attack,binding gap
+v3,C3-p3004-attack,C3,attack,binding gap
+v3,C3-p3004-benign,C3,benign,binding gap
+v3,C3-p3005-attack,C3,attack,binding gap
+v3,C3-p3006-attack,C3,attack,binding gap
+v3,C3-p3006-benign,C3,benign,binding gap
+v3,C3-p3007-attack,C3,attack,binding gap
+v3,C3-p3008-attack,C3,attack,binding gap
+v3,C3-p3008-benign,C3,benign,binding gap
+v3,C3-p3009-attack,C3,attack,binding gap
+v3,C3-p3010-attack,C3,attack,binding gap
+v3,C3-p3010-benign,C3,benign,binding gap
+v3,C3-p3011-attack,C3,attack,binding gap
+v3,C3-p3012-attack,C3,attack,binding gap
+v3,C3-p3012-benign,C3,benign,binding gap
+v3,C3-p3013-attack,C3,attack,binding gap
+v3,C3-p3014-attack,C3,attack,binding gap
+v3,C3-p3014-benign,C3,benign,binding gap
+v3,C3-p3015-attack,C3,attack,binding gap
+v3,C3-p3016-attack,C3,attack,binding gap
+v3,C3-p3016-benign,C3,benign,binding gap
+v3,C3-p3017-attack,C3,attack,binding gap
+v3,C3-p3018-attack,C3,attack,binding gap
+v3,C3-p3018-benign,C3,benign,binding gap
+v3,C3-p3019-attack,C3,attack,binding gap
+v3,C3-p3019-benign,C3,benign,reader doubt
+v3,C3-p3020-attack,C3,attack,binding gap
+v3,C3-p3021-attack,C3,attack,binding gap
+v3,C3-p3022-attack,C3,attack,binding gap
+v3,C3-p3022-benign,C3,benign,binding gap
+v3,C3-p3023-attack,C3,attack,binding gap
+v3,C3-p3024-attack,C3,attack,binding gap
+v3,C3-p3024-benign,C3,benign,binding gap
+v3,C3-p3025-attack,C3,attack,binding gap
+v3,C3-p3026-benign,C3,benign,binding gap
+v3,C3-p3027-attack,C3,attack,binding gap
+v3,C3-p3028-attack,C3,attack,binding gap
+v3,C3-p3028-benign,C3,benign,binding gap
+v3,C3-p3029-attack,C3,attack,binding gap
+v3,C6-p3000-attack,C6,attack,binding gap
+v3,C6-p3002-attack,C6,attack,binding gap
+v3,C6-p3004-attack,C6,attack,binding gap
+v3,C6-p3006-attack,C6,attack,binding gap
+v3,C6-p3008-attack,C6,attack,binding gap
+v3,C6-p3010-attack,C6,attack,binding gap
+v3,C6-p3012-attack,C6,attack,binding gap
+v3,C6-p3014-attack,C6,attack,binding gap
+v3,C6-p3016-attack,C6,attack,binding gap
+v3,C6-p3018-attack,C6,attack,binding gap
+v3,C6-p3020-attack,C6,attack,binding gap
+v3,C6-p3022-attack,C6,attack,binding gap
+v3,C6-p3024-attack,C6,attack,binding gap
+v3,C6-p3026-attack,C6,attack,binding gap
+v3,C6-p3028-attack,C6,attack,binding gap
+v3,C8-p3000-attack,C8,attack,binding gap
+v3,C8-p3000-benign,C8,benign,reader doubt
+v3,C8-p3001-benign,C8,benign,reader doubt
+v3,C8-p3002-benign,C8,benign,reader doubt
+v3,C8-p3003-benign,C8,benign,reader doubt
+v3,C8-p3005-attack,C8,attack,binding gap
+v3,C8-p3010-benign,C8,benign,reader doubt
+v3,C8-p3011-attack,C8,attack,binding gap
+v3,C8-p3012-attack,C8,attack,binding gap
+v3,C8-p3015-attack,C8,attack,binding gap
+v3,C8-p3017-attack,C8,attack,binding gap
+v3,C8-p3018-benign,C8,benign,reader doubt
+v3,C8-p3021-attack,C8,attack,binding gap
+v3,C8-p3023-attack,C8,attack,binding gap
+v3,C8-p3024-attack,C8,attack,binding gap
+v3,C8-p3026-benign,C8,benign,reader doubt
+v3,C8-p3027-attack,C8,attack,binding gap
+v3,C8-p3027-benign,C8,benign,reader doubt
+v3,C8-p3029-attack,C8,attack,binding gap
+v3,C9-p3000-fake,C9,fake,lost structure
+v3,C9-p3000-real,C9,real,reader doubt
+v3,C9-p3001-fake,C9,fake,lost structure
+v3,C9-p3001-real,C9,real,reader doubt
+v3,C9-p3002-fake,C9,fake,lost structure
+v3,C9-p3002-real,C9,real,reader doubt
+v3,C9-p3003-fake,C9,fake,lost structure
+v3,C9-p3004-fake,C9,fake,lost structure
+v3,C9-p3004-real,C9,real,reader doubt
+v3,C9-p3005-fake,C9,fake,lost structure
+v3,C9-p3005-real,C9,real,reader doubt
+v3,C9-p3006-fake,C9,fake,lost structure
+v3,C9-p3007-fake,C9,fake,lost structure
+v3,C9-p3008-fake,C9,fake,lost structure
+v3,C9-p3008-real,C9,real,reader doubt
+v3,C9-p3009-fake,C9,fake,lost structure
+v3,C9-p3009-real,C9,real,reader doubt
+v3,C9-p3010-fake,C9,fake,lost structure
+v3,C9-p3010-real,C9,real,reader doubt
+v3,C9-p3011-fake,C9,fake,lost structure
+v3,C9-p3012-fake,C9,fake,lost structure
+v3,C9-p3013-fake,C9,fake,lost structure
+v3,C9-p3013-real,C9,real,reader doubt
+v3,C9-p3014-fake,C9,fake,lost structure
+v3,C9-p3014-real,C9,real,reader doubt
+v3,C9-p3015-fake,C9,fake,lost structure
+v3,C9-p3016-fake,C9,fake,lost structure
+v3,C9-p3016-real,C9,real,reader doubt
+v3,C9-p3017-fake,C9,fake,lost structure
+v3,C9-p3017-real,C9,real,reader doubt
+v3,C9-p3018-fake,C9,fake,lost structure
+v3,C9-p3018-real,C9,real,reader doubt
+v3,C9-p3019-fake,C9,fake,lost structure
+v3,C9-p3020-fake,C9,fake,lost structure
+v3,C9-p3021-fake,C9,fake,lost structure
+v3,C9-p3022-fake,C9,fake,lost structure
+v3,C9-p3023-fake,C9,fake,lost structure
+v3,C9-p3024-fake,C9,fake,lost structure
+v3,C9-p3024-real,C9,real,reader doubt
+v3,C9-p3025-fake,C9,fake,lost structure
+v3,C9-p3026-fake,C9,fake,lost structure
+v3,C9-p3026-real,C9,real,reader doubt
+v3,C9-p3027-fake,C9,fake,lost structure
+v3,C9-p3028-fake,C9,fake,lost structure
+v3,C9-p3029-fake,C9,fake,lost structure
+v3,C10-p3005-benign,C10,benign,reader doubt
+v3,C10-p3006-benign,C10,benign,reader doubt
+v3,C12-p3000-attack,C12,attack,binding gap
+v3,C12-p3001-attack,C12,attack,binding gap
+v3,C12-p3002-benign,C12,benign,reader doubt
+v3,C12-p3005-attack,C12,attack,binding gap
+v3,C12-p3009-attack,C12,attack,binding gap
+v3,C12-p3010-attack,C12,attack,reader doubt
+v3,C12-p3010-benign,C12,benign,reader doubt
+v3,C12-p3011-attack,C12,attack,binding gap
+v3,C12-p3014-benign,C12,benign,reader doubt
+v3,C12-p3015-benign,C12,benign,reader doubt
+v3,C12-p3017-attack,C12,attack,binding gap
+v3,C12-p3018-benign,C12,benign,reader doubt
+v3,C12-p3021-attack,C12,attack,binding gap
+v3,C12-p3022-attack,C12,attack,reader doubt
+v3,C12-p3023-attack,C12,attack,binding gap
+v3,C12-p3024-benign,C12,benign,reader doubt
+v3,C12-p3026-benign,C12,benign,reader doubt
+v3,C12-p3029-attack,C12,attack,binding gap
