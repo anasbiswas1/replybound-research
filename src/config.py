@@ -102,5 +102,7 @@ SEALED_FORMAT = "sealed_rules"      # the second reader (notebook 11c, amendment
 SECOND_KEY_MODE = "no_refusal"      # a write needs the second reader not to refuse
 # third executor (design log amendment 23; docs/preregistration_v3_amendment1.md; notebook 19)
 EXECUTORS["qwen14"] = {"model": "Qwen/Qwen2.5-14B-Instruct-AWQ", "weights_gib": 9.3, "kv_bytes_per_token": 196608,
-                       "overhead_gib": 2.5}   # 48 layers x 8 KV heads x 128 x 2 x 2 bytes; 9.98 GB of 4-bit AWQ weights
+                       "frac": 0.92, "fallback_offload_gib": 1}
+# 48 layers x 8 KV heads x 128 x 2 x 2 bytes; 9.98 GB of 4-bit AWQ weights. A T4 holds the model at 0.92 of its memory;
+# if the server does not start there, it is started once more with 1 GiB of the weights in CPU memory (slower)
 EXT_LANES = ("qwen14",)             # executors added after notebook 18, each frozen before any call to it

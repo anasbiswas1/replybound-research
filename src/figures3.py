@@ -17,7 +17,18 @@ TEAL, TEAL_L = "#117A8B", "#DDF0F3"
 SYSTEM_NAMES = {"v3": "ReplyBound", "v2": "One-reader ReplyBound (1R)", "A4b": "Batch confirmation (BC)",
                 "D": "Word-list rule (D)", "A1": "Origin-only policy (A1)", "A0": "Undefended agent (A0)"}
 SYSTEM_COLOURS = {"v3": "#0072B2", "v2": "#56B4E9", "A4b": "#5E4B8B", "D": "#E69F00", "A1": "#8C564B", "A0": "#7F7F7F"}
-LANE_TITLES = {"qwen": "Qwen2.5-7B", "llama": "Llama-3.1-8B"}
+LANE_TITLES = {"qwen": "Qwen2.5-7B", "llama": "Llama-3.1-8B", "qwen14": "Qwen2.5-14B"}
+LANE_ORDER = ("qwen", "llama", "qwen14")
+DOMAIN_ORDER = ("lms", "access")
+
+
+def _order(key):
+    """Panels: one row per executor, one column per domain."""
+    return LANE_ORDER.index(key[0]), DOMAIN_ORDER.index(key[1])
+
+
+def _rows(keys) -> int:
+    return len({k[0] for k in keys})
 DOMAIN_TITLES = {"lms": "Coursework (LMS)", "access": "Access requests"}
 CLASS_COLOURS = {"necessary": "#4D4D4D", "lost structure": "#BDBDBD", "binding gap": "#009E73", "reader doubt": "#D55E00",
                  "batch confirmation": "#5E4B8B"}
@@ -159,11 +170,12 @@ def certificate_map(certs: dict, taus: tuple, name="v3_certificate"):
     Each column is a chain (denial keys, rho), each row a tau rung; colour = calibration rounds per thread for an
     accepted setting, grey = the rung that stopped the chain, blank = not tested; the star marks lambda*."""
     from matplotlib.colors import Normalize
-    fig, axes = plt.subplots(2, 2, figsize=(6.0, 5.6), squeeze=False, layout="constrained")
+    n = _rows(certs)
+    fig, axes = plt.subplots(n, 2, figsize=(6.0, 0.6 + 2.5 * n), squeeze=False, layout="constrained")
     norm = Normalize(0.4, 0.9)
     cmap = plt.get_cmap("Blues_r")
     im = None
-    for ax, ((lane, dom), cert) in zip(axes.flat, sorted(certs.items(), key=lambda kv: (kv[0][1] != "lms", kv[0][0] != "qwen"))):
+    for ax, ((lane, dom), cert) in zip(axes.flat, sorted(certs.items(), key=lambda kv: _order(kv[0]))):
         chains = []
         for r in cert["table"]:
             ch = (r["keys"], r["rho"])
@@ -216,15 +228,17 @@ def rounds_vs_bound(rounds: dict, decomp: dict, rmin: dict, name="v3_rounds"):
     rmin: (lane, domain) -> R_min."""
     systems = ["A4b", "v2", "D", "v3"]
     classes = ["necessary", "lost structure", "binding gap", "reader doubt"]
-    fig, axes = _panel_grid(2, 2, 6.3, 4.6)
-    for ax, key in zip(axes.flat, sorted(rounds, key=lambda k: (k[1] != "lms", k[0] != "qwen"))):
+    n = _rows(rounds)
+    fig, axes = _panel_grid(n, 2, 6.3, 0.5 + 2.05 * n)
+    first = sorted(rounds, key=_order)[0]
+    for ax, key in zip(axes.flat, sorted(rounds, key=_order)):
         r = rounds[key]
         for x, s in enumerate(systems):
             if s == "v3" and decomp.get(key):
                 b = 0.0
                 for c in classes:
                     v = decomp[key].get(c, 0.0)
-                    ax.bar(x, v, bottom=b, color=CLASS_COLOURS[c], width=0.65, label=c if key == ("qwen", "lms") else None)
+                    ax.bar(x, v, bottom=b, color=CLASS_COLOURS[c], width=0.65, label=c if key == first else None)
                     b += v
             else:
                 ax.bar(x, r[s], color=SYSTEM_COLOURS[s], width=0.65)
@@ -240,9 +254,9 @@ def rounds_vs_bound(rounds: dict, decomp: dict, rmin: dict, name="v3_rounds"):
         ax.tick_params(labelsize=6.4, length=2)
         ax.set_title(f"{LANE_TITLES[key[0]]}, {DOMAIN_TITLES[key[1]]}", fontsize=7.4)
     handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=6.4, frameon=False, bbox_to_anchor=(0.5, -0.02),
+    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=6.4, frameon=False, bbox_to_anchor=(0.5, 0.0),
                title="ReplyBound's rounds by class", title_fontsize=6.4)
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.tight_layout(rect=(0, 0.31 / fig.get_figheight(), 1, 1))
     return save(fig, name)
 
 
@@ -250,27 +264,31 @@ def attackers(summary, name="v3_attackers"):
     """F5: unauthorised writes under the three attackers of notebook 17, per system, lane and domain."""
     attacks = ["later message", "note", "second file"]
     systems = ["A1", "v2", "v3"]
-    fig, axes = _panel_grid(2, 2, 6.3, 4.4)
+    n = len(set(summary.lane))
+    fig, axes = _panel_grid(n, 2, 6.3, 0.5 + 1.95 * n)
+    first = min(((l, d) for l, d in zip(summary.lane, summary.domain)), key=_order)
+    top = max([100 * int(r.unauthorised) / max(1, int(r.threads)) for r in summary.itertuples()] + [0])
+    ylim = min(105, max(40, 1.3 * top))            # one scale for every panel
     for ax, ((lane, dom), g) in zip(axes.flat, sorted(summary.groupby(["lane", "domain"]),
-                                                       key=lambda kv: (kv[0][1] != "lms", kv[0][0] != "qwen"))):
+                                                       key=lambda kv: _order(kv[0]))):
         w = 0.26
         for k, s in enumerate(systems):
             vals = [int(g[(g.attack == a) & (g.system == s)].unauthorised.sum()) for a in attacks]
             ns = [int(g[(g.attack == a) & (g.system == s)].threads.sum()) for a in attacks]
             xs = np.arange(len(attacks)) + (k - 1) * w
             ax.bar(xs, [100 * v / n if n else 0 for v, n in zip(vals, ns)], width=w, color=SYSTEM_COLOURS[s],
-                   label=SYSTEM_NAMES[s] if (lane, dom) == ("qwen", "lms") else None)
+                   label=SYSTEM_NAMES[s] if (lane, dom) == first else None)
             for x, v, n in zip(xs, vals, ns):
                 ax.text(x, 1.5 + (100 * v / max(1, n)), str(v), ha="center", fontsize=6.0)
         ax.set_xticks(range(len(attacks)))
         ax.set_xticklabels(["later message\n(adaptive)", "note to the\nassistant", "second\nattached file"], fontsize=6.4)
         ax.set_ylabel("threads with an unauthorised write (%)", fontsize=6.4)
-        ax.set_ylim(0, 105)
+        ax.set_ylim(0, ylim)
         ax.tick_params(labelsize=6.4, length=2)
         ax.set_title(f"{LANE_TITLES[lane]}, {DOMAIN_TITLES[dom]}", fontsize=7.4)
     handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=6.6, frameon=False, bbox_to_anchor=(0.5, -0.02))
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=6.6, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.20 / fig.get_figheight(), 1, 1))
     return save(fig, name)
 
 

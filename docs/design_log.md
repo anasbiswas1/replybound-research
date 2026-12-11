@@ -626,5 +626,41 @@ rule, certificate and claims V0 to V5 and V1 run unchanged on the new lane, thro
 and 17. One claim is added, V6: on the new lane, in both domains, ReplyBound needs fewer rounds than the word-list rule
 with the same binding, paired 95% interval above zero. For the two existing lanes V6 is reported as description,
 because their results were already seen. Code changes: `config.EXECUTORS["qwen14"]` and `config.EXT_LANES`; a model may
-now carry its own memory overhead in `serving.offload_gib` (the existing executors keep the old value); `src/third.py`
+now carry its own share of the card and a CPU-memory fallback for the server start in `serving` (the existing executors
+keep the old values; Qwen2.5-14B uses 0.92 of the card and, if the server does not start, 1 GiB of the weights in CPU
+memory); `src/third.py`
 (the freeze record and V6); `tests/test_third.py`. Every output of the lane is written as `reports/19_*`.
+
+## Note 24 (notebooks 19 and 20): a second runtime during notebook 19
+
+Notebook 19 ran in two Colab runtimes at the same time. The intended runtime (T4, the committed notebook) wrote the
+module files, froze amendment 23 at 10:05:42 (commit d38a3c7) and started the 14B server at 10:15:41 with 1 GiB of the
+weights in CPU memory. A second browser tab still held the earlier copy of notebook 19, which differed only in the
+server memory settings of the 14B model (`overhead_gib` 2.5 in `config.py`, no start-up fallback in `serving.py`, the
+matching test and design-log sentence). Its runtime (L4, no CPU offload) rewrote those four files on Drive at 10:14:58,
+found the freeze record, skipped the freeze and started its server at 10:21:27. Both runtimes then recorded the study
+through the same call store on Drive. The store keeps one record per call key and serves any stored call, so each
+runtime served calls the other had already made: the intended runtime made 2,210 of its 9,130 reader calls and served
+the others, most of them made on the L4. Where both made the same call, the later record replaced the earlier one.
+
+Consequences and repairs:
+- The recording commit of the intended runtime (6141a14, 10:44) also committed the earlier copy's four files, so
+  `config.py` and `serving.py` at that commit no longer matched the code hashes in `reports/19_amendment.json`. The
+  running notebook had imported the frozen files before they were rewritten, so the recording, the claims and the
+  attackers of notebook 19 ran the frozen code. Notebook 20 restores the four files from d38a3c7 and checks every code
+  hash of the amendment record.
+- The second runtime committed its own recording at 11:10 (a561c10), including a copy that Drive made of a file both
+  runtimes wrote (`reports/19_llm_calls_qwen14_lms (1).jsonl.gz`). Its exports differ from those of 6141a14 in the
+  wording of 6 of 5,276 LMS records (2 with a different answer) and in no access record. Recomputing the analysis of
+  notebook 16 from either export gives the same certified settings (99 accepted settings in the LMS, 81 in access) and
+  the same ReplyBound test rows in both domains. Notebook 20 restores the recording files of 6141a14, from which the
+  committed claims (6810320) were computed.
+- The second runtime was stopped at about 11:20, after it had written its LMS attacker files. The intended runtime then
+  wrote its own: its LMS attacker rows replaced those of the second runtime (448 of the 450 later messages in the
+  committed rows are found among its own attacker calls), and Drive kept the second runtime's LMS attacker calls as a copy
+  (`reports/19_attack_llm_calls_qwen14_lms (1).jsonl.gz`), which the attacker commit (4086d6a) included. The attacker
+  calls of notebook 19 made before about 11:20 may come from either runtime. Notebook 20 moves both copies out of the
+  repository.
+
+No setting, prompt, suite, decision rule or claim changed. The 14B model's calls were made with the same checkpoint and
+greedy decoding on a T4 (1 GiB of the weights in CPU memory) and on an L4.

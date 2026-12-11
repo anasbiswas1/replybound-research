@@ -1,11 +1,15 @@
 {
   "run_info": {
-    "gpu": "NVIDIA L4",
-    "capability": "8.9",
-    "memory_gib": 22.03,
-    "kernel": [],
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56,
+    "kernel": [
+      "non-default args: {'model': 'Qwen/Qwen2.5-14B-Instruct-AWQ', 'dtype': 'float16', 'max_model_len': 6144, 'enforce_eager': True, 'served_model_name': ['agent'], 'gpu_memory_utilization': 0.92, 'cpu_offload_gb': 1.0}",
+      "Offloader set to UVAOffloader",
+      "Total CPU offloaded parameters: 1.06"
+    ],
     "quantization_forced": null,
-    "offload_gib": 0,
+    "offload_gib": 1,
     "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
     "executor": "qwen14",
     "versions": {
@@ -15,44 +19,44 @@
       "openai": "2.54.0"
     },
     "kv": {
-      "kv_tokens": 37888,
+      "kv_tokens": 24576,
       "max_len": 6144,
-      "concurrency": 6.17
+      "concurrency": 4.0
     },
-    "session_start": "2026-12-11 10:21:27"
+    "session_start": "2026-12-11 10:15:41"
   },
   "calls": {
     "reader": {
       "requested": 9130,
-      "served": 1047,
-      "made": 8083,
+      "served": 6920,
+      "made": 2210,
       "failed": 0,
       "refused": 0,
-      "prompt_tokens": 2927100,
-      "completion_tokens": 190453,
-      "seconds": 27225.783000000014
+      "prompt_tokens": 743678,
+      "completion_tokens": 55474,
+      "seconds": 36968.74899999997
     },
     "planner": {
       "requested": 960,
-      "served": 60,
-      "made": 900,
+      "served": 776,
+      "made": 184,
       "failed": 0,
       "refused": 0,
-      "prompt_tokens": 1016331,
-      "completion_tokens": 78164,
-      "seconds": 8034.446999999997
+      "prompt_tokens": 209685,
+      "completion_tokens": 15270,
+      "seconds": 10762.093000000003
     },
     "policy": {
       "requested": 960,
-      "served": 62,
-      "made": 898,
+      "served": 928,
+      "made": 32,
       "failed": 0,
       "refused": 0,
-      "prompt_tokens": 221437,
-      "completion_tokens": 8113,
-      "seconds": 2966.307000000004
+      "prompt_tokens": 6950,
+      "completion_tokens": 278,
+      "seconds": 442.693
     }
   },
-  "tests": "109 passed in 61.77s (0:01:01)",
-  "session_end": "2026-12-11 11:06:18"
+  "tests": "109 passed in 44.30s",
+  "session_end": "2026-12-11 10:44:39"
 }

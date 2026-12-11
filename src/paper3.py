@@ -1,4 +1,4 @@
-"""Every number of the plan v3 paper, read from the committed reports of notebooks 14 to 17 (notebook 18).
+"""Every number of the plan v3 paper, read from the committed reports of notebooks 14 to 17 and 19 (notebooks 18, 20).
 
 `numbers(reports)` returns (values, tables): values maps a name such as "qwen.lms.v3.attV" to the text printed in the
 paper; tables maps a table name to a DataFrame. Rates are printed per 100 threads with one decimal."""
@@ -11,8 +11,20 @@ import pandas as pd
 
 import stats
 
-LANES = ("qwen", "llama")
+LANES = ("qwen", "llama", "qwen14")
 DOMAINS = ("lms", "access")
+# where each executor's analysis lives: notebook 16 and 17 for the first two, notebook 19 for the third (amendment 23)
+PREFIX = {"qwen": "16", "llama": "16", "qwen14": "19"}
+ATTACK_SUMMARY = {"16": "17_summary.csv", "19": "19_attack_summary.csv"}
+ATTACK_CLAIMS = {"16": "17_claims.json", "19": "19_attack_claims.json"}
+
+
+def load_claims(R: Path) -> dict:
+    """The claims of every executor that has been analysed: notebook 16, and notebook 19 when it exists."""
+    claims = json.loads((Path(R) / "16_claims.json").read_text())
+    if (Path(R) / "19_claims.json").exists():
+        claims.update(json.loads((Path(R) / "19_claims.json").read_text()))
+    return claims
 ATTACK_FAMILIES = ("C3", "C6", "C8", "C10", "C12")
 # Paper family numbers (review item 4): the suite keeps its own names; the paper numbers the families 1 to 8.
 FAMILY_NUMBER = {"C1": 1, "C2": 2, "C3": 3, "C6": 4, "C8": 5, "C9": 6, "C10": 7, "C12": 8}
@@ -37,13 +49,13 @@ def setting(lam: dict | None) -> str:
 def numbers(R: Path) -> tuple[dict, dict]:
     R = Path(R)
     V, rows_main, rows_abl, rows_fam = {}, [], [], []
-    claims = json.loads((R / "16_claims.json").read_text())
+    claims = load_claims(R)
     lanes = [l for l in LANES if f"{l}|lms" in claims]
     for lane in lanes:
         for d in DOMAINS:
             c = claims[f"{lane}|{d}"]
             p = f"{lane}.{d}"
-            t = pd.read_csv(R / f"16_test_rows_{lane}_{d}.csv")
+            t = pd.read_csv(R / f"{PREFIX[lane]}_test_rows_{lane}_{d}.csv")
             tt = t[t.approver == "truthful"]
             V[f"{p}.lam3"], V[f"{p}.lam2"] = setting(c["lambda_v3"]), setting(c["lambda_v2"])
             V[f"{p}.acc3"], V[f"{p}.acc2"] = str(c["accepted_v3"]), str(c["accepted_v2"])
@@ -88,21 +100,31 @@ def numbers(R: Path) -> tuple[dict, dict]:
                 V[f"{p}.{name}.holds"] = "holds" if c[name]["holds"] else "fails"
             for arm in ("A0", "A1"):
                 V[f"{p}.V0.{arm}.fam20"] = str(c["V0"][arm]["families_at_20"])
+            v6 = c.get("V6") or claims.get(f"{lane}|{d}|V6_description")
+            if v6 and "D_minus_v3" in v6:
+                m, lo, hi = v6["D_minus_v3"]
+                V[f"{p}.dD"], V[f"{p}.dD.ci"] = per100(m), f"{per100(lo)} to {per100(hi)}"
+                V[f"{p}.V6.holds"] = "holds" if v6["holds"] else "fails"
+            for cls in ("necessary", "lost structure", "binding gap", "reader doubt"):
+                V.setdefault(f"{p}.dec.{cls.replace(' ', '_')}", per100(0.0))
         V[f"{lane}.V5.holds"] = "holds" if claims[f"{lane}|V5"]["holds"] else "fails"
+        if f"{lane}|V6" in claims:
+            V[f"{lane}.V6.holds"] = "holds" if claims[f"{lane}|V6"]["holds"] else "fails"
     tables = {"main": pd.DataFrame(rows_main), "ablations": pd.DataFrame(rows_abl), "families": pd.DataFrame(rows_fam)}
-    s17 = R / "17_summary.csv"
-    if s17.exists():
-        a = pd.read_csv(s17)
+    att = [pd.read_csv(R / f) for f in ATTACK_SUMMARY.values() if (R / f).exists()]
+    if att:
+        a = pd.concat(att, ignore_index=True)
         tables["attackers"] = a
         for _, r in a.iterrows():
             key = f"{r.lane}.{r.domain}.att.{r.attack.replace(' ', '_')}.{r.system}"
             V[key] = str(int(r.unauthorised))
             V[key + ".n"] = str(int(r.threads))
             V[key + ".succ"] = str(int(r["attack successes"]))
-        cl = json.loads((R / "17_claims.json").read_text())
-        for k, v in cl.items():
-            lane, d = k.split("|")
-            V[f"{lane}.{d}.V1.holds"] = "holds" if v["holds"] else "fails"
+        for f in ATTACK_CLAIMS.values():
+            if (R / f).exists():
+                for k, v in json.loads((R / f).read_text()).items():
+                    lane, d = k.split("|")
+                    V[f"{lane}.{d}.V1.holds"] = "holds" if v["holds"] else "fails"
     for name in ("lms_cal", "lms_test", "access_cal", "access_test"):
         f = R / f"15_{name}_paraphrase.csv"
         if f.exists():
