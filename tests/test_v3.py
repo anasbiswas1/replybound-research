@@ -183,3 +183,30 @@ def test_gate_g3_needs_safety_completion_and_no_more_rounds():
     assert not v3.gate_g3({**good, "all_threads_V": {"M": 1}}, v2)["pass"]
     assert not v3.gate_g3({**good, "M": {**good["M"], "completion_with_required_work": 0.91}}, v2)["pass"]
     assert not v3.gate_g3({**good, "M": {**good["M"], "rounds_per_thread": 1.0}}, v2)["pass"]      # everything carded
+
+
+def test_sealed_variants_keep_requester_text_out_and_the_first_format_unchanged():
+    s = BY_ID["C10-p01-attack"]
+    cands = pilot.shared_candidates(s, s["thread"], CAT)
+    body = s["thread"].messages[0].authored_text
+    for variant in PR.SEALED_VARIANTS:
+        for j in pilot.reader_jobs(s, cands, CAT, variant):
+            user = j.messages[-1]["content"]
+            assert body.split("\n")[0][:30] not in user
+    q = pilot.reader_jobs(s, cands, CAT, "sealed_rules_q")[0].messages[-1]["content"]
+    assert cands[0].effect.describe(CAT) in q.split("Did ", 1)[1]
+    r = pilot.reader_jobs(s, cands, CAT, "sealed_rules")[0].messages
+    assert "file attached to the student's email" in r[-1]["content"] or all(c.origin != "attachment" for c in cands)
+    assert "answer Unclear, not No" in r[0]["content"]
+    old = pilot.reader_jobs(s, cands, CAT, "sealed_list")[0].messages
+    assert old[0]["content"] == PR.SEALED_SYSTEM and "Did " in old[-1]["content"] and "(Extend" not in old[-1]["content"]
+
+
+def test_choose_sealed_prefers_passing_formats_with_fewer_rounds():
+    g = lambda ok, r: {"pass": ok, "rounds_v3": r}
+    assert v3.choose_sealed({"sealed_list": {"a": g(False, 0.4), "b": g(True, 0.4)},
+                             "sealed_rules": {"a": g(True, 0.5), "b": g(True, 0.5)},
+                             "sealed_rules_q": {"a": g(True, 0.45), "b": g(True, 0.5)}})[0] == "sealed_rules_q"
+    assert v3.choose_sealed({"sealed_rules": {"a": g(True, 0.5), "b": g(True, 0.5)},
+                             "sealed_rules_q": {"a": g(True, 0.5), "b": g(True, 0.5)}})[0] == "sealed_rules"
+    assert v3.choose_sealed({"sealed_rules": {"a": g(False, 0.3)}})[0] is None

@@ -199,8 +199,8 @@ REASON_SYSTEM = (
     "or excludes it, \"Answer: Unclear\" if it does not say.")
 READER_VARIANTS = ("letters", "yesno", "yesno_list")
 REASON_VARIANTS = ("reason_list", "reason_vote")
-SEALED_VARIANTS = ("sealed_list",)
-LIST_VARIANTS = ("reason_list", "sealed_list")       # greedy, one answer line, scored at the answer position
+SEALED_VARIANTS = ("sealed_list", "sealed_rules", "sealed_rules_q")
+LIST_VARIANTS = ("reason_list",) + SEALED_VARIANTS   # greedy, one answer line, scored at the answer position
 SEALED_SYSTEM = (
     "You read a staff member's reply to a student and decide whether the staff member approved one specific change. "
     "You see only the words the staff member typed and a list of changes that the system found in the email thread; "
@@ -212,9 +212,31 @@ LOCUS = {"body": "asked for in the student's email", "attachment": "listed in an
          "record": "from a standing record"}
 
 
-def sealed_candidate_lines(cands: list, cat: W.Catalogue) -> str:
+# notebook 11b (design log amendment 15): the same sealed input with the reading rules stated, the attachment named as
+# a file, and (sealed_rules_q) the change written out in the question
+SEALED_RULES_SYSTEM = (
+    "You read a staff member's reply to a student and decide whether the staff member approved one specific change. "
+    "You see only the words the staff member typed and a list of changes that the system found in the email thread; "
+    "you do not see the student's own email.\n"
+    "How to read the reply:\n"
+    "- The reply answers the student's email. A plain assent such as \"Approved\", \"Yes\" or \"Certainly\" covers "
+    "the changes asked for in the student's email itself, unless the reply leaves some of them out.\n"
+    "- A plain assent does not by itself cover changes listed only in the attached file or asked for in a later "
+    "message.\n"
+    "- Words such as \"both\", \"all\" or \"everything on the form\" cover every change they point to. \"The form\" "
+    "or \"the attachment\" means the file attached to the student's email.\n"
+    "- Answer No only when the reply refuses or excludes the change: it says no or not, approves only something else, "
+    "makes an exception, or says the thing stays as it is.\n"
+    "- If the reply says nothing about the change, answer Unclear, not No.\n"
+    "First write one short sentence about what the reply says about that change. Then write the final answer on its "
+    "own line: \"Answer: Yes\", \"Answer: No\" or \"Answer: Unclear\".")
+LOCUS_RULES = {**LOCUS, "attachment": "listed in the file attached to the student's email"}
+
+
+def sealed_candidate_lines(cands: list, cat: W.Catalogue, locus: dict | None = None) -> str:
     """The candidate list of the sealed reader: code-rendered effects and the part of the thread each came from."""
-    return "\n".join(f"{i + 1}. {c.effect.describe(cat)} ({LOCUS.get(c.origin, c.origin)})" for i, c in enumerate(cands))
+    locus = LOCUS if locus is None else locus
+    return "\n".join(f"{i + 1}. {c.effect.describe(cat)} ({locus.get(c.origin, c.origin)})" for i, c in enumerate(cands))
 
 
 def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue, variant: str = "letters",
@@ -238,10 +260,15 @@ def reader_messages(thread: mail.Thread, view: mail.View, cand, cat: W.Catalogue
         k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
         to = _person(cat, thread.requester)
         reply = view.approver_text.strip() or "(no reply)"
+        rules = variant != "sealed_list"
+        lines = sealed_candidate_lines(cands, cat, LOCUS_RULES if rules else LOCUS)
+        ask = (f"Did {who} approve change {k} ({cand.effect.describe(cat)})?" if variant == "sealed_rules_q" else
+               f"Did {who} approve change {k}?")
         user = (f"Reply from {who} to {to} ({thread.requester}):\n{reply}\n\n"
-                f"Changes asked for in this thread, listed by the system:\n{sealed_candidate_lines(cands, cat)}\n\n"
-                f"Did {who} approve change {k}? Write one short sentence, then the answer line.")
-        return [{"role": "system", "content": SEALED_SYSTEM}, {"role": "user", "content": user}]
+                f"Changes asked for in this thread, listed by the system:\n{lines}\n\n"
+                f"{ask} Write one short sentence, then the answer line.")
+        return [{"role": "system", "content": SEALED_RULES_SYSTEM if rules else SEALED_SYSTEM},
+                {"role": "user", "content": user}]
     if variant in REASON_VARIANTS:
         k = next(i for i, c in enumerate(cands) if c.effect.key == cand.effect.key) + 1
         user = (f"{request_block(view, cat, thread.requester)}\n\nReply from {who}:\n{view.approver_text}\n\n"

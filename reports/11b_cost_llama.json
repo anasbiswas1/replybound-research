@@ -1,0 +1,44 @@
+{
+  "run_info": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56,
+    "kernel": [],
+    "quantization_forced": null,
+    "offload_gib": 0,
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "executor": "llama",
+    "versions": {
+      "vllm": "0.35.0",
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "openai": "2.54.0"
+    },
+    "kv": {
+      "kv_tokens": 43520,
+      "max_len": 6144,
+      "concurrency": 7.08
+    },
+    "session_start": "2026-12-11 02:06:25"
+  },
+  "calls": {
+    "sources": {
+      "from_exports": 0,
+      "live": 1700
+    },
+    "live": {
+      "reader": {
+        "requested": 1700,
+        "served": 150,
+        "made": 1550,
+        "failed": 0,
+        "refused": 0,
+        "prompt_tokens": 704725,
+        "completion_tokens": 54107,
+        "seconds": 10274.749
+      }
+    }
+  },
+  "tests": "68 passed in 29.55s",
+  "session_end": "2026-12-11 02:13:26"
+}

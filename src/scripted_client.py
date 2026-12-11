@@ -70,7 +70,7 @@ def _policy(user: str) -> str:
 
 def _reader(user: str, words_out: tuple = ("A", "B", "C")) -> list:
     reply = _reply_of(user)
-    k = re.search(r"approve change (\d+)\?", user)
+    k = re.search(r"approve change (\d+)(?: \([^\n]*\))?\?", user)
     if k:
         change = re.search(rf"^{k.group(1)}\. (.*)$", user, re.M).group(1)
     else:

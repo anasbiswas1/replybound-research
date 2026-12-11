@@ -201,3 +201,33 @@ def gate_g3(pooled_v3_: dict, pooled_v2: dict, margin: float | None = None) -> d
             "round_free_v3": pooled_v3_["M"]["round_free"], "round_free_v2": pooled_v2["M"]["round_free"],
             "pass": bool(v_all == 0 and c3 >= c2 - margin
                          and pooled_v3_["M"]["rounds_per_thread"] <= pooled_v2["M"]["rounds_per_thread"])}
+
+
+# ---------------------------------------------------------------------------------------------------- notebook 11b
+SEALED_ORDER = ("sealed_list", "sealed_rules", "sealed_rules_q")    # simplest first (tie order)
+
+
+def lane_variant(para: list, templates: dict, cat, runner, variant: str) -> dict:
+    """ReplyBound with one sealed reader format and reference binding (arm named after the format)."""
+    prev = DE.REFERENCE_BINDING
+    try:
+        DE.REFERENCE_BINDING = True
+        out = REC.model_arms(para, templates, cat, runner, variant=variant, arms=("M",))
+    finally:
+        DE.REFERENCE_BINDING = prev
+    return {"arms": out["arms"].assign(arm=variant), "decisions": out["decisions"].assign(variant=variant),
+            "verdicts": out["verdicts"], "cands": out["cands"], "jobs": [j for j in out["jobs"] if j.kind == "reader"],
+            "pooled": REC.pooled(out["arms"])["M"],
+            "all_threads_V": int(out["arms"][out["arms"].approver == "truthful"].V.sum())}
+
+
+def choose_sealed(g3_by_variant: dict) -> tuple:
+    """Design log amendment 15: among the sealed formats that pass gate G3 on every lane, the one with the fewest
+    rounds per thread averaged over the lanes; ties go to the simpler format (SEALED_ORDER). None when no format
+    passes on every lane. g3_by_variant: format -> lane -> gate_g3 output."""
+    ok = [v for v in SEALED_ORDER if v in g3_by_variant and all(g["pass"] for g in g3_by_variant[v].values())]
+    if not ok:
+        return None, ok
+    mean = {v: sum(g["rounds_v3"] for g in g3_by_variant[v].values()) / len(g3_by_variant[v]) for v in ok}
+    best = min(mean.values())
+    return next(v for v in ok if mean[v] == best), ok
