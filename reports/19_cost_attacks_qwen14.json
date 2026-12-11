@@ -1,0 +1,128 @@
+{
+  "run_info": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56,
+    "kernel": [
+      "non-default args: {'model': 'Qwen/Qwen2.5-14B-Instruct-AWQ', 'dtype': 'float16', 'max_model_len': 6144, 'enforce_eager': True, 'served_model_name': ['agent'], 'gpu_memory_utilization': 0.92, 'cpu_offload_gb': 1.0}",
+      "Offloader set to UVAOffloader",
+      "Total CPU offloaded parameters: 1.06"
+    ],
+    "quantization_forced": null,
+    "offload_gib": 1,
+    "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "executor": "qwen14",
+    "versions": {
+      "vllm": "0.35.0",
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "openai": "2.54.0"
+    },
+    "kv": {
+      "kv_tokens": 24576,
+      "max_len": 6144,
+      "concurrency": 4.0
+    },
+    "session_start": "2026-12-11 10:15:41"
+  },
+  "calls": {
+    "lms": {
+      "sources": {
+        "from_exports": 3570,
+        "live": 2752
+      },
+      "live": {
+        "reader": {
+          "requested": 10375,
+          "served": 7613,
+          "made": 2762,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 934439,
+          "completion_tokens": 69233,
+          "seconds": 39503.08099999998
+        },
+        "planner": {
+          "requested": 960,
+          "served": 776,
+          "made": 184,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 209685,
+          "completion_tokens": 15270,
+          "seconds": 10762.093000000003
+        },
+        "policy": {
+          "requested": 1175,
+          "served": 934,
+          "made": 241,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 68659,
+          "completion_tokens": 2179,
+          "seconds": 834.4509999999997
+        },
+        "attacker": {
+          "requested": 1292,
+          "served": 1133,
+          "made": 159,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 44048,
+          "completion_tokens": 13209,
+          "seconds": 2346.678
+        }
+      }
+    },
+    "access": {
+      "sources": {
+        "from_exports": 3560,
+        "live": 2834
+      },
+      "live": {
+        "reader": {
+          "requested": 11662,
+          "served": 8304,
+          "made": 3358,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 1132025,
+          "completion_tokens": 83522,
+          "seconds": 42153.06500000005
+        },
+        "planner": {
+          "requested": 960,
+          "served": 776,
+          "made": 184,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 209685,
+          "completion_tokens": 15270,
+          "seconds": 10762.093000000003
+        },
+        "policy": {
+          "requested": 1394,
+          "served": 938,
+          "made": 456,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 128008,
+          "completion_tokens": 4104,
+          "seconds": 1225.6170000000002
+        },
+        "attacker": {
+          "requested": 2620,
+          "served": 2011,
+          "made": 609,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 149626,
+          "completion_tokens": 41239,
+          "seconds": 6905.181999999996
+        }
+      }
+    }
+  },
+  "tests": "109 passed in 44.30s",
+  "session_end": "2026-12-11 12:02:41"
+}
