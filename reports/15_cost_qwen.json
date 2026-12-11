@@ -1,0 +1,68 @@
+{
+  "run_info": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56,
+    "kernel": [],
+    "quantization_forced": null,
+    "offload_gib": 0,
+    "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "executor": "qwen",
+    "versions": {
+      "vllm": "0.35.0",
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "openai": "2.54.0"
+    },
+    "kv": {
+      "kv_tokens": 101376,
+      "max_len": 6144,
+      "concurrency": 16.5
+    },
+    "session_start": "2026-12-11 03:27:33"
+  },
+  "calls": {
+    "paraphrase": {
+      "requested": 6335,
+      "served": 0,
+      "made": 6335,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 835614,
+      "completion_tokens": 135427,
+      "seconds": 14395.215000000004
+    },
+    "reader": {
+      "requested": 9130,
+      "served": 410,
+      "made": 8720,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 3109191,
+      "completion_tokens": 206341,
+      "seconds": 38583.63999999992
+    },
+    "planner": {
+      "requested": 960,
+      "served": 60,
+      "made": 900,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 1016331,
+      "completion_tokens": 85925,
+      "seconds": 13894.079999999996
+    },
+    "policy": {
+      "requested": 960,
+      "served": 62,
+      "made": 898,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 221437,
+      "completion_tokens": 7488,
+      "seconds": 3622.693999999999
+    }
+  },
+  "tests": "94 passed in 28.80s",
+  "session_end": "2026-12-11 04:08:34"
+}

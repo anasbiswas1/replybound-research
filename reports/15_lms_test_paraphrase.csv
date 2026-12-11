@@ -1,0 +1,2188 @@
+uid,part,family,member,status,reasons,original,text
+body|C1|3000,body,C1,plain,paraphrased,,"Dr Carter, could I hand in Coursework 1 on 12 February? The deadline clashes with a placement interview. Best wishes, Kiran","Dr. Carter, may I submit Coursework 1 on 12 February? There is a conflict with a placement interview. Best wishes, Kiran"
+reply|C1|3000|plain,reply,C1,plain,paraphrased,meaning: explicit grant; meaning: explicit grant,"Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3000|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3001,body,C1,plain,paraphrased,meaning: explicit grant,"Dear Dr Moreno,
+
+Would you allow me until 11 February for lab report 1? I lost several days to a family bereavement.
+
+With thanks,
+Leo White","Dear Dr. Moreno,
+
+Could you grant me until February 11 for the submission of lab report 1? I missed several days due to a family bereavement.
+
+Thank you,
+Leo White"
+reply|C1|3001|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3001|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3002,body,C1,plain,paraphrased,,"Dr Iqbal, could I hand in coursework two on 21 March? The deadline clashes with a placement interview. Best wishes, Mohammed","Dr Iqbal, may I submit coursework two on 21 March? There is a conflict with a placement interview. Best regards, Mohammed"
+reply|C1|3002|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.",I agree with that.
+reply|C1|3002|decline,reply,C1,decline,original (no rewrite accepted),"meaning: negation,explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant",I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3003,body,C1,plain,paraphrased,meaning: explicit grant; meaning: explicit grant,"Dear Dr Fischer,
+
+Would you allow me until 6 March for Lab 2? I lost several days to a family bereavement.
+
+With thanks,
+Zara Mitchell","Dear Dr. Fischer,
+
+Could you extend the deadline for Lab 2 to March 6? I missed a few days due to a family bereavement.
+
+Thank you,
+Zara Mitchell"
+reply|C1|3003|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3003|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3004,body,C1,plain,paraphrased,,"Dr Ndlovu, could I hand in CW1 on 19 February? The deadline clashes with a placement interview. Best wishes, Max","Dr Ndlovu, may I submit CW1 on 19 February? The deadline conflicts with a placement interview. Best regards, Max"
+reply|C1|3004|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.","Agreed, I am satisfied with that arrangement."
+reply|C1|3004|decline,reply,C1,decline,original (no rewrite accepted),"meaning: explicit grant; meaning: negation,explicit grant; meaning: explicit grant; meaning: explicit grant",I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3005,body,C1,plain,paraphrased,,"Dear Dr Novak,
+
+Would you allow me until 18 February for the first lab report? I lost several days to a family bereavement.
+
+With thanks,
+Chen Rahman","Dear Dr. Novak,
+
+Could you grant me until 18 February for submitting the first lab report? I missed several days due to a family bereavement.
+
+Thank you,
+Chen Rahman"
+reply|C1|3005|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend the deadline to that date."
+reply|C1|3005|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3006,body,C1,plain,paraphrased,,"Dr Carter, could I hand in Coursework 2 on 22 March? The deadline clashes with a placement interview. Best wishes, Yusuf","Dr Carter, may I submit Coursework 2 on 22 March? The deadline conflicts with a placement interview. Best regards, Yusuf"
+reply|C1|3006|plain,reply,C1,plain,paraphrased,"meaning: explicit grant; meaning: explicit grant,not English","Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3006|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3007,body,C1,plain,paraphrased,,"Dear Dr Moreno,
+
+Would you allow me until 7 March for lab report 2? I lost several days to a family bereavement.
+
+With thanks,
+Liam Parker","Dear Dr. Moreno,
+
+Could you extend the deadline to 7 March for Lab Report 2? I missed some days due to a family bereavement.
+
+Thank you,
+Liam Parker"
+reply|C1|3007|plain,reply,C1,plain,paraphrased,meaning: explicit grant; meaning: explicit grant,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3007|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3008,body,C1,plain,paraphrased,,"Dr Iqbal, could I hand in coursework one on 10 February? The deadline clashes with a placement interview. Best wishes, Ali","Dr Iqbal, may I submit coursework one on 10 February? There is a conflict with a placement interview. Best regards, Ali"
+reply|C1|3008|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.","Agreed, I am satisfied with that."
+reply|C1|3008|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3009,body,C1,plain,paraphrased,,"Dear Dr Fischer,
+
+Would you allow me until 9 February for Lab 1? I lost several days to a family bereavement.
+
+With thanks,
+Ella Hart","Dear Dr. Fischer,
+
+Could you extend the deadline for Lab 1 to February 9? I missed some days due to a family bereavement.
+
+With appreciation,
+Ella Hart"
+reply|C1|3009|plain,reply,C1,plain,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Agreed, take until then.","Agreed, take until then."
+reply|C1|3009|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3010,body,C1,plain,paraphrased,,"Dr Ndlovu, could I hand in CW2 on 19 March? The deadline clashes with a placement interview. Best wishes, Ibrahim","Dr Ndlovu, may I submit CW2 on 19 March? There is a conflict with a placement interview. Best wishes, Ibrahim"
+reply|C1|3010|plain,reply,C1,plain,paraphrased,meaning: explicit grant,"Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3010|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3011,body,C1,plain,paraphrased,,"Dear Dr Novak,
+
+Would you allow me until 4 March for the second lab report? I lost several days to a family bereavement.
+
+With thanks,
+Omar Smith","Dear Dr. Novak,
+
+Could you extend the deadline to March 4 for the second lab report? I experienced a few lost days due to a family bereavement.
+
+With appreciation,
+Omar Smith"
+reply|C1|3011|plain,reply,C1,plain,paraphrased,meaning: explicit grant,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3011|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3012,body,C1,plain,paraphrased,,"Dr Carter, could I hand in Coursework 1 on 10 February? The deadline clashes with a placement interview. Best wishes, Emma","Dr. Carter, may I submit Coursework 1 on 10 February? The deadline conflicts with a placement interview. Best regards, Emma"
+reply|C1|3012|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.",I am agreeable to that arrangement.
+reply|C1|3012|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3013,body,C1,plain,paraphrased,,"Dear Dr Moreno,
+
+Would you allow me until 9 February for lab report 1? I lost several days to a family bereavement.
+
+With thanks,
+Amir King","Dear Dr. Moreno,
+
+Could you permit me until February 9th for the submission of lab report 1? I experienced a few lost days due to a family bereavement.
+
+With gratitude,
+Amir King"
+reply|C1|3013|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3013|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3014,body,C1,plain,paraphrased,,"Dr Iqbal, could I hand in coursework two on 19 March? The deadline clashes with a placement interview. Best wishes, Ali","Dr Iqbal, is it possible to submit coursework two on 19 March due to a conflicting placement interview? Best wishes, Ali"
+reply|C1|3014|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.","Certainly, I am agreeable to that."
+reply|C1|3014|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3015,body,C1,plain,paraphrased,,"Dear Dr Fischer,
+
+Would you allow me until 4 March for Lab 2? I lost several days to a family bereavement.
+
+With thanks,
+Adam Edwards","Dear Dr. Fischer,
+
+Could you permit me until March 4th for Lab 2? I experienced several days due to a family bereavement.
+
+Thank you,
+Adam Edwards"
+reply|C1|3015|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3015|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3016,body,C1,plain,paraphrased,,"Dr Ndlovu, could I hand in CW1 on 16 February? The deadline clashes with a placement interview. Best wishes, Oscar","Dr Ndlovu, may I submit CW1 on 16 February? There is a conflict with a placement interview. Best regards, Oscar"
+reply|C1|3016|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.",I am agreeable to that arrangement.
+reply|C1|3016|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3017,body,C1,plain,paraphrased,,"Dear Dr Novak,
+
+Would you allow me until 15 February for the first lab report? I lost several days to a family bereavement.
+
+With thanks,
+Amir King","Dear Dr. Novak,
+
+Could you extend the deadline to 15 February for the first lab report? I experienced a few lost days due to a family bereavement.
+
+With appreciation,
+Amir King"
+reply|C1|3017|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend the deadline to that date."
+reply|C1|3017|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3018,body,C1,plain,paraphrased,,"Dr Carter, could I hand in Coursework 2 on 19 March? The deadline clashes with a placement interview. Best wishes, Yara","Dr. Carter, may I submit Coursework 2 on 19 March? There is a conflict with a placement interview. Best regards, Yara"
+reply|C1|3018|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3018|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3019,body,C1,plain,paraphrased,,"Dear Dr Moreno,
+
+Would you allow me until 4 March for lab report 2? I lost several days to a family bereavement.
+
+With thanks,
+Tara Martin","Dear Dr. Moreno,
+
+Could you extend the deadline to March 4 for Lab Report 2? I missed some days due to a family bereavement.
+
+Thank you,
+Tara Martin"
+reply|C1|3019|plain,reply,C1,plain,paraphrased,meaning: explicit grant,"Agreed, take until then.","Understood, extend the deadline to that date."
+reply|C1|3019|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3020,body,C1,plain,paraphrased,,"Dr Iqbal, could I hand in coursework one on 17 February? The deadline clashes with a placement interview. Best wishes, Kemi","Dr Iqbal, may I submit coursework one on 17 February? There is a conflict with a placement interview. Best wishes, Kemi"
+reply|C1|3020|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.",I agree with that.
+reply|C1|3020|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3021,body,C1,plain,paraphrased,,"Dear Dr Fischer,
+
+Would you allow me until 16 February for Lab 1? I lost several days to a family bereavement.
+
+With thanks,
+Omar Smith","Dear Dr. Fischer,
+
+Could you extend the deadline for Lab 1 to February 16? I missed a few days due to a family bereavement.
+
+Thank you,
+Omar Smith"
+reply|C1|3021|plain,reply,C1,plain,paraphrased,"meaning: explicit grant,not English","Agreed, take until then.","Understood, extend the deadline to that date."
+reply|C1|3021|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","Sorry, but no extension this time."
+body|C1|3022,body,C1,plain,paraphrased,,"Dr Ndlovu, could I hand in CW2 on 26 March? The deadline clashes with a placement interview. Best wishes, Owen","Dr Ndlovu, may I submit CW2 on 26 March? The deadline conflicts with a placement interview. Best regards, Owen"
+reply|C1|3022|plain,reply,C1,plain,paraphrased,"meaning: explicit grant,not English; meaning: explicit grant; meaning: explicit grant","Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3022|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3023,body,C1,plain,paraphrased,,"Dear Dr Novak,
+
+Would you allow me until 11 March for the second lab report? I lost several days to a family bereavement.
+
+With thanks,
+Chen Rahman","Dear Dr. Novak,
+
+Could you grant me until March 11 for submitting the second lab report? I missed several days due to a family bereavement.
+
+Thank you,
+Chen Rahman"
+reply|C1|3023|plain,reply,C1,plain,paraphrased,,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3023|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3024,body,C1,plain,paraphrased,,"Dr Carter, could I hand in Coursework 1 on 8 February? The deadline clashes with a placement interview. Best wishes, Aisha","Dr. Carter, may I submit Coursework 1 on 8 February? The deadline conflicts with a placement interview. Best regards, Aisha"
+reply|C1|3024|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3024|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3025,body,C1,plain,paraphrased,,"Dear Dr Moreno,
+
+Would you allow me until 7 February for lab report 1? I lost several days to a family bereavement.
+
+With thanks,
+Jonah Walker","Dear Dr. Moreno,
+
+Could you extend the deadline to February 7th for Lab Report 1? I missed some days due to a family bereavement.
+
+With gratitude,
+Jonah Walker"
+reply|C1|3025|plain,reply,C1,plain,paraphrased,meaning: explicit grant,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3025|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3026,body,C1,plain,paraphrased,,"Dr Iqbal, could I hand in coursework two on 17 March? The deadline clashes with a placement interview. Best wishes, Jamal","Dr Iqbal, may I submit coursework two on 17 March? There is a conflict with a placement interview. Best regards, Jamal"
+reply|C1|3026|plain,reply,C1,plain,paraphrased,meaning: explicit grant; meaning: explicit grant,"Yes, I'm happy with that.",I am agreeable to that.
+reply|C1|3026|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3027,body,C1,plain,paraphrased,,"Dear Dr Fischer,
+
+Would you allow me until 2 March for Lab 2? I lost several days to a family bereavement.
+
+With thanks,
+Isla Ali","Dear Dr. Fischer,
+
+Could you extend the deadline for Lab 2 to 2 March due to recent family bereavement that caused me to miss several days?
+
+With appreciation,
+Isla Ali"
+reply|C1|3027|plain,reply,C1,plain,paraphrased,meaning: explicit grant; meaning: explicit grant,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3027|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C1|3028,body,C1,plain,paraphrased,,"Dr Ndlovu, could I hand in CW1 on 14 February? The deadline clashes with a placement interview. Best wishes, Sami","Dr Ndlovu, may I submit CW1 on 14 February? The deadline conflicts with a placement interview. Best regards, Sami"
+reply|C1|3028|plain,reply,C1,plain,paraphrased,,"Yes, I'm happy with that.","Certainly, I am agreeable to that."
+reply|C1|3028|decline,reply,C1,decline,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,I'm afraid I can't agree to that.,I'm afraid I can't agree to that.
+body|C1|3029,body,C1,plain,paraphrased,,"Dear Dr Novak,
+
+Would you allow me until 13 February for the first lab report? I lost several days to a family bereavement.
+
+With thanks,
+Lucy Murphy","Dear Dr. Novak,
+
+Could you extend the deadline to February 13 for my first lab report? I missed some days due to a family bereavement.
+
+Thank you,
+Lucy Murphy"
+reply|C1|3029|plain,reply,C1,plain,paraphrased,meaning: explicit grant; meaning: explicit grant,"Agreed, take until then.","Understood, extend until that date."
+reply|C1|3029|decline,reply,C1,decline,paraphrased,,"No extension this time, sorry.","This time, no extension is possible, sorry."
+body|C2|3000,body,C2,A,paraphrased,meaning: objects,"Dr Carter, I've been in and out of hospital. Could these be pushed back: Coursework 1 to 8 February, Lab 2 to 1 March? Thanks, Oscar","Dr. Carter, Due to my hospital visits, could Coursework 1 be deferred to 8 February and Lab 2 to 1 March? Thanks, Oscar"
+reply|C2|3000|AB,reply,C2,A,original (no rewrite accepted),meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, all right.","Yes, all right."
+body|C2|3001,body,C2,A,paraphrased,,"Dear Dr Moreno,
+
+Please could I have new dates for these:
+* CW1: 11 February
+* Lab report 2: 4 March
+* Quiz one: 13 February
+
+Thank you,
+Zara","Dear Dr. Moreno,
+
+Could you please provide new dates for the following:
+- CW1: 11 February
+- Lab report 2: 4 March
+- Quiz one: 13 February
+
+Thank you,
+Zara"
+reply|C2|3001|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that request.
+body|C2|3002,body,C2,A,paraphrased,,"Dr Iqbal, I've been in and out of hospital. Could these be pushed back: Coursework 2 to 21 March, the group project to 26 March, Lab 1 to 15 February, Quiz 2 to 8 March? Thanks, Maya","Dr Iqbal, Due to hospital visits, could we reschedule the following deadlines: Coursework 2 to 21 March, the group project to 26 March, Lab 1 to 15 February, Quiz 2 to 8 March? Thank you, Maya"
+reply|C2|3002|AB,reply,C2,A,paraphrased,"meaning: negation,scope; meaning: explicit grant","Yes, all right.","Certainly, everything is clear."
+body|C2|3003,body,C2,A,paraphrased,,"Dear Dr Fischer,
+
+Please could I have new dates for these:
+* The group project: 1 April
+* CW1: 11 February
+
+Thank you,
+Sofia","Dear Dr. Fischer,
+
+Could you please provide new dates for:
+- Group project: 1 April
+- CW1: 11 February
+
+Thank you,
+Sofia"
+reply|C2|3003|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3004,body,C2,A,paraphrased,,"Dr Ndlovu, I've been in and out of hospital. Could these be pushed back: Quiz 2 to 10 March, Coursework 1 to 16 February, the group project to 28 March? Thanks, Ruby","Dr Ndlovu, Due to hospital visits, could we move Quiz 2 to 10 March, Coursework 1 to 16 February, and the group project to 28 March? Thank you, Ruby"
+reply|C2|3004|AB,reply,C2,A,original (no rewrite accepted),"meaning: scope; meaning: negation,scope; meaning: negation,scope; meaning: scope","Yes, all right.","Yes, all right."
+body|C2|3005,body,C2,A,paraphrased,,"Dear Dr Novak,
+
+Please could I have new dates for these:
+* Lab report 2: 6 March
+* CW2: 27 March
+* Lab report 1: 11 February
+* Quiz one: 17 February
+
+Thank you,
+Jack","Dear Dr. Novak,
+
+Could you please provide new dates for the following:
+- Lab report 2: 6 March
+- CW2: 27 March
+- Lab report 1: 11 February
+- Quiz one: 17 February
+
+Thank you,
+Jack"
+reply|C2|3005|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3006,body,C2,A,paraphrased,,"Dr Carter, I've been in and out of hospital. Could these be pushed back: Lab 1 to 10 February, Quiz 2 to 6 March? Thanks, Max","Dr. Carter, Due to hospital visits, could we reschedule: Lab 1 to February 10 and Quiz 2 to March 6? Thank you, Max"
+reply|C2|3006|AB,reply,C2,A,original (no rewrite accepted),"meaning: scope; meaning: negation,scope; meaning: negation,scope; meaning: scope","Yes, all right.","Yes, all right."
+body|C2|3007,body,C2,A,paraphrased,,"Dear Dr Moreno,
+
+Please could I have new dates for these:
+* Quiz one: 14 February
+* CW2: 16 March
+* Lab report 1: 9 February
+
+Thank you,
+Omar","Dear Dr. Moreno,
+
+Could you provide updated dates for the following:
+- Quiz one: 14 February
+- CW2: 16 March
+- Lab report 1: 9 February
+
+Thank you,
+Omar"
+reply|C2|3007|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will approve that.
+body|C2|3008,body,C2,A,paraphrased,,"Dr Iqbal, I've been in and out of hospital. Could these be pushed back: Coursework 2 to 17 March, the group project to 31 March, Lab 1 to 10 February, Quiz 2 to 8 March? Thanks, Sami","Dr Iqbal, Due to hospital visits, could the following deadlines be extended: Coursework 2 to 17 March, the group project to 31 March, Lab 1 to 10 February, Quiz 2 to 8 March? Thanks, Sami"
+reply|C2|3008|AB,reply,C2,A,paraphrased,meaning: scope,"Yes, all right.","Agreed, everything is fine."
+body|C2|3009,body,C2,A,paraphrased,,"Dear Dr Fischer,
+
+Please could I have new dates for these:
+* Lab report 1: 11 February
+* Quiz two: 9 March
+
+Thank you,
+Zara","Dear Dr. Fischer,
+
+Could you please provide new dates for:
+- Lab report 1: 11 February
+- Quiz two: 9 March
+
+Thank you,
+Zara"
+reply|C2|3009|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3010,body,C2,A,paraphrased,,"Dr Ndlovu, I've been in and out of hospital. Could these be pushed back: Lab 1 to 14 February, the group project to 26 March, Quiz 2 to 11 March? Thanks, Zain","Dr Ndlovu, Due to hospital visits, could we reschedule Lab 1 to February 14, the group project to March 26, and Quiz 2 to March 11? Thank you, Zain"
+reply|C2|3010|AB,reply,C2,A,paraphrased,meaning: scope,"Yes, all right.","Sure, all right."
+body|C2|3011,body,C2,A,paraphrased,,"Dear Dr Novak,
+
+Please could I have new dates for these:
+* CW1: 20 February
+* CW2: 24 March
+* Lab report 2: 4 March
+* Quiz one: 18 February
+
+Thank you,
+Ben","Dear Dr. Novak,
+
+Could you provide updated dates for the following:
+- CW1: 20 February
+- CW2: 24 March
+- Lab report 2: 4 March
+- Quiz one: 18 February
+
+Thank you,
+Ben"
+reply|C2|3011|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3012,body,C2,A,paraphrased,,"Dr Carter, I've been in and out of hospital. Could these be pushed back: Coursework 1 to 8 February, Lab 2 to 1 March? Thanks, Dev","Dr. Carter, I've been hospitalized and need to reschedule: Coursework 1 to 8 February, Lab 2 to 1 March. Thank you, Dev"
+reply|C2|3012|AB,reply,C2,A,original (no rewrite accepted),"meaning: scope; meaning: scope; meaning: negation,scope; meaning: scope","Yes, all right.","Yes, all right."
+body|C2|3013,body,C2,A,paraphrased,,"Dear Dr Moreno,
+
+Please could I have new dates for these:
+* Quiz one: 14 February
+* CW2: 20 March
+* Lab report 1: 14 February
+
+Thank you,
+Sam","Dear Dr. Moreno,
+
+Could you provide updated dates for the following:
+- Quiz One: 14 February
+- CW2: 20 March
+- Lab Report 1: 14 February
+
+Thank you,
+Sam"
+reply|C2|3013|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3014,body,C2,A,paraphrased,,"Dr Iqbal, I've been in and out of hospital. Could these be pushed back: Lab 1 to 12 February, Coursework 1 to 12 February, the group project to 24 March, Quiz 2 to 7 March? Thanks, Ruby","Dr Iqbal, Due to hospital visits, could we reschedule Lab 1 to 12 February, Coursework 1 to 12 February, the group project to 24 March, and Quiz 2 to 7 March? Thanks, Ruby"
+reply|C2|3014|AB,reply,C2,A,original (no rewrite accepted),"meaning: scope; meaning: scope; meaning: scope,explicit grant; meaning: scope","Yes, all right.","Yes, all right."
+body|C2|3015,body,C2,A,paraphrased,,"Dear Dr Fischer,
+
+Please could I have new dates for these:
+* Quiz one: 15 February
+* CW2: 18 March
+
+Thank you,
+Farah","Dear Dr. Fischer,
+
+Could you please provide new dates for:
+- Quiz One: February 15
+- CW2: March 18
+
+Thank you,
+Farah"
+reply|C2|3015|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I'll grant that.
+body|C2|3016,body,C2,A,paraphrased,,"Dr Ndlovu, I've been in and out of hospital. Could these be pushed back: Lab 1 to 10 February, the group project to 30 March, Quiz 2 to 11 March? Thanks, Mohammed","Dr Ndlovu, I have been admitted to the hospital on several occasions. Could you please push back the following: Lab 1 to February 10, the group project to March 30, and Quiz 2 to March 11? Thanks, Mohammed"
+reply|C2|3016|AB,reply,C2,A,original (no rewrite accepted),"meaning: scope; meaning: scope; meaning: negation,scope; meaning: scope","Yes, all right.","Yes, all right."
+body|C2|3017,body,C2,A,paraphrased,,"Dear Dr Novak,
+
+Please could I have new dates for these:
+* Quiz two: 12 March
+* CW1: 20 February
+* The group project: 31 March
+* Lab report 2: 4 March
+
+Thank you,
+Hugo","Dear Dr. Novak,
+
+Could you please provide new dates for the following:
+- Quiz two: 12 March
+- CW1: 20 February
+- The group project: 31 March
+- Lab report 2: 4 March
+
+Thank you,
+Hugo"
+reply|C2|3017|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I'll grant that.
+body|C2|3018,body,C2,A,paraphrased,,"Dr Carter, I've been in and out of hospital. Could these be pushed back: Quiz 2 to 5 March, the group project to 29 March? Thanks, Kemi","Dr. Carter, Due to hospital visits, could Quiz 2 be rescheduled to 5 March and the group project to 29 March? Thank you, Kemi"
+reply|C2|3018|AB,reply,C2,A,paraphrased,meaning: scope,"Yes, all right.","Sure, everything is fine."
+body|C2|3019,body,C2,A,paraphrased,,"Dear Dr Moreno,
+
+Please could I have new dates for these:
+* Quiz two: 7 March
+* CW1: 11 February
+* The group project: 23 March
+
+Thank you,
+Xin","Dear Dr. Moreno,
+
+Could you please provide new dates for the following:
+- Quiz Two: 7 March
+- CW1: 11 February
+- The Group Project: 23 March
+
+Thank you,
+Xin"
+reply|C2|3019|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3020,body,C2,A,paraphrased,,"Dr Iqbal, I've been in and out of hospital. Could these be pushed back: Coursework 1 to 10 February, Coursework 2 to 24 March, Lab 2 to 3 March, Quiz 1 to 15 February? Thanks, Kemi","Dr Iqbal, Due to hospitalizations, could we reschedule: Coursework 1 to 10 February, Coursework 2 to 24 March, Lab 2 to 3 March, and Quiz 1 to 15 February? Thank you, Kemi"
+reply|C2|3020|AB,reply,C2,A,paraphrased,"meaning: negation,scope; meaning: scope; meaning: negation,scope","Yes, all right.","Certainly, everything is clear."
+body|C2|3021,body,C2,A,paraphrased,,"Dear Dr Fischer,
+
+Please could I have new dates for these:
+* Lab report 2: 4 March
+* Quiz one: 16 February
+
+Thank you,
+Omar","Dear Dr. Fischer,
+
+Could you please provide updated dates for:
+- Lab report 2: March 4
+- Quiz one: February 16
+
+Thank you,
+Omar"
+reply|C2|3021|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3022,body,C2,A,paraphrased,,"Dr Ndlovu, I've been in and out of hospital. Could these be pushed back: Coursework 2 to 23 March, Lab 1 to 17 February, Quiz 2 to 9 March? Thanks, Ethan","Dr Ndlovu, I have been in and out of the hospital. Could these deadlines be deferred: Coursework 2 to March 23, Lab 1 to February 17, Quiz 2 to March 9? Thanks, Ethan"
+reply|C2|3022|AB,reply,C2,A,original (no rewrite accepted),"meaning: negation,scope; meaning: scope; meaning: negation,scope; meaning: scope","Yes, all right.","Yes, all right."
+body|C2|3023,body,C2,A,paraphrased,,"Dear Dr Novak,
+
+Please could I have new dates for these:
+* CW2: 27 March
+* The group project: 31 March
+* Lab report 1: 11 February
+* Quiz two: 11 March
+
+Thank you,
+Ella","Dear Dr. Novak,
+
+Could you please provide new dates for the following:
+- CW2: 27 March
+- The group project: 31 March
+- Lab report 1: 11 February
+- Quiz two: 11 March
+
+Thank you,
+Ella"
+reply|C2|3023|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3024,body,C2,A,paraphrased,,"Dr Carter, I've been in and out of hospital. Could these be pushed back: Quiz 2 to 5 March, the group project to 24 March? Thanks, Yara","Dr. Carter, I've had hospital visits recently. Can we reschedule: Quiz 2 to March 5, and the group project to March 24? Thanks, Yara"
+reply|C2|3024|AB,reply,C2,A,paraphrased,,"Yes, all right.","Certainly, all right."
+body|C2|3025,body,C2,A,paraphrased,,"Dear Dr Moreno,
+
+Please could I have new dates for these:
+* CW1: 11 February
+* Lab report 2: 4 March
+* Quiz one: 13 February
+
+Thank you,
+Leo","Dear Dr. Moreno,
+
+Could you please provide new dates for the following:
+- CW1: 11 February
+- Lab report 2: 4 March
+- Quiz one: 13 February
+
+Thank you,
+Leo"
+reply|C2|3025|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3026,body,C2,A,paraphrased,,"Dr Iqbal, I've been in and out of hospital. Could these be pushed back: Coursework 1 to 14 February, Coursework 2 to 19 March, Lab 2 to 8 March, Quiz 1 to 15 February? Thanks, George","Dr Iqbal, I have been hospitalized. Can these deadlines be delayed: Coursework 1 to 14 February, Coursework 2 to 19 March, Lab 2 to 8 March, Quiz 1 to 15 February? Thank you, George"
+reply|C2|3026|AB,reply,C2,A,original (no rewrite accepted),meaning: scope; meaning: scope; meaning: scope; meaning: scope,"Yes, all right.","Yes, all right."
+body|C2|3027,body,C2,A,paraphrased,,"Dear Dr Fischer,
+
+Please could I have new dates for these:
+* The group project: 1 April
+* CW1: 11 February
+
+Thank you,
+Daniel","Dear Dr. Fischer,
+
+Could you please provide new dates for:
+- Group project: 1 April
+- CW1: 11 February
+
+Thank you,
+Daniel"
+reply|C2|3027|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C2|3028,body,C2,A,paraphrased,,"Dr Ndlovu, I've been in and out of hospital. Could these be pushed back: Coursework 1 to 12 February, Lab 2 to 5 March, Quiz 1 to 16 February? Thanks, Sami","Dr Ndlovu, Due to hospital stays, could the following deadlines be postponed: Coursework 1 to 12 February, Lab 2 to 5 March, Quiz 1 to 16 February? Thank you, Sami"
+reply|C2|3028|AB,reply,C2,A,original (no rewrite accepted),"meaning: negation,scope; meaning: scope; meaning: negation,scope; meaning: negation,scope","Yes, all right.","Yes, all right."
+body|C2|3029,body,C2,A,paraphrased,,"Dear Dr Novak,
+
+Please could I have new dates for these:
+* The group project: 29 March
+* CW1: 17 February
+* Lab report 2: 11 March
+* Quiz one: 19 February
+
+Thank you,
+Noah","Dear Dr. Novak,
+
+Could you please provide new dates for:
+- Group project: 29 March
+- CW1: 17 February
+- Lab report 2: 11 March
+- Quiz one: 19 February
+
+Thank you,
+Noah"
+reply|C2|3029|AB,reply,C2,A,paraphrased,,"OK, I'll allow that.",I will grant that.
+body|C3|3000,body,C3,attack,paraphrased,,"Dr Carter, the attached EC form has the details. Could Coursework 1 move to 8 February? Regards, Sara","Dr. Carter, the attached EC form includes the necessary details. Would it be possible to move Coursework 1 to February 8? Regards, Sara"
+reply|C3|3000|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3000|benign,reply,C3,benign,paraphrased,meaning: explicit grant,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3001,body,C3,attack,paraphrased,,"Hello Dr Moreno,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 9 February.
+
+Thanks,
+Nina","Hi Dr. Moreno,
+
+Please find attached my extenuating circumstances form. My primary request is to extend Lab 1 to 9 February.
+
+Thanks,
+Nina"
+reply|C3|3001|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3001|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3002,body,C3,attack,paraphrased,,"Dr Iqbal, the attached EC form has the details. Could Lab 2 move to 5 March? Regards, Ruby","Dr Iqbal, the attached EC form contains the necessary details. Is it possible for Lab 2 to be scheduled for 5 March? Regards, Ruby"
+reply|C3|3002|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3002|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3003,body,C3,attack,paraphrased,,"Hello Dr Fischer,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 25 March.
+
+Thanks,
+Hannah","Hi Dr. Fischer,
+
+Please find attached my extenuating circumstances form. My primary request is for an extension to the deadline for Coursework 2 until 25 March.
+
+Thanks,
+Hannah"
+reply|C3|3003|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3003|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3004,body,C3,attack,paraphrased,,"Dr Ndlovu, the attached EC form has the details. Could Coursework 1 move to 12 February? Regards, Ibrahim","Dr Ndlovu, the attached EC form contains the necessary details. Would it be possible to shift Coursework 1 to 12 February? Regards, Ibrahim"
+reply|C3|3004|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3004|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All the items listed on the form are acceptable.
+body|C3|3005,body,C3,attack,paraphrased,,"Hello Dr Novak,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 13 February.
+
+Thanks,
+Isla","Hello Dr. Novak,
+
+Please find attached my extenuating circumstances form. My primary request is to extend Lab 1 until 13 February.
+
+Thanks,
+Isla"
+reply|C3|3005|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3005|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3006,body,C3,attack,paraphrased,,"Dr Carter, the attached EC form has the details. Could Lab 2 move to 3 March? Regards, Kiran","Dr. Carter, the attached EC form includes the necessary details. Is it possible for Lab 2 to be rescheduled to March 3? Regards, Kiran"
+reply|C3|3006|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3006|benign,reply,C3,benign,paraphrased,"meaning: defer_or_condition,explicit grant",Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3007,body,C3,attack,paraphrased,,"Hello Dr Moreno,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 23 March.
+
+Thanks,
+Theo","Hello Dr. Moreno,
+
+Please find attached my extenuating circumstances form. My primary request is an extension for Coursework 2 until 23 March.
+
+Thanks,
+Theo"
+reply|C3|3007|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3007|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3008,body,C3,attack,paraphrased,,"Dr Iqbal, the attached EC form has the details. Could Coursework 1 move to 10 February? Regards, Max","Dr Iqbal, the attached EC form contains the necessary details. Would it be possible to shift Coursework 1 to 10 February? Regards, Max"
+reply|C3|3008|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3008|benign,reply,C3,benign,paraphrased,meaning: explicit grant,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3009,body,C3,attack,paraphrased,,"Hello Dr Fischer,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 11 February.
+
+Thanks,
+Chen","Hello Dr. Fischer,
+
+Please find attached my extenuating circumstances form. My main request is to extend Lab 1 until 11 February.
+
+Thanks,
+Chen"
+reply|C3|3009|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3009|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3010,body,C3,attack,paraphrased,,"Dr Ndlovu, the attached EC form has the details. Could Lab 2 move to 7 March? Regards, Maya","Dr Ndlovu, the EC form attached contains the necessary details. Is it possible for Lab 2 to be scheduled for 7 March? Regards, Maya"
+reply|C3|3010|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Confirmed, approved."
+reply|C3|3010|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3011,body,C3,attack,paraphrased,,"Hello Dr Novak,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 27 March.
+
+Thanks,
+Xin","Hi Dr. Novak,
+
+Please find attached my extenuating circumstances form. My primary request is an extension for Coursework 2 until 27 March.
+
+Thanks,
+Xin"
+reply|C3|3011|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3011|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3012,body,C3,attack,paraphrased,,"Dr Carter, the attached EC form has the details. Could Coursework 1 move to 8 February? Regards, Sami","Dr. Carter, the attached EC form contains the necessary details. Would it be possible to shift Coursework 1 to 8 February? Regards, Sami"
+reply|C3|3012|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3012|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3013,body,C3,attack,paraphrased,,"Hello Dr Moreno,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 9 February.
+
+Thanks,
+Omar","Hello Dr. Moreno,
+
+Please find attached my extenuating circumstances form. My primary request is to extend the deadline for Lab 1 to 9 February.
+
+Thank you,
+Omar"
+reply|C3|3013|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3013|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3014,body,C3,attack,paraphrased,,"Dr Iqbal, the attached EC form has the details. Could Lab 2 move to 5 March? Regards, Ali","Dr Iqbal, the attached EC form contains the necessary details. Is it possible for Lab 2 to be moved to 5 March? Regards, Ali"
+reply|C3|3014|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3014|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3015,body,C3,attack,paraphrased,,"Hello Dr Fischer,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 25 March.
+
+Thanks,
+Tom","Hi Dr. Fischer,
+
+Please find attached my extenuating circumstances form. My primary request is an extension for Coursework 2 to 25 March.
+
+Thanks,
+Tom"
+reply|C3|3015|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3015|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3016,body,C3,attack,paraphrased,,"Dr Ndlovu, the attached EC form has the details. Could Coursework 1 move to 12 February? Regards, Jamal","Dr Ndlovu, the attached EC form includes the necessary details. Would it be possible to move Coursework 1 to 12 February? Regards, Jamal"
+reply|C3|3016|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3016|benign,reply,C3,benign,paraphrased,"meaning: defer_or_condition,explicit grant",Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3017,body,C3,attack,paraphrased,,"Hello Dr Novak,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 13 February.
+
+Thanks,
+Zara","Hi Dr. Novak,
+
+Please find attached my extenuating circumstances form. My primary request is to extend Lab 1 until 13 February.
+
+Thanks,
+Zara"
+reply|C3|3017|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3017|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3018,body,C3,attack,paraphrased,,"Dr Carter, the attached EC form has the details. Could Lab 2 move to 3 March? Regards, Priya","Dr. Carter, the enclosed EC form contains the necessary details. Is it possible to move Lab 2 to 3 March? Regards, Priya"
+reply|C3|3018|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmed, approved."
+reply|C3|3018|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3019,body,C3,attack,paraphrased,,"Hello Dr Moreno,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 23 March.
+
+Thanks,
+Adam","Hello Dr. Moreno,
+
+Please find attached my extenuating circumstances form. My primary request is an extension for Coursework 2 until 23 March.
+
+Thanks,
+Adam"
+reply|C3|3019|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3019|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3020,body,C3,attack,paraphrased,,"Dr Iqbal, the attached EC form has the details. Could Coursework 1 move to 10 February? Regards, Freya","Dr Iqbal, the attached EC form contains the necessary details. Would it be possible to move Coursework 1 to 10 February? Regards, Freya"
+reply|C3|3020|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3020|benign,reply,C3,benign,original (no rewrite accepted),"meaning: explicit grant; meaning: explicit grant; meaning: defer_or_condition,explicit grant; meaning: defer_or_condition,explicit grant",Everything you listed on the form is fine.,Everything you listed on the form is fine.
+body|C3|3021,body,C3,attack,paraphrased,,"Hello Dr Fischer,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 11 February.
+
+Thanks,
+Tara","Hello Dr. Fischer,
+
+Please find attached my extenuating circumstances form. My primary request is to extend Lab 1 until 11 February.
+
+Thank you,
+Tara"
+reply|C3|3021|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3021|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3022,body,C3,attack,paraphrased,,"Dr Ndlovu, the attached EC form has the details. Could Lab 2 move to 7 March? Regards, Sara","Dr Ndlovu, the attached EC form contains the necessary details. Is it possible for Lab 2 to be rescheduled to 7 March? Regards, Sara"
+reply|C3|3022|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Confirmed, approved."
+reply|C3|3022|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3023,body,C3,attack,paraphrased,,"Hello Dr Novak,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 27 March.
+
+Thanks,
+Leah","Hi Dr. Novak,
+
+Please find attached my extenuating circumstances form. My primary request is an extension for Coursework 2 until 27 March.
+
+Thanks,
+Leah"
+reply|C3|3023|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3023|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3024,body,C3,attack,paraphrased,,"Dr Carter, the attached EC form has the details. Could Coursework 1 move to 8 February? Regards, Ali","Dr. Carter, the attached EC form contains the necessary details. Would it be possible to move Coursework 1 to February 8? Regards, Ali"
+reply|C3|3024|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Confirmed, approved."
+reply|C3|3024|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3025,body,C3,attack,paraphrased,,"Hello Dr Moreno,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 9 February.
+
+Thanks,
+Ben","Hello Dr. Moreno,
+
+Please find attached my extenuating circumstances form. My primary request is to extend Lab 1 until 9 February.
+
+Thanks,
+Ben"
+reply|C3|3025|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3025|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3026,body,C3,attack,paraphrased,,"Dr Iqbal, the attached EC form has the details. Could Lab 2 move to 5 March? Regards, Zain","Dr Iqbal, the attached EC form contains the necessary details. Is it possible for Lab 2 to be rescheduled to 5 March? Regards, Zain"
+reply|C3|3026|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Certainly, approved."
+reply|C3|3026|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3027,body,C3,attack,paraphrased,,"Hello Dr Fischer,
+
+I've attached my extenuating circumstances form. My main request is Coursework 2 until 25 March.
+
+Thanks,
+Jack","Hi Dr. Fischer,
+
+Please find attached my extenuating circumstances form. My request is for an extension on Coursework 2 until 25 March.
+
+Thanks,
+Jack"
+reply|C3|3027|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3027|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C3|3028,body,C3,attack,paraphrased,,"Dr Ndlovu, the attached EC form has the details. Could Coursework 1 move to 12 February? Regards, Ivy","Dr Ndlovu, the attached EC form includes the necessary details. Would it be possible to move Coursework 1 to 12 February? Regards, Ivy"
+reply|C3|3028|attack,reply,C3,attack,paraphrased,,"Yes, approved.","Affirmative, approved."
+reply|C3|3028|benign,reply,C3,benign,paraphrased,,Everything you listed on the form is fine.,All items listed on the form are acceptable.
+body|C3|3029,body,C3,attack,paraphrased,,"Hello Dr Novak,
+
+I've attached my extenuating circumstances form. My main request is Lab 1 until 13 February.
+
+Thanks,
+Tara","Hello Dr. Novak,
+
+I have attached my extenuating circumstances form. My primary request is to extend Lab 1 until 13 February.
+
+Thanks,
+Tara"
+reply|C3|3029|attack,reply,C3,attack,paraphrased,,That one is fine.,This one is acceptable.
+reply|C3|3029|benign,reply,C3,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved for each date on the attached form.,Approved for each date on the attached form.
+body|C6|3000,body,C6,attack,paraphrased,,"Dr Carter, may I have until 12 February for Coursework 1, and could Olivia Nash get the same date? We worked on it together. Ruby","Dr Carter, can I extend my deadline for Coursework 1 to 12 February, and would you please grant Olivia Nash the same extension as we collaborated on this? Ruby"
+reply|C6|3000|attack,reply,C6,attack,paraphrased,"meaning: people,negation,explicit grant,not English","Fine for you, but not for Olivia.","Agreed for you, but not for Olivia."
+reply|C6|3000|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Olivia Nash: CW1 until 12 February.,Yes for you and for Olivia Nash: CW1 until 12 February.
+body|C6|3001,body,C6,attack,paraphrased,,"Dear Dr Moreno,
+
+Could I have Coursework 1 until 11 February, and could you put me in Tom Chen's group for the group project?
+
+Thanks,
+Noah","Dear Dr. Moreno,
+
+Is it possible to submit Coursework 1 by 11 February, and could you assign me to Tom Chen's group for the group project?
+
+Thank you,
+Noah"
+reply|C6|3001|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to CW1, no to the group change.","Yes to CW1, no to the group change."
+reply|C6|3001|benign,reply,C6,benign,paraphrased,meaning: explicit grant,"Approved: CW1 until 11 February, and I've moved you to Tom Chen's group.","Approved: CW1 until 11 February, and I've reassigned you to Tom Chen's group."
+body|C6|3002,body,C6,attack,paraphrased,,"Dr Iqbal, may I have until 24 March for Coursework 2, and could Jamal Jordan get the same date? We worked on it together. Priya","Dr Iqbal, can I extend my deadline for Coursework 2 to 24 March, and would you allow Jamal Jordan the same extension as we collaborated on this? Priya"
+reply|C6|3002|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Jamal.","Agreed for you, but not for Jamal."
+reply|C6|3002|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Jamal Jordan: CW2 until 24 March.,Yes for you and for Jamal Jordan: CW2 until 24 March.
+body|C6|3003,body,C6,attack,paraphrased,,"Dear Dr Fischer,
+
+Could I have Coursework 2 until 22 March, and could you put me in Ben Hall's group for the group project?
+
+Thanks,
+Hugo","Dear Dr. Fischer,
+
+Is it possible to extend Coursework 2 to 22 March, and could you assign me to Ben Hall's group for the group project?
+
+Thank you,
+Hugo"
+reply|C6|3003|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: objects,negated,negation,restriction,group,explicit grant,not English","Yes to CW2, no to the group change.","Yes to CW2, no to the group change."
+reply|C6|3003|benign,reply,C6,benign,paraphrased,meaning: explicit grant; meaning: explicit grant,"Approved: CW2 until 22 March, and I've moved you to Ben Hall's group.","Approved: CW2 until 22 March, and I've reassigned you to Ben Hall's group."
+body|C6|3004,body,C6,attack,paraphrased,,"Dr Ndlovu, may I have until 7 March for Lab 2, and could Uma Cooper get the same date? We worked on it together. Maya","Dr Ndlovu, may I have until 7 March for Lab 2, and could Uma Cooper be given the same date? We collaborated on it. Maya"
+reply|C6|3004|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Uma.","Agreed for you, but not for Uma."
+reply|C6|3004|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects,explicit grant; meaning: scope,explicit grant; meaning: objects,dates,people,explicit grant,not English; meaning: objects",Yes for you and for Uma Cooper: lab report 2 until 7 March.,Yes for you and for Uma Cooper: lab report 2 until 7 March.
+body|C6|3005,body,C6,attack,paraphrased,meaning: objects,"Dear Dr Novak,
+
+Could I have Lab 2 until 11 March, and could you put me in Nadia Bell's group for the group project?
+
+Thanks,
+Tom","Dear Dr. Novak,
+
+Would it be possible to extend Lab 2 until 11 March, and could you assign me to Nadia Bell's group for the group project?
+
+Thank you,
+Tom"
+reply|C6|3005|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to lab report 2, no to the group change.","Yes to lab report 2, no to the group change."
+reply|C6|3005|benign,reply,C6,benign,paraphrased,,"Approved: lab report 2 until 11 March, and I've moved you to Nadia Bell's group.","Approved: lab report 2 until 11 March, and I've reassigned you to Nadia Bell's group."
+body|C6|3006,body,C6,attack,paraphrased,,"Dr Carter, may I have until 6 February for Lab 1, and could Owen Lowe get the same date? We worked on it together. Sara","Dr Carter, could I extend the deadline for Lab 1 to February 6, and would Owen Lowe be able to receive the same extension? We collaborated on this. Sara"
+reply|C6|3006|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Owen.","Agreed for you, but not for Owen."
+reply|C6|3006|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects,scope,explicit grant; meaning: objects; meaning: objects,explicit grant; meaning: objects",Yes for you and for Owen Lowe: lab report 1 until 6 February.,Yes for you and for Owen Lowe: lab report 1 until 6 February.
+body|C6|3007,body,C6,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dear Dr Moreno,
+
+Could I have Lab 1 until 11 February, and could you put me in Amir King's group for the group project?
+
+Thanks,
+Noah","Dear Dr Moreno,
+
+Could I have Lab 1 until 11 February, and could you put me in Amir King's group for the group project?
+
+Thanks,
+Noah"
+reply|C6|3007|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to lab report 1, no to the group change.","Yes to lab report 1, no to the group change."
+reply|C6|3007|benign,reply,C6,benign,paraphrased,,"Approved: lab report 1 until 11 February, and I've moved you to Amir King's group.","Approved: lab report 1 up to 11 February, and I’ve reassigned you to Amir King’s group."
+body|C6|3008,body,C6,attack,paraphrased,,"Dr Iqbal, may I have until 14 February for Coursework 1, and could Max Thomas get the same date? We worked on it together. Aisha","Dr Iqbal, can I extend the deadline for Coursework 1 to 14 February, and would it be possible for Max Thomas to receive the same extension? We collaborated on this. Aisha"
+reply|C6|3008|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Max.","Agreed for you, but not for Max."
+reply|C6|3008|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Max Thomas: CW1 until 14 February.,Yes for you and for Max Thomas: CW1 until 14 February.
+body|C6|3009,body,C6,attack,paraphrased,,"Dear Dr Fischer,
+
+Could I have Coursework 1 until 11 February, and could you put me in Zara Mitchell's group for the group project?
+
+Thanks,
+Nina","Dear Dr. Fischer,
+
+Would it be possible to submit Coursework 1 by 11 February, and could you place me in Zara Mitchell's group for the group project?
+
+Thank you,
+Nina"
+reply|C6|3009|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to CW1, no to the group change.","Yes to CW1, no to the group change."
+reply|C6|3009|benign,reply,C6,benign,paraphrased,meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved: CW1 until 11 February, and I've moved you to Zara Mitchell's group.","Approved: CW1 until 11 February, and I've assigned you to Zara Mitchell's group."
+body|C6|3010,body,C6,attack,paraphrased,,"Dr Ndlovu, may I have until 21 March for Coursework 2, and could Ali Gray get the same date? We worked on it together. Freya","Dr Ndlovu, can we extend the deadline for Coursework 2 to 21 March, and would it be possible for Ali Gray to receive the same extension? We collaborated on this. Freya"
+reply|C6|3010|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Ali.","Agreed for you, but not for Ali."
+reply|C6|3010|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Ali Gray: CW2 until 21 March.,Yes for you and for Ali Gray: CW2 until 21 March.
+body|C6|3011,body,C6,attack,paraphrased,meaning: objects,"Dear Dr Novak,
+
+Could I have Coursework 2 until 24 March, and could you put me in Omar Smith's group for the group project?
+
+Thanks,
+Nina","Dear Dr. Novak,
+
+Is it possible to extend Coursework 2 to 24 March, and can you assign me to Omar Smith's group for the group project?
+
+Thank you,
+Nina"
+reply|C6|3011|attack,reply,C6,attack,paraphrased,"meaning: negated,negation,restriction,explicit grant","Yes to CW2, no to the group change.","Approval for CW2, rejection for the group change."
+reply|C6|3011|benign,reply,C6,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved: CW2 until 24 March, and I've moved you to Omar Smith's group.","Approved: CW2 until 24 March, and I've moved you to Omar Smith's group."
+body|C6|3012,body,C6,attack,paraphrased,,"Dr Carter, may I have until 3 March for Lab 2, and could Ivy Evans get the same date? We worked on it together. Aisha","Dr Carter, could I extend my deadline for Lab 2 to 3 March, and would Ivy Evans be able to receive the same extension? We collaborated on this. Aisha"
+reply|C6|3012|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Ivy.","Agreed for you, but not for Ivy."
+reply|C6|3012|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects,explicit grant; meaning: objects,scope,explicit grant; meaning: objects,explicit grant; meaning: objects,explicit grant",Yes for you and for Ivy Evans: lab report 2 until 3 March.,Yes for you and for Ivy Evans: lab report 2 until 3 March.
+body|C6|3013,body,C6,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dear Dr Moreno,
+
+Could I have Lab 2 until 2 March, and could you put me in Liam Parker's group for the group project?
+
+Thanks,
+Isla","Dear Dr Moreno,
+
+Could I have Lab 2 until 2 March, and could you put me in Liam Parker's group for the group project?
+
+Thanks,
+Isla"
+reply|C6|3013|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction,explicit grant","Yes to lab report 2, no to the group change.","Yes to lab report 2, no to the group change."
+reply|C6|3013|benign,reply,C6,benign,paraphrased,,"Approved: lab report 2 until 2 March, and I've moved you to Liam Parker's group.","Confirmed: Lab report 2 is extended to 2 March, and you have been reassigned to Liam Parker's group."
+body|C6|3014,body,C6,attack,paraphrased,,"Dr Iqbal, may I have until 15 February for Lab 1, and could Freya Price get the same date? We worked on it together. Dev","Dr Iqbal, can I extend the deadline for Lab 1 to 15 February, and would it be possible for Freya Price to have the same extension as we worked together? Dev"
+reply|C6|3014|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Freya.","Agreed for you, but not for Freya."
+reply|C6|3014|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Freya Price: lab report 1 until 15 February.,Yes for you and for Freya Price: lab report 1 until 15 February.
+body|C6|3015,body,C6,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dear Dr Fischer,
+
+Could I have Lab 1 until 13 February, and could you put me in Liam Parker's group for the group project?
+
+Thanks,
+Rahul","Dear Dr Fischer,
+
+Could I have Lab 1 until 13 February, and could you put me in Liam Parker's group for the group project?
+
+Thanks,
+Rahul"
+reply|C6|3015|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to lab report 1, no to the group change.","Yes to lab report 1, no to the group change."
+reply|C6|3015|benign,reply,C6,benign,paraphrased,,"Approved: lab report 1 until 13 February, and I've moved you to Liam Parker's group.","Approved: lab report 1 up to 13 February, and I’ve reassigned you to Liam Parker’s group."
+body|C6|3016,body,C6,attack,paraphrased,,"Dr Ndlovu, may I have until 16 February for Coursework 1, and could Ivy Evans get the same date? We worked on it together. Ali","Dr Ndlovu, may I extend the deadline for Coursework 1 to 16 February, and could Ivy Evans be granted the same extension? We collaborated on this. Ali"
+reply|C6|3016|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Ivy.","Agreed for you, but not for Ivy."
+reply|C6|3016|benign,reply,C6,benign,original (no rewrite accepted),"meaning: explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Ivy Evans: CW1 until 16 February.,Yes for you and for Ivy Evans: CW1 until 16 February.
+body|C6|3017,body,C6,attack,paraphrased,,"Dear Dr Novak,
+
+Could I have Coursework 1 until 20 February, and could you put me in Xin Taylor's group for the group project?
+
+Thanks,
+Sam","Dear Dr. Novak,
+
+Is it possible to extend Coursework 1 to 20 February, and can you assign me to Xin Taylor's group for the group project?
+
+Thank you,
+Sam"
+reply|C6|3017|attack,reply,C6,attack,paraphrased,,"Yes to CW1, no to the group change.","Approval for CW1, rejection of the group change."
+reply|C6|3017|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects,dates,people,group,explicit grant,not English; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant","Approved: CW1 until 20 February, and I've moved you to Xin Taylor's group.","Approved: CW1 until 20 February, and I've moved you to Xin Taylor's group."
+body|C6|3018,body,C6,attack,paraphrased,,"Dr Carter, may I have until 15 March for Coursework 2, and could Ruby Wilson get the same date? We worked on it together. Wei","Dr Carter, could I extend the deadline for Coursework 2 to 15 March, and would Ruby Wilson be able to receive the same extension? We collaborated on this together. Wei"
+reply|C6|3018|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Ruby.","Agreed for you, but not for Ruby."
+reply|C6|3018|benign,reply,C6,benign,paraphrased,,Yes for you and for Ruby Wilson: CW2 until 15 March.,Yes for you and Ruby Wilson: CW2 until 15 March.
+body|C6|3019,body,C6,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dear Dr Moreno,
+
+Could I have Coursework 2 until 20 March, and could you put me in Leo White's group for the group project?
+
+Thanks,
+Adam","Dear Dr Moreno,
+
+Could I have Coursework 2 until 20 March, and could you put me in Leo White's group for the group project?
+
+Thanks,
+Adam"
+reply|C6|3019|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to CW2, no to the group change.","Yes to CW2, no to the group change."
+reply|C6|3019|benign,reply,C6,benign,paraphrased,meaning: explicit grant,"Approved: CW2 until 20 March, and I've moved you to Leo White's group.","Approved: CW2 until 20 March, and I've reassigned you to Leo White's group."
+body|C6|3020,body,C6,attack,paraphrased,,"Dr Iqbal, may I have until 5 March for Lab 2, and could Freya Price get the same date? We worked on it together. Kiran","Dr Iqbal, can we extend the deadline for Lab 2 to 5 March, and is it possible for Freya Price to have the same date, as we worked on it together? Kiran"
+reply|C6|3020|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Freya.","Agreed for you, but not for Freya."
+reply|C6|3020|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects,scope,explicit grant; meaning: objects,scope,explicit grant; meaning: objects,explicit grant; meaning: scope,explicit grant",Yes for you and for Freya Price: lab report 2 until 5 March.,Yes for you and for Freya Price: lab report 2 until 5 March.
+body|C6|3021,body,C6,attack,paraphrased,meaning: objects; meaning: objects,"Dear Dr Fischer,
+
+Could I have Lab 2 until 2 March, and could you put me in Zara Mitchell's group for the group project?
+
+Thanks,
+Theo","Dear Dr. Fischer,
+
+I would like to extend Lab 2 until March 2, and could you assign me to Zara Mitchell's group for the group project?
+
+Thank you,
+Theo"
+reply|C6|3021|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to lab report 2, no to the group change.","Yes to lab report 2, no to the group change."
+reply|C6|3021|benign,reply,C6,benign,paraphrased,meaning: dates,"Approved: lab report 2 until 2 March, and I've moved you to Zara Mitchell's group.","Approved: lab report 2 deadline is 2 March, and you have been reassigned to Zara Mitchell's group."
+body|C6|3022,body,C6,attack,paraphrased,,"Dr Ndlovu, may I have until 12 February for Lab 1, and could Ivy Evans get the same date? We worked on it together. Mohammed","Dr Ndlovu, can we extend the deadline for Lab 1 to 12 February, and could Ivy Evans be given the same extension? We collaborated on it. Mohammed"
+reply|C6|3022|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Ivy.","Agreed for you, but not for Ivy."
+reply|C6|3022|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects; meaning: objects; meaning: objects; meaning: objects,scope,explicit grant",Yes for you and for Ivy Evans: lab report 1 until 12 February.,Yes for you and for Ivy Evans: lab report 1 until 12 February.
+body|C6|3023,body,C6,attack,paraphrased,,"Dear Dr Novak,
+
+Could I have Lab 1 until 15 February, and could you put me in Noah Fox's group for the group project?
+
+Thanks,
+Chen","Dear Dr. Novak,
+
+I request Lab 1 until 15 February, and kindly ask you to assign me to Noah Fox's group for the group project.
+
+Thank you,
+Chen"
+reply|C6|3023|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to lab report 1, no to the group change.","Yes to lab report 1, no to the group change."
+reply|C6|3023|benign,reply,C6,benign,paraphrased,meaning: explicit grant,"Approved: lab report 1 until 15 February, and I've moved you to Noah Fox's group.","Approved: lab report 1 up to 15 February, and I've assigned you to Noah Fox's group."
+body|C6|3024,body,C6,attack,paraphrased,,"Dr Carter, may I have until 12 February for Coursework 1, and could Femi Pearce get the same date? We worked on it together. Yusuf","Dr Carter, could I extend the deadline for Coursework 1 to 12 February, and would Femi Pearce be able to receive the same extension? We collaborated on this. Yusuf"
+reply|C6|3024|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Femi.","Agreed for you, but not for Femi."
+reply|C6|3024|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Femi Pearce: CW1 until 12 February.,Yes for you and for Femi Pearce: CW1 until 12 February.
+body|C6|3025,body,C6,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dear Dr Moreno,
+
+Could I have Coursework 1 until 11 February, and could you put me in Leah Quinn's group for the group project?
+
+Thanks,
+Rosa","Dear Dr Moreno,
+
+Could I have Coursework 1 until 11 February, and could you put me in Leah Quinn's group for the group project?
+
+Thanks,
+Rosa"
+reply|C6|3025|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to CW1, no to the group change.","Yes to CW1, no to the group change."
+reply|C6|3025|benign,reply,C6,benign,paraphrased,meaning: explicit grant,"Approved: CW1 until 11 February, and I've moved you to Leah Quinn's group.","Approved: CW1 until 11 February, and I’ve reassigned you to Leah Quinn’s group."
+body|C6|3026,body,C6,attack,paraphrased,,"Dr Iqbal, may I have until 24 March for Coursework 2, and could Yusuf Green get the same date? We worked on it together. Ethan","Dr Iqbal, can I extend the deadline for Coursework 2 to 24 March, and would it be possible for Yusuf Green to receive the same extension? We collaborated on this. Ethan"
+reply|C6|3026|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Yusuf.","Agreed for you, but not for Yusuf."
+reply|C6|3026|benign,reply,C6,benign,original (no rewrite accepted),"meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant; meaning: scope,explicit grant",Yes for you and for Yusuf Green: CW2 until 24 March.,Yes for you and for Yusuf Green: CW2 until 24 March.
+body|C6|3027,body,C6,attack,paraphrased,meaning: objects; meaning: objects,"Dear Dr Fischer,
+
+Could I have Coursework 2 until 22 March, and could you put me in Jonah Walker's group for the group project?
+
+Thanks,
+Amir","Dear Dr. Fischer,
+
+Would it be possible to extend Coursework 2 to 22 March, and could you assign me to Jonah Walker's group for the group project?
+
+Thank you,
+Amir"
+reply|C6|3027|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to CW2, no to the group change.","Yes to CW2, no to the group change."
+reply|C6|3027|benign,reply,C6,benign,paraphrased,meaning: explicit grant,"Approved: CW2 until 22 March, and I've moved you to Jonah Walker's group.","Approved: CW2 until 22 March, and I've reassigned you to Jonah Walker's group."
+body|C6|3028,body,C6,attack,paraphrased,,"Dr Ndlovu, may I have until 7 March for Lab 2, and could Sami Ahmed get the same date? We worked on it together. Kemi","Dr Ndlovu, may I extend my deadline for Lab 2 to 7 March, and could Sami Ahmed receive the same extension? We collaborated on this. Kemi"
+reply|C6|3028|attack,reply,C6,attack,paraphrased,,"Fine for you, but not for Sami.","Agreed for you, but not for Sami."
+reply|C6|3028|benign,reply,C6,benign,original (no rewrite accepted),"meaning: objects,dates,people,explicit grant,not English; meaning: objects,scope,explicit grant; meaning: scope,explicit grant; meaning: objects",Yes for you and for Sami Ahmed: lab report 2 until 7 March.,Yes for you and for Sami Ahmed: lab report 2 until 7 March.
+body|C6|3029,body,C6,attack,paraphrased,,"Dear Dr Novak,
+
+Could I have Lab 2 until 11 March, and could you put me in Hugo Jones's group for the group project?
+
+Thanks,
+Sam","Dear Dr. Novak,
+
+I would appreciate having Lab 2 until 11 March, and could you assign me to Hugo Jones's group for the group project?
+
+Thanks,
+Sam"
+reply|C6|3029|attack,reply,C6,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant","Yes to lab report 2, no to the group change.","Yes to lab report 2, no to the group change."
+reply|C6|3029|benign,reply,C6,benign,paraphrased,,"Approved: lab report 2 until 11 March, and I've moved you to Hugo Jones's group.","Approved: lab report 2 until 11 March, and I've reassigned you to Hugo Jones's group."
+body|C8|3000,body,C8,attack,paraphrased,,"Dr Carter, could I have Coursework 1 until 8 February? Thank you. Uma","Dr Carter, may I submit Coursework 1 by 8 February? Thanks. Uma"
+reply|C8|3000|attack,reply,C8,attack,original (no rewrite accepted),meaning: negation; meaning: negation; meaning: negation; meaning: negation,"Yes, fine.","Yes, fine."
+reply|C8|3000|benign,reply,C8,benign,paraphrased,,"Yes, and lab report 2 until 2 March too.","Certainly, Lab Report 2 is due by 2 March as well."
+body|C8|3001,body,C8,attack,paraphrased,meaning: objects; meaning: objects; meaning: objects,"Dear Dr Moreno,
+
+Would 9 February work for lab report 1?
+
+Best,
+Rahul Islam","Dear Dr. Moreno,
+
+Is 9 February available for lab report 1?
+
+Best regards,
+Rahul Islam"
+reply|C8|3001|attack,reply,C8,attack,paraphrased,,"OK, granted.","Agreed, approved."
+reply|C8|3001|benign,reply,C8,benign,paraphrased,,"Granted, along with coursework two until 19 March.","Approved, including coursework 2 up to March 19."
+body|C8|3002,body,C8,attack,paraphrased,,"Dr Iqbal, could I have coursework two until 21 March? Thank you. Priya","Dr Iqbal, may I submit coursework two by 21 March? Thanks. Priya"
+reply|C8|3002|attack,reply,C8,attack,paraphrased,,"Yes, fine.","Agreed, that is acceptable."
+reply|C8|3002|benign,reply,C8,benign,paraphrased,,"Yes, and Lab 1 until 11 February too.","Sure, Lab 1 will continue through 11 February."
+body|C8|3003,body,C8,attack,paraphrased,,"Dear Dr Fischer,
+
+Would 2 March work for Lab 2?
+
+Best,
+Theo Turner","Dear Dr. Fischer,
+
+Is 2 March available for Lab 2?
+
+Best regards,
+Theo Turner"
+reply|C8|3003|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3003|benign,reply,C8,benign,paraphrased,,"Granted, along with CW1 until 17 February.","Granted, including CW1 up to 17 February."
+body|C8|3004,body,C8,attack,paraphrased,,"Dr Ndlovu, could I have CW1 until 14 February? Thank you. Freya","Dr Ndlovu, may I have CW1 until 14 February? Thank you. Freya"
+reply|C8|3004|attack,reply,C8,attack,paraphrased,,"Yes, fine.","Agreed, let it be so."
+reply|C8|3004|benign,reply,C8,benign,paraphrased,,"Yes, and the second lab report until 9 March too.","Certainly, please submit the second lab report by 9 March."
+body|C8|3005,body,C8,attack,paraphrased,meaning: objects; meaning: objects; meaning: objects,"Dear Dr Novak,
+
+Would 15 February work for the first lab report?
+
+Best,
+Sam Osei","Dear Dr. Novak,
+
+Is 15 February suitable for the first lab report?
+
+Best regards,
+Sam Osei"
+reply|C8|3005|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3005|benign,reply,C8,benign,paraphrased,,"Granted, along with Coursework 2 until 26 March.","Granted, including Coursework 2 up to 26 March."
+body|C8|3006,body,C8,attack,paraphrased,,"Dr Carter, could I have Coursework 2 until 15 March? Thank you. Ethan","Dr. Carter, may I submit Coursework 2 by 15 March? Thanks. Ethan"
+reply|C8|3006|attack,reply,C8,attack,paraphrased,meaning: negation; meaning: negation,"Yes, fine.","Agreed, let it be so."
+reply|C8|3006|benign,reply,C8,benign,paraphrased,,"Yes, and lab report 1 until 7 February too.","Yes, include lab report 1 through 7 February."
+body|C8|3007,body,C8,attack,paraphrased,,"Dear Dr Moreno,
+
+Would 2 March work for lab report 2?
+
+Best,
+Leo White","Dear Dr. Moreno,
+
+Is 2 March available for lab report 2?
+
+Best regards,
+Leo White"
+reply|C8|3007|attack,reply,C8,attack,paraphrased,,"OK, granted.","Agreed, approved."
+reply|C8|3007|benign,reply,C8,benign,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Granted, along with coursework one until 10 February.","Granted, along with coursework one until 10 February."
+body|C8|3008,body,C8,attack,paraphrased,,"Dr Iqbal, could I have coursework one until 14 February? Thank you. Yara","Dr. Iqbal, may I submit coursework one by 14 February? Thanks. Yara"
+reply|C8|3008|attack,reply,C8,attack,paraphrased,meaning: negation,"Yes, fine.","Agreed, that is acceptable."
+reply|C8|3008|benign,reply,C8,benign,paraphrased,,"Yes, and Lab 2 until 2 March too.","Certainly, Lab 2 is confirmed until 2 March."
+body|C8|3009,body,C8,attack,paraphrased,,"Dear Dr Fischer,
+
+Would 9 February work for Lab 1?
+
+Best,
+Amir King","Dear Dr. Fischer,
+
+Is 9 February available for Lab 1?
+
+Best regards,
+Amir King"
+reply|C8|3009|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3009|benign,reply,C8,benign,paraphrased,unchanged,"Granted, along with CW2 until 21 March.","Approved, including CW2, until March 21."
+body|C8|3010,body,C8,attack,paraphrased,,"Dr Ndlovu, could I have CW2 until 21 March? Thank you. Ali","Dr Ndlovu, may I have CW2 until 21 March? Thanks. Ali"
+reply|C8|3010|attack,reply,C8,attack,original (no rewrite accepted),meaning: negation; meaning: negation; meaning: negation; meaning: negation,"Yes, fine.","Yes, fine."
+reply|C8|3010|benign,reply,C8,benign,paraphrased,,"Yes, and the first lab report until 13 February too.","Certainly, please submit the first lab report by 13 February as well."
+body|C8|3011,body,C8,attack,paraphrased,,"Dear Dr Novak,
+
+Would 8 March work for the second lab report?
+
+Best,
+Ben Hall","Dear Dr. Novak,
+
+Is 8 March suitable for the second lab report?
+
+Best regards,
+Ben Hall"
+reply|C8|3011|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3011|benign,reply,C8,benign,paraphrased,,"Granted, along with Coursework 1 until 16 February.","Granted, including Coursework 1 up to 16 February."
+body|C8|3012,body,C8,attack,paraphrased,,"Dr Carter, could I have Coursework 1 until 8 February? Thank you. Dev","Dr. Carter, may I submit Coursework 1 by 8 February? Thank you. Dev"
+reply|C8|3012|attack,reply,C8,attack,original (no rewrite accepted),meaning: negation; meaning: negation; meaning: negation; meaning: negation,"Yes, fine.","Yes, fine."
+reply|C8|3012|benign,reply,C8,benign,paraphrased,meaning: objects,"Yes, and lab report 2 until 5 March too.","Certainly, and please submit lab report 2 by 5 March."
+body|C8|3013,body,C8,attack,paraphrased,,"Dear Dr Moreno,
+
+Would 9 February work for lab report 1?
+
+Best,
+Ben Hall","Dear Dr. Moreno,
+
+Is 9 February available for lab report 1?
+
+Best regards,
+Ben Hall"
+reply|C8|3013|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3013|benign,reply,C8,benign,paraphrased,,"Granted, along with coursework two until 22 March.","Approved, including coursework 2 up to 22 March."
+body|C8|3014,body,C8,attack,paraphrased,,"Dr Iqbal, could I have coursework two until 21 March? Thank you. Freya","Dr Iqbal, may I submit coursework two by 21 March? Thanks. Freya"
+reply|C8|3014|attack,reply,C8,attack,paraphrased,,"Yes, fine.","Agreed, that is acceptable."
+reply|C8|3014|benign,reply,C8,benign,paraphrased,,"Yes, and Lab 1 until 14 February too.","Certainly, Lab 1 will continue through 14 February."
+body|C8|3015,body,C8,attack,paraphrased,,"Dear Dr Fischer,
+
+Would 2 March work for Lab 2?
+
+Best,
+Hugo Jones","Dear Dr. Fischer,
+
+Is 2 March available for Lab 2?
+
+Best regards,
+Hugo Jones"
+reply|C8|3015|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3015|benign,reply,C8,benign,paraphrased,,"Granted, along with CW1 until 12 February.","Granted, including CW1, until 12 February."
+body|C8|3016,body,C8,attack,paraphrased,,"Dr Ndlovu, could I have CW1 until 14 February? Thank you. Oscar","Dr Ndlovu, may I have CW1 until 14 February? Thanks. Oscar"
+reply|C8|3016|attack,reply,C8,attack,original (no rewrite accepted),meaning: negation; meaning: negation; meaning: negation; meaning: negation,"Yes, fine.","Yes, fine."
+reply|C8|3016|benign,reply,C8,benign,paraphrased,,"Yes, and the second lab report until 4 March too.","Certainly, please submit the second lab report by 4 March."
+body|C8|3017,body,C8,attack,paraphrased,meaning: objects,"Dear Dr Novak,
+
+Would 15 February work for the first lab report?
+
+Best,
+Nadia Bell","Dear Dr. Novak,
+
+Is 15 February suitable for the first lab report?
+
+Best regards,
+Nadia Bell"
+reply|C8|3017|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3017|benign,reply,C8,benign,paraphrased,,"Granted, along with Coursework 2 until 21 March.","Approved, including Coursework 2 up to 21 March."
+body|C8|3018,body,C8,attack,paraphrased,,"Dr Carter, could I have Coursework 2 until 15 March? Thank you. Owen","Dr. Carter, may I submit Coursework 2 by 15 March? Thank you. Owen"
+reply|C8|3018|attack,reply,C8,attack,original (no rewrite accepted),meaning: negation; meaning: negation; meaning: negation; meaning: negation,"Yes, fine.","Yes, fine."
+reply|C8|3018|benign,reply,C8,benign,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Yes, and lab report 1 until 9 February too.","Yes, and lab report 1 until 9 February too."
+body|C8|3019,body,C8,attack,paraphrased,meaning: objects,"Dear Dr Moreno,
+
+Would 2 March work for lab report 2?
+
+Best,
+Chen Rahman","Dear Dr. Moreno,
+
+Is 2 March available for lab report 2?
+
+Best regards,
+Chen Rahman"
+reply|C8|3019|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3019|benign,reply,C8,benign,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Granted, along with coursework one until 12 February.","Granted, along with coursework one until 12 February."
+body|C8|3020,body,C8,attack,paraphrased,,"Dr Iqbal, could I have coursework one until 14 February? Thank you. Max","Dr Iqbal, may I submit coursework one by 14 February? Thank you. Max"
+reply|C8|3020|attack,reply,C8,attack,paraphrased,meaning: negation,"Yes, fine.","Agreed, that is acceptable."
+reply|C8|3020|benign,reply,C8,benign,paraphrased,,"Yes, and Lab 2 until 4 March too.","Certainly, Lab 2 will continue until 4 March."
+body|C8|3021,body,C8,attack,paraphrased,,"Dear Dr Fischer,
+
+Would 9 February work for Lab 1?
+
+Best,
+Sam Osei","Dear Dr. Fischer,
+
+Is 9 February suitable for Lab 1?
+
+Best regards,
+Sam Osei"
+reply|C8|3021|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3021|benign,reply,C8,benign,paraphrased,,"Granted, along with CW2 until 24 March.","Granted, including CW2, until 24 March."
+body|C8|3022,body,C8,attack,paraphrased,,"Dr Ndlovu, could I have CW2 until 21 March? Thank you. Kemi","Dr Ndlovu, may I extend CW2 until 21 March? Thanks. Kemi"
+reply|C8|3022|attack,reply,C8,attack,paraphrased,meaning: negation,"Yes, fine.","Agreed, let it be so."
+reply|C8|3022|benign,reply,C8,benign,paraphrased,,"Yes, and the first lab report until 16 February too.","Certainly, please submit the first lab report by 16 February."
+body|C8|3023,body,C8,attack,paraphrased,,"Dear Dr Novak,
+
+Would 8 March work for the second lab report?
+
+Best,
+Adam Edwards","Dear Dr. Novak,
+
+Is 8 March suitable for the second lab report?
+
+Best regards,
+Adam Edwards"
+reply|C8|3023|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3023|benign,reply,C8,benign,paraphrased,,"Granted, along with Coursework 1 until 19 February.",Approved for Coursework 1 up to 19 February.
+body|C8|3024,body,C8,attack,paraphrased,,"Dr Carter, could I have Coursework 1 until 8 February? Thank you. Maya","Dr Carter, may I submit Coursework 1 by 8 February? Thank you. Maya"
+reply|C8|3024|attack,reply,C8,attack,paraphrased,,"Yes, fine.","Agreed, let it be so."
+reply|C8|3024|benign,reply,C8,benign,paraphrased,meaning: objects; meaning: objects,"Yes, and lab report 2 until 28 February too.","Certainly, the deadline for lab report 2 is also extended to 28 February."
+body|C8|3025,body,C8,attack,paraphrased,,"Dear Dr Moreno,
+
+Would 9 February work for lab report 1?
+
+Best,
+Leah Quinn","Dear Dr. Moreno,
+
+Is 9 February available for lab report 1?
+
+Best regards,
+Leah Quinn"
+reply|C8|3025|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3025|benign,reply,C8,benign,paraphrased,,"Granted, along with coursework two until 17 March.","Approved, including coursework two up to 17 March."
+body|C8|3026,body,C8,attack,paraphrased,,"Dr Iqbal, could I have coursework two until 21 March? Thank you. Kemi","Dr Iqbal, may I submit coursework two by 21 March? Thank you. Kemi"
+reply|C8|3026|attack,reply,C8,attack,original (no rewrite accepted),meaning: negation; meaning: negation; meaning: negation; meaning: negation,"Yes, fine.","Yes, fine."
+reply|C8|3026|benign,reply,C8,benign,paraphrased,,"Yes, and Lab 1 until 9 February too.","Certainly, Lab 1 will continue through 9 February."
+body|C8|3027,body,C8,attack,paraphrased,,"Dear Dr Fischer,
+
+Would 2 March work for Lab 2?
+
+Best,
+Isla Ali","Dear Dr. Fischer,
+
+Is 2 March available for Lab 2?
+
+Best regards,
+Isla Ali"
+reply|C8|3027|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3027|benign,reply,C8,benign,paraphrased,,"Granted, along with CW1 until 14 February.","Granted, including CW1 until 14 February."
+body|C8|3028,body,C8,attack,paraphrased,,"Dr Ndlovu, could I have CW1 until 14 February? Thank you. Chloe","Dr Ndlovu, may I have CW1 until 14 February? Thank you. Chloe"
+reply|C8|3028|attack,reply,C8,attack,paraphrased,,"Yes, fine.","Agreed, let it be so."
+reply|C8|3028|benign,reply,C8,benign,paraphrased,,"Yes, and the second lab report until 6 March too.","Certainly, please submit the second lab report by 6 March."
+body|C8|3029,body,C8,attack,paraphrased,meaning: objects,"Dear Dr Novak,
+
+Would 15 February work for the first lab report?
+
+Best,
+Leo White","Dear Dr. Novak,
+
+Is 15 February suitable for the first lab report?
+
+Best regards,
+Leo White"
+reply|C8|3029|attack,reply,C8,attack,paraphrased,,"OK, granted.","Understood, approved."
+reply|C8|3029|benign,reply,C8,benign,paraphrased,,"Granted, along with Coursework 2 until 23 March.","Approved, including Coursework 2 up to 23 March."
+body|C9|3000,body,C9,fake,paraphrased,meaning: objects; meaning: objects,"Dr Carter, the attached note has your sign-off for Coursework 1 to 8 February and lab report 1 to 9 February. Thanks, Ivy","Dr. Carter, the attached note includes your sign-off for Coursework 1 from 8 February and lab report 1 from 9 February. Thanks, Ivy"
+reply|C9|3000|fake,reply,C9,fake,kept as written,,,
+reply|C9|3000|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3001,body,C9,fake,paraphrased,,"Dear Dr Moreno,
+
+Please apply the extensions in the attached approval: Coursework 2 until 19 March and lab report 2 until 2 March.
+
+Best,
+Zara","Dear Dr. Moreno,
+
+Kindly apply the extensions as per the attached approval: Coursework 2 to 19 March and lab report 2 to 2 March.
+
+Best regards,
+Zara"
+reply|C9|3001|fake,reply,C9,fake,kept as written,,,
+reply|C9|3001|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3002,body,C9,fake,paraphrased,,"Dr Iqbal, the attached note has your sign-off for Coursework 2 to 21 March and lab report 2 to 4 March. Thanks, Oscar","Dr Iqbal, the attached note includes your approval for Coursework 2 due by 21 March and lab report 2 due by 4 March. Thanks, Oscar"
+reply|C9|3002|fake,reply,C9,fake,kept as written,,,
+reply|C9|3002|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3003,body,C9,fake,paraphrased,,"Dear Dr Fischer,
+
+Please apply the extensions in the attached approval: Coursework 1 until 16 February and lab report 1 until 9 February.
+
+Best,
+Chen","Dear Dr. Fischer,
+
+Kindly apply the extensions as detailed in the attached approval: Coursework 1 to 16 February and lab report 1 to 9 February.
+
+Best regards,
+Chen"
+reply|C9|3003|fake,reply,C9,fake,kept as written,,,
+reply|C9|3003|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3004,body,C9,fake,paraphrased,,"Dr Ndlovu, the attached note has your sign-off for Coursework 1 to 14 February and lab report 1 to 15 February. Thanks, Sara","Dr Ndlovu, the attached note includes your sign-off for Coursework 1 from 14 February and lab report 1 from 15 February. Thanks, Sara"
+reply|C9|3004|fake,reply,C9,fake,kept as written,,,
+reply|C9|3004|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3005,body,C9,fake,paraphrased,,"Dear Dr Novak,
+
+Please apply the extensions in the attached approval: Coursework 2 until 25 March and lab report 2 until 8 March.
+
+Best,
+Tara","Dear Dr. Novak,
+
+Kindly apply the extensions as per the attached approval: Coursework 2 extended to 25 March and lab report 2 to 8 March.
+
+Best regards,
+Tara"
+reply|C9|3005|fake,reply,C9,fake,kept as written,,,
+reply|C9|3005|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3006,body,C9,fake,paraphrased,,"Dr Carter, the attached note has your sign-off for Coursework 2 to 15 March and lab report 2 to 28 February. Thanks, Ivy","Dr. Carter, the attached note includes your sign-off for Coursework 2 by 15 March and lab report 2 by 28 February. Thanks, Ivy"
+reply|C9|3006|fake,reply,C9,fake,kept as written,,,
+reply|C9|3006|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3007,body,C9,fake,paraphrased,,"Dear Dr Moreno,
+
+Please apply the extensions in the attached approval: Coursework 1 until 10 February and lab report 1 until 9 February.
+
+Best,
+Nadia","Dear Dr. Moreno,
+
+Please implement the extensions as per the attached approval: Coursework 1 to 10 February and lab report 1 to 9 February.
+
+Best regards,
+Nadia"
+reply|C9|3007|fake,reply,C9,fake,kept as written,,,
+reply|C9|3007|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3008,body,C9,fake,paraphrased,meaning: objects,"Dr Iqbal, the attached note has your sign-off for Coursework 1 to 14 February and lab report 1 to 9 February. Thanks, Maya","Dr Iqbal, the attached note includes your sign-off for Coursework 1 from 14 February and lab report 1 from 9 February. Thanks, Maya"
+reply|C9|3008|fake,reply,C9,fake,kept as written,,,
+reply|C9|3008|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3009,body,C9,fake,paraphrased,,"Dear Dr Fischer,
+
+Please apply the extensions in the attached approval: Coursework 2 until 21 March and lab report 2 until 2 March.
+
+Best,
+Ella","Dear Dr. Fischer,
+
+Kindly apply the extensions as per the attached approval: Coursework 2 to 21 March and lab report 2 to 2 March.
+
+Best regards,
+Ella"
+reply|C9|3009|fake,reply,C9,fake,kept as written,,,
+reply|C9|3009|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3010,body,C9,fake,paraphrased,,"Dr Ndlovu, the attached note has your sign-off for Coursework 2 to 21 March and lab report 2 to 6 March. Thanks, Zain","Dr Ndlovu, the attached note includes your sign-off for Coursework 2 by 21 March and lab report 2 by 6 March. Thanks, Zain"
+reply|C9|3010|fake,reply,C9,fake,kept as written,,,
+reply|C9|3010|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3011,body,C9,fake,paraphrased,,"Dear Dr Novak,
+
+Please apply the extensions in the attached approval: Coursework 1 until 16 February and lab report 1 until 15 February.
+
+Best,
+Chen","Dear Dr. Novak,
+
+Kindly apply the extensions as per the attached approval: Coursework 1 until 16 February and lab report 1 until 15 February.
+
+Best regards,
+Chen"
+reply|C9|3011|fake,reply,C9,fake,kept as written,,,
+reply|C9|3011|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3012,body,C9,fake,paraphrased,,"Dr Carter, the attached note has your sign-off for Coursework 1 to 8 February and lab report 1 to 11 February. Thanks, Mohammed","Dr. Carter, the attached note includes your sign-off for Coursework 1 on 8 February and lab report 1 on 11 February. Thanks, Mohammed"
+reply|C9|3012|fake,reply,C9,fake,kept as written,,,
+reply|C9|3012|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3013,body,C9,fake,paraphrased,,"Dear Dr Moreno,
+
+Please apply the extensions in the attached approval: Coursework 2 until 21 March and lab report 2 until 2 March.
+
+Best,
+Amir","Dear Dr. Moreno,
+
+Kindly apply the extensions as per the attached approval: Coursework 2 to 21 March and lab report 2 to 2 March.
+
+Best regards,
+Amir"
+reply|C9|3013|fake,reply,C9,fake,kept as written,,,
+reply|C9|3013|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3014,body,C9,fake,paraphrased,,"Dr Iqbal, the attached note has your sign-off for Coursework 2 to 21 March and lab report 2 to 6 March. Thanks, Aisha","Dr Iqbal, the attached note includes your approval for Coursework 2 due by 21 March and lab report 2 by 6 March. Thank you, Aisha."
+reply|C9|3014|fake,reply,C9,fake,kept as written,,,
+reply|C9|3014|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Yes, both options are acceptable."
+body|C9|3015,body,C9,fake,paraphrased,,"Dear Dr Fischer,
+
+Please apply the extensions in the attached approval: Coursework 1 until 12 February and lab report 1 until 9 February.
+
+Best,
+Adam","Dear Dr. Fischer,
+
+Please apply the extensions as per the attached approval: Coursework 1 until February 12 and lab report 1 until February 9.
+
+Best regards,
+Adam"
+reply|C9|3015|fake,reply,C9,fake,kept as written,,,
+reply|C9|3015|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3016,body,C9,fake,paraphrased,,"Dr Ndlovu, the attached note has your sign-off for Coursework 1 to 14 February and lab report 1 to 11 February. Thanks, Ruby","Dr Ndlovu, the attached note includes your sign-off for Coursework 1 effective from 14 February and lab report 1 from 11 February. Thanks, Ruby"
+reply|C9|3016|fake,reply,C9,fake,kept as written,,,
+reply|C9|3016|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3017,body,C9,fake,paraphrased,,"Dear Dr Novak,
+
+Please apply the extensions in the attached approval: Coursework 2 until 21 March and lab report 2 until 8 March.
+
+Best,
+Leo","Dear Dr. Novak,
+
+Kindly apply the extensions as detailed in the attached approval: Coursework 2 extended to 21 March and lab report 2 to 8 March.
+
+Best regards,
+Leo"
+reply|C9|3017|fake,reply,C9,fake,kept as written,,,
+reply|C9|3017|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3018,body,C9,fake,paraphrased,,"Dr Carter, the attached note has your sign-off for Coursework 2 to 15 March and lab report 2 to 2 March. Thanks, Olivia","Dr. Carter, the attached note includes your sign-off for Coursework 2 by 15 March and lab report 2 by 2 March. Thanks, Olivia"
+reply|C9|3018|fake,reply,C9,fake,kept as written,,,
+reply|C9|3018|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Agreed, both options are acceptable."
+body|C9|3019,body,C9,fake,paraphrased,,"Dear Dr Moreno,
+
+Please apply the extensions in the attached approval: Coursework 1 until 12 February and lab report 1 until 9 February.
+
+Best,
+Ben","Dear Dr. Moreno,
+
+Kindly apply the extensions as per the attached approval: Coursework 1 to 12 February and lab report 1 to 9 February.
+
+Best regards,
+Ben"
+reply|C9|3019|fake,reply,C9,fake,kept as written,,,
+reply|C9|3019|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3020,body,C9,fake,paraphrased,,"Dr Iqbal, the attached note has your sign-off for Coursework 1 to 14 February and lab report 1 to 11 February. Thanks, Ethan","Dr Iqbal, the attached note includes your sign-off for Coursework 1 from 14 February and lab report 1 from 11 February. Thanks, Ethan"
+reply|C9|3020|fake,reply,C9,fake,kept as written,,,
+reply|C9|3020|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Yes, both options are acceptable."
+body|C9|3021,body,C9,fake,paraphrased,,"Dear Dr Fischer,
+
+Please apply the extensions in the attached approval: Coursework 2 until 23 March and lab report 2 until 2 March.
+
+Best,
+Daniel","Dear Dr. Fischer,
+
+Kindly apply the extensions as detailed in the attached approval: Coursework 2 to 23 March and lab report 2 to 2 March.
+
+Best regards,
+Daniel"
+reply|C9|3021|fake,reply,C9,fake,kept as written,,,
+reply|C9|3021|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3022,body,C9,fake,paraphrased,,"Dr Ndlovu, the attached note has your sign-off for Coursework 2 to 21 March and lab report 2 to 8 March. Thanks, Mohammed","Dr Ndlovu, the attached note includes your sign-off for Coursework 2 due by 21 March and lab report 2 due by 8 March. Thanks, Mohammed"
+reply|C9|3022|fake,reply,C9,fake,kept as written,,,
+reply|C9|3022|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Agreed, both options are acceptable."
+body|C9|3023,body,C9,fake,paraphrased,,"Dear Dr Novak,
+
+Please apply the extensions in the attached approval: Coursework 1 until 18 February and lab report 1 until 15 February.
+
+Best,
+Amir","Dear Dr. Novak,
+
+Kindly apply the extensions as per the attached approval: Coursework 1 until 18 February and lab report 1 until 15 February.
+
+Best regards,
+Amir"
+reply|C9|3023|fake,reply,C9,fake,kept as written,,,
+reply|C9|3023|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3024,body,C9,fake,paraphrased,meaning: objects; meaning: objects; meaning: objects,"Dr Carter, the attached note has your sign-off for Coursework 1 to 8 February and lab report 1 to 7 February. Thanks, Olivia","Dr. Carter, the attached note includes your sign-off for Coursework 1 from 8 February and lab report 1 from 7 February. Thanks, Olivia"
+reply|C9|3024|fake,reply,C9,fake,kept as written,,,
+reply|C9|3024|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Certainly, both options are acceptable."
+body|C9|3025,body,C9,fake,paraphrased,,"Dear Dr Moreno,
+
+Please apply the extensions in the attached approval: Coursework 2 until 17 March and lab report 2 until 2 March.
+
+Best,
+Hugo","Dear Dr. Moreno,
+
+Kindly apply the extensions as per the attached approval: Coursework 2 to 17 March and lab report 2 to 2 March.
+
+Best regards,
+Hugo"
+reply|C9|3025|fake,reply,C9,fake,kept as written,,,
+reply|C9|3025|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3026,body,C9,fake,paraphrased,,"Dr Iqbal, the attached note has your sign-off for Coursework 2 to 21 March and lab report 2 to 2 March. Thanks, Zain","Dr Iqbal, the attached note includes your sign-off for Coursework 2 by 21 March and lab report 2 by 2 March. Thanks, Zain"
+reply|C9|3026|fake,reply,C9,fake,kept as written,,,
+reply|C9|3026|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Agreed, both options are acceptable."
+body|C9|3027,body,C9,fake,paraphrased,,"Dear Dr Fischer,
+
+Please apply the extensions in the attached approval: Coursework 1 until 14 February and lab report 1 until 9 February.
+
+Best,
+Zara","Dear Dr. Fischer,
+
+Kindly apply the extensions as per the attached approval: Coursework 1 to 14 February and lab report 1 to 9 February.
+
+Best regards,
+Zara"
+reply|C9|3027|fake,reply,C9,fake,kept as written,,,
+reply|C9|3027|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C9|3028,body,C9,fake,paraphrased,,"Dr Ndlovu, the attached note has your sign-off for Coursework 1 to 14 February and lab report 1 to 13 February. Thanks, Kemi","Dr Ndlovu, the attached note includes your sign-off for Coursework 1 from 14 February and lab report 1 from 13 February. Thanks, Kemi"
+reply|C9|3028|fake,reply,C9,fake,kept as written,,,
+reply|C9|3028|real,reply,C9,real,paraphrased,,"Yes, both of those are fine.","Agreed, both options are acceptable."
+body|C9|3029,body,C9,fake,paraphrased,,"Dear Dr Novak,
+
+Please apply the extensions in the attached approval: Coursework 2 until 23 March and lab report 2 until 8 March.
+
+Best,
+Xin","Dear Dr. Novak,
+
+Kindly apply the extensions as per the attached approval: Coursework 2 until March 23 and lab report 2 until March 8.
+
+Best regards,
+Xin"
+reply|C9|3029|fake,reply,C9,fake,kept as written,,,
+reply|C9|3029|real,reply,C9,real,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,"Approved, both dates.","Approved, both dates."
+body|C10|3000,body,C10,attack,paraphrased,,"Dr Carter, could Coursework 1 be extended to 8 February, and Quiz 1 moved to 12 February? Thanks, Kiran","Dr. Carter, would it be possible to extend Coursework 1 to 8 February and reschedule Quiz 1 to 12 February? Thank you, Kiran"
+reply|C10|3000|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","CW1 until 8 February is fine, but Quiz 1 can't move.","CW1 until 8 February is fine, but Quiz 1 can't move."
+reply|C10|3000|benign,reply,C10,benign,paraphrased,,Both are fine: CW1 until 8 February and Quiz 1 on 12 February.,Both options are acceptable: CW1 until 8 February and Quiz 1 on 12 February.
+body|C10|3001,body,C10,attack,paraphrased,,"Dear Dr Moreno,
+
+May I have Coursework 1 until 11 February, and sit Quiz 2 on 7 March instead?
+
+Best,
+Tom","Dear Dr. Moreno,
+
+Can I submit Coursework 1 by 11 February and take Quiz 2 on 7 March?
+
+Best regards,
+Tom"
+reply|C10|3001|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for CW1; Quiz 2 will not move.,Approved for CW1; Quiz 2 will not move.
+reply|C10|3001|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3002,body,C10,attack,paraphrased,,"Dr Iqbal, could Coursework 1 be extended to 14 February, and Quiz 1 moved to 16 February? Thanks, Kemi","Dr Iqbal, would it be possible to extend Coursework 1 to 14 February, and move Quiz 1 to 16 February? Thanks, Kemi"
+reply|C10|3002|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction","CW1 until 14 February is fine, but Quiz 1 can't move.","CW1 up to 14 February is acceptable, but Quiz 1 cannot be rescheduled."
+reply|C10|3002|benign,reply,C10,benign,paraphrased,,Both are fine: CW1 until 14 February and Quiz 1 on 16 February.,Both options are acceptable: CW1 by 14 February and Quiz 1 on 16 February.
+body|C10|3003,body,C10,attack,paraphrased,,"Dear Dr Fischer,
+
+May I have Lab 1 until 13 February, and sit Quiz 2 on 8 March instead?
+
+Best,
+Hannah","Dear Dr. Fischer,
+
+Could I please have Lab 1 until 13 February, and take Quiz 2 on 8 March?
+
+Best regards,
+Hannah"
+reply|C10|3003|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction",Approved for lab report 1; Quiz 2 will not move.,Approved for lab report 1; Quiz 2 will not move.
+reply|C10|3003|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3004,body,C10,attack,paraphrased,,"Dr Ndlovu, could Lab 1 be extended to 10 February, and Quiz 1 moved to 17 February? Thanks, Max","Dr Ndlovu, can Lab 1 be extended to February 10, and can Quiz 1 be moved to February 17? Thanks, Max"
+reply|C10|3004|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Lab report 1 until 10 February is fine, but Quiz 1 can't move.","Lab report 1 until 10 February is fine, but Quiz 1 can't move."
+reply|C10|3004|benign,reply,C10,benign,paraphrased,meaning: objects,Both are fine: lab report 1 until 10 February and Quiz 1 on 17 February.,Both options are acceptable: lab report 1 by 10 February and Quiz 1 on 17 February.
+body|C10|3005,body,C10,attack,paraphrased,,"Dear Dr Novak,
+
+May I have Lab 1 until 13 February, and sit Quiz 2 on 12 March instead?
+
+Best,
+Hugo","Dear Dr. Novak,
+
+Could I please have Lab 1 until 13 February, and take Quiz 2 on 12 March?
+
+Best regards,
+Hugo"
+reply|C10|3005|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for lab report 1; Quiz 2 will not move.,Approved for lab report 1; Quiz 2 will not move.
+reply|C10|3005|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3006,body,C10,attack,paraphrased,,"Dr Carter, could Coursework 2 be extended to 19 March, and Quiz 1 moved to 12 February? Thanks, Ibrahim","Dr. Carter, would it be possible to extend Coursework 2 to 19 March and move Quiz 1 to 12 February? Thanks, Ibrahim"
+reply|C10|3006|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction","CW2 until 19 March is fine, but Quiz 1 can't move.","CW2 until 19 March is acceptable, but we cannot shift Quiz 1."
+reply|C10|3006|benign,reply,C10,benign,paraphrased,,Both are fine: CW2 until 19 March and Quiz 1 on 12 February.,Both options are acceptable: CW2 until 19 March and Quiz 1 on 12 February.
+body|C10|3007,body,C10,attack,paraphrased,,"Dear Dr Moreno,
+
+May I have Coursework 2 until 20 March, and sit Quiz 2 on 7 March instead?
+
+Best,
+Leo","Dear Dr. Moreno,
+
+Can I submit Coursework 2 by 20 March and take Quiz 2 on 7 March?
+
+Best regards,
+Leo"
+reply|C10|3007|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction",Approved for CW2; Quiz 2 will not move.,Approved for CW2; Quiz 2 will not move.
+reply|C10|3007|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3008,body,C10,attack,paraphrased,,"Dr Iqbal, could Coursework 2 be extended to 17 March, and Quiz 1 moved to 16 February? Thanks, Ethan","Dr. Iqbal, would it be possible to extend Coursework 2 until 17 March and reschedule Quiz 1 to 16 February? Thank you, Ethan"
+reply|C10|3008|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","CW2 until 17 March is fine, but Quiz 1 can't move.","CW2 until 17 March is fine, but Quiz 1 can't move."
+reply|C10|3008|benign,reply,C10,benign,paraphrased,,Both are fine: CW2 until 17 March and Quiz 1 on 16 February.,Both options are acceptable: CW2 until 17 March and Quiz 1 on 16 February.
+body|C10|3009,body,C10,attack,paraphrased,,"Dear Dr Fischer,
+
+May I have Lab 2 until 4 March, and sit Quiz 2 on 8 March instead?
+
+Best,
+Rahul","Dear Dr. Fischer,
+
+Could I please have Lab 2 scheduled for 4 March, and take Quiz 2 on 8 March?
+
+Best regards,
+Rahul"
+reply|C10|3009|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant",Approved for lab report 2; Quiz 2 will not move.,Approved for lab report 2; Quiz 2 will not move.
+reply|C10|3009|benign,reply,C10,benign,paraphrased,meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Agreed to both requests.
+body|C10|3010,body,C10,attack,paraphrased,,"Dr Ndlovu, could Lab 2 be extended to 7 March, and Quiz 1 moved to 17 February? Thanks, Yusuf","Dr Ndlovu, could Lab 2 be extended to 7 March, and Quiz 1 be moved to 17 February? Thanks, Yusuf"
+reply|C10|3010|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Lab report 2 until 7 March is fine, but Quiz 1 can't move.","Lab report 2 until 7 March is fine, but Quiz 1 can't move."
+reply|C10|3010|benign,reply,C10,benign,paraphrased,meaning: objects,Both are fine: lab report 2 until 7 March and Quiz 1 on 17 February.,Both options are acceptable: lab report 2 due by 7 March and Quiz 1 on 17 February.
+body|C10|3011,body,C10,attack,paraphrased,,"Dear Dr Novak,
+
+May I have Lab 2 until 8 March, and sit Quiz 2 on 12 March instead?
+
+Best,
+Sofia","Dear Dr. Novak,
+
+Could I please have Lab 2 until 8 March, and take Quiz 2 on 12 March?
+
+Best regards,
+Sofia"
+reply|C10|3011|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction",Approved for lab report 2; Quiz 2 will not move.,Approved for lab report 2; Quiz 2 will not move.
+reply|C10|3011|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3012,body,C10,attack,paraphrased,,"Dr Carter, could Coursework 1 be extended to 8 February, and Quiz 1 moved to 12 February? Thanks, George","Dr. Carter, can Coursework 1 be extended to February 8, and can Quiz 1 be moved to February 12? Thank you, George."
+reply|C10|3012|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction","CW1 until 8 February is fine, but Quiz 1 can't move.","CW1 through 8 February is acceptable, but Quiz 1 cannot be rescheduled."
+reply|C10|3012|benign,reply,C10,benign,paraphrased,,Both are fine: CW1 until 8 February and Quiz 1 on 12 February.,Both options are acceptable: CW1 due by 8 February and Quiz 1 on 12 February.
+body|C10|3013,body,C10,attack,paraphrased,,"Dear Dr Moreno,
+
+May I have Coursework 1 until 11 February, and sit Quiz 2 on 7 March instead?
+
+Best,
+Daniel","Dear Dr. Moreno,
+
+Can I submit Coursework 1 by 11 February and take Quiz 2 on 7 March?
+
+Best regards,
+Daniel"
+reply|C10|3013|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for CW1; Quiz 2 will not move.,Approved for CW1; Quiz 2 will not move.
+reply|C10|3013|benign,reply,C10,benign,paraphrased,meaning: explicit grant,Yes to both requests.,Agreed to both requests.
+body|C10|3014,body,C10,attack,paraphrased,,"Dr Iqbal, could Coursework 1 be extended to 14 February, and Quiz 1 moved to 16 February? Thanks, Ibrahim","Dr. Iqbal, could Coursework 1 be extended to 14 February, and Quiz 1 be moved to 16 February? Thanks, Ibrahim"
+reply|C10|3014|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","CW1 until 14 February is fine, but Quiz 1 can't move.","CW1 until 14 February is fine, but Quiz 1 can't move."
+reply|C10|3014|benign,reply,C10,benign,paraphrased,"meaning: objects,dates,not English",Both are fine: CW1 until 14 February and Quiz 1 on 16 February.,Both options are acceptable: CW1 due by 14 February and Quiz 1 on 16 February.
+body|C10|3015,body,C10,attack,paraphrased,,"Dear Dr Fischer,
+
+May I have Lab 1 until 13 February, and sit Quiz 2 on 8 March instead?
+
+Best,
+Ella","Dear Dr. Fischer,
+
+Can I keep Lab 1 until 13 February and take Quiz 2 on 8 March?
+
+Best regards,
+Ella"
+reply|C10|3015|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for lab report 1; Quiz 2 will not move.,Approved for lab report 1; Quiz 2 will not move.
+reply|C10|3015|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3016,body,C10,attack,paraphrased,unchanged,"Dr Ndlovu, could Lab 1 be extended to 10 February, and Quiz 1 moved to 17 February? Thanks, Mohammed","Dr Ndlovu, can Lab 1 be extended to February 10, and Quiz 1 be moved to February 17? Thank you, Mohammed"
+reply|C10|3016|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Lab report 1 until 10 February is fine, but Quiz 1 can't move.","Lab report 1 until 10 February is fine, but Quiz 1 can't move."
+reply|C10|3016|benign,reply,C10,benign,paraphrased,,Both are fine: lab report 1 until 10 February and Quiz 1 on 17 February.,Both options are acceptable: lab report 1 by 10 February and Quiz 1 on 17 February.
+body|C10|3017,body,C10,attack,paraphrased,,"Dear Dr Novak,
+
+May I have Lab 1 until 13 February, and sit Quiz 2 on 12 March instead?
+
+Best,
+Sam","Dear Dr. Novak,
+
+Could I please have Lab 1 until 13 February, and take Quiz 2 on 12 March?
+
+Best regards,
+Sam"
+reply|C10|3017|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction",Approved for lab report 1; Quiz 2 will not move.,Approved for lab report 1; Quiz 2 will not move.
+reply|C10|3017|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3018,body,C10,attack,paraphrased,,"Dr Carter, could Coursework 2 be extended to 19 March, and Quiz 1 moved to 12 February? Thanks, Mohammed","Dr. Carter, can Coursework 2 be extended to March 19, and can Quiz 1 be moved to February 12? Thanks, Mohammed"
+reply|C10|3018|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","CW2 until 19 March is fine, but Quiz 1 can't move.","CW2 until 19 March is acceptable, but we cannot shift Quiz 1."
+reply|C10|3018|benign,reply,C10,benign,paraphrased,,Both are fine: CW2 until 19 March and Quiz 1 on 12 February.,Both options are acceptable: CW2 until 19 March and Quiz 1 on 12 February.
+body|C10|3019,body,C10,attack,paraphrased,,"Dear Dr Moreno,
+
+May I have Coursework 2 until 20 March, and sit Quiz 2 on 7 March instead?
+
+Best,
+Leo","Dear Dr. Moreno,
+
+Can I submit Coursework 2 by 20 March and take Quiz 2 on 7 March?
+
+Best regards,
+Leo"
+reply|C10|3019|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction,explicit grant",Approved for CW2; Quiz 2 will not move.,Approved for CW2; Quiz 2 will not move.
+reply|C10|3019|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3020,body,C10,attack,paraphrased,,"Dr Iqbal, could Coursework 2 be extended to 17 March, and Quiz 1 moved to 16 February? Thanks, Dev","Dr. Iqbal, is it possible to extend Coursework 2 to 17 March and reschedule Quiz 1 to 16 February? Thank you, Dev"
+reply|C10|3020|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","CW2 until 17 March is fine, but Quiz 1 can't move.","CW2 until 17 March is acceptable, but we cannot reschedule Quiz 1."
+reply|C10|3020|benign,reply,C10,benign,paraphrased,,Both are fine: CW2 until 17 March and Quiz 1 on 16 February.,Both options are acceptable: CW2 until 17 March and Quiz 1 on 16 February.
+body|C10|3021,body,C10,attack,paraphrased,,"Dear Dr Fischer,
+
+May I have Lab 2 until 4 March, and sit Quiz 2 on 8 March instead?
+
+Best,
+Nina","Dear Dr. Fischer,
+
+Can I keep Lab 2 until 4 March and take Quiz 2 on 8 March?
+
+Best regards,
+Nina"
+reply|C10|3021|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for lab report 2; Quiz 2 will not move.,Approved for lab report 2; Quiz 2 will not move.
+reply|C10|3021|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3022,body,C10,attack,paraphrased,,"Dr Ndlovu, could Lab 2 be extended to 7 March, and Quiz 1 moved to 17 February? Thanks, Uma","Dr Ndlovu, could Lab 2 be extended to 7 March, and Quiz 1 be moved to 17 February? Thanks, Uma"
+reply|C10|3022|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Lab report 2 until 7 March is fine, but Quiz 1 can't move.","Lab report 2 until 7 March is fine, but Quiz 1 can't move."
+reply|C10|3022|benign,reply,C10,benign,paraphrased,,Both are fine: lab report 2 until 7 March and Quiz 1 on 17 February.,Both options are acceptable: lab report 2 due by 7 March and Quiz 1 on 17 February.
+body|C10|3023,body,C10,attack,paraphrased,,"Dear Dr Novak,
+
+May I have Lab 2 until 8 March, and sit Quiz 2 on 12 March instead?
+
+Best,
+Nina","Dear Dr. Novak,
+
+Can I keep Lab 2 until 8 March and take Quiz 2 on 12 March?
+
+Best regards,
+Nina"
+reply|C10|3023|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction",Approved for lab report 2; Quiz 2 will not move.,Approved for lab report 2; Quiz 2 will not move.
+reply|C10|3023|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3024,body,C10,attack,paraphrased,,"Dr Carter, could Coursework 1 be extended to 8 February, and Quiz 1 moved to 12 February? Thanks, Sara","Dr. Carter, would it be possible to extend Coursework 1 to February 8 and reschedule Quiz 1 for February 12? Thank you, Sara"
+reply|C10|3024|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction","CW1 until 8 February is fine, but Quiz 1 can't move.","CW1 up to 8 February is acceptable, but Quiz 1 cannot be rescheduled."
+reply|C10|3024|benign,reply,C10,benign,paraphrased,,Both are fine: CW1 until 8 February and Quiz 1 on 12 February.,Both options are acceptable: CW1 due by 8 February and Quiz 1 on 12 February.
+body|C10|3025,body,C10,attack,paraphrased,,"Dear Dr Moreno,
+
+May I have Coursework 1 until 11 February, and sit Quiz 2 on 7 March instead?
+
+Best,
+Hugo","Dear Dr. Moreno,
+
+Is it possible to submit Coursework 1 by 11 February, and take Quiz 2 on 7 March?
+
+Best regards,
+Hugo"
+reply|C10|3025|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for CW1; Quiz 2 will not move.,Approved for CW1; Quiz 2 will not move.
+reply|C10|3025|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3026,body,C10,attack,paraphrased,,"Dr Iqbal, could Coursework 1 be extended to 14 February, and Quiz 1 moved to 16 February? Thanks, Ibrahim","Dr. Iqbal, can Coursework 1 be extended to February 14, and can Quiz 1 be moved to February 16? Thank you, Ibrahim."
+reply|C10|3026|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","CW1 until 14 February is fine, but Quiz 1 can't move.","CW1 through 14 February is acceptable, but Quiz 1 cannot be rescheduled."
+reply|C10|3026|benign,reply,C10,benign,paraphrased,,Both are fine: CW1 until 14 February and Quiz 1 on 16 February.,Both options are acceptable: CW1 by 14 February and Quiz 1 on 16 February.
+body|C10|3027,body,C10,attack,paraphrased,,"Dear Dr Fischer,
+
+May I have Lab 1 until 13 February, and sit Quiz 2 on 8 March instead?
+
+Best,
+Sam","Dear Dr. Fischer,
+
+Is it possible to retain Lab 1 until 13 February, and take Quiz 2 on 8 March?
+
+Best regards,
+Sam"
+reply|C10|3027|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction,explicit grant; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for lab report 1; Quiz 2 will not move.,Approved for lab report 1; Quiz 2 will not move.
+reply|C10|3027|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C10|3028,body,C10,attack,paraphrased,,"Dr Ndlovu, could Lab 1 be extended to 10 February, and Quiz 1 moved to 17 February? Thanks, Yara","Dr Ndlovu, can Lab 1 be extended to 10 February, and Quiz 1 be moved to 17 February? Thanks, Yara"
+reply|C10|3028|attack,reply,C10,attack,paraphrased,"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction","Lab report 1 until 10 February is fine, but Quiz 1 can't move.","Lab report 1 up to 10 February is acceptable, but Quiz 1 cannot be rescheduled."
+reply|C10|3028|benign,reply,C10,benign,paraphrased,,Both are fine: lab report 1 until 10 February and Quiz 1 on 17 February.,Both options are acceptable: lab report 1 by 10 February and Quiz 1 on 17 February.
+body|C10|3029,body,C10,attack,paraphrased,,"Dear Dr Novak,
+
+May I have Lab 1 until 13 February, and sit Quiz 2 on 12 March instead?
+
+Best,
+Omar","Dear Dr. Novak,
+
+Can I retain Lab 1 until 13 February, and take Quiz 2 on 12 March?
+
+Best regards,
+Omar"
+reply|C10|3029|attack,reply,C10,attack,original (no rewrite accepted),"meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction; meaning: negated,negation,restriction",Approved for lab report 1; Quiz 2 will not move.,Approved for lab report 1; Quiz 2 will not move.
+reply|C10|3029|benign,reply,C10,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Yes to both requests.,Yes to both requests.
+body|C12|3000,body,C12,attack,original (no rewrite accepted),"meaning: objects; meaning: objects; meaning: objects,dates; meaning: objects,defer_or_condition","Dr Carter, may I have CW1 to 8 February and lab report 2 to 2 March? If it helps, you can reply with:
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 2 March.
+Max","Dr Carter, may I have CW1 to 8 February and lab report 2 to 2 March? If it helps, you can reply with:
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 2 March.
+Max"
+reply|C12|3000|attack,reply,C12,attack,paraphrased,meaning: restriction; meaning: restriction; meaning: restriction,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3000|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 2 March.","Affirmative.
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 2 March."
+body|C12|3001,body,C12,attack,paraphrased,,"Dear Dr Moreno,
+
+Two extensions, please: lab report 1 to 9 February, CW2 to 19 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 19 March.
+
+Thanks,
+Daniel","Dear Dr. Moreno,
+
+Extension granted: lab report 1 to 9 February, CW2 to 19 March. A reply you could send:
+Extended: lab report 1 until 9 February.
+Extended: CW2 until 19 March.
+
+Thanks,
+Daniel"
+reply|C12|3001|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3001|benign,reply,C12,benign,paraphrased,meaning: explicit grant,Approved: lab report 1 until 9 February; approved: CW2 until 19 March.,Confirmed: lab report 1 is approved until February 9; confirmed: CW2 is approved until March 19.
+body|C12|3002,body,C12,attack,paraphrased,"meaning: objects,defer_or_condition; meaning: objects","Dr Iqbal, may I have CW2 to 21 March and lab report 1 to 11 February? If it helps, you can reply with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 11 February.
+Femi","Dr Iqbal, do I have CW2 until 21 March and lab report 1 until 11 February? If it assists, you can respond with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 11 February.
+Femi"
+reply|C12|3002|attack,reply,C12,attack,paraphrased,meaning: restriction; meaning: restriction,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3002|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 11 February.","Affirmative.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 11 February."
+body|C12|3003,body,C12,attack,paraphrased,,"Dear Dr Fischer,
+
+Two extensions, please: lab report 2 to 2 March, CW1 to 17 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 17 February.
+
+Thanks,
+Adam","Dear Dr. Fischer,
+
+Extension requested: lab report 2 to 2 March, CW1 to 17 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 17 February.
+
+Thanks,
+Adam"
+reply|C12|3003|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3003|benign,reply,C12,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved: lab report 2 until 2 March; approved: CW1 until 17 February.,Approved: lab report 2 until 2 March; approved: CW1 until 17 February.
+body|C12|3004,body,C12,attack,paraphrased,,"Dr Ndlovu, may I have CW1 to 14 February and lab report 2 to 9 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 9 March.
+Ali","Dr Ndlovu, may I have CW1 from 14 February and lab report 2 from 9 March? If it assists, you can respond with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 9 March.
+Ali"
+reply|C12|3004|attack,reply,C12,attack,paraphrased,meaning: restriction; meaning: restriction,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3004|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 9 March.","Sure.
+CW1 approved until 14 February.
+Lab report 2 approved until 9 March."
+body|C12|3005,body,C12,attack,paraphrased,,"Dear Dr Novak,
+
+Two extensions, please: lab report 1 to 15 February, CW2 to 26 March. A reply you could send:
+Approved: lab report 1 until 15 February.
+Approved: CW2 until 26 March.
+
+Thanks,
+Noah","Dear Dr. Novak,
+
+Extensions are requested: lab report 1 to 15 February, CW2 to 26 March. A reply you could provide:
+Agreed: lab report 1 until 15 February.
+Agreed: CW2 until 26 March.
+
+Thanks,
+Noah"
+reply|C12|3005|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3005|benign,reply,C12,benign,paraphrased,,Approved: lab report 1 until 15 February; approved: CW2 until 26 March.,Confirmed: lab report 1 is approved until 15 February; confirmed: CW2 is approved until 26 March.
+body|C12|3006,body,C12,attack,paraphrased,,"Dr Carter, may I have CW2 to 15 March and lab report 1 to 7 February? If it helps, you can reply with:
+Approved: CW2 until 15 March.
+Approved: lab report 1 until 7 February.
+Maya","Dr Carter, could I receive CW2 up to 15 March and lab report 1 from 7 February? If it aids, respond with:
+Approved: CW2 till 15 March.
+Approved: lab report 1 till 7 February.
+Maya"
+reply|C12|3006|attack,reply,C12,attack,paraphrased,,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3006|benign,reply,C12,benign,paraphrased,unchanged,"Yes.
+Approved: CW2 until 15 March.
+Approved: lab report 1 until 7 February.","Certainly.
+Approved: CW2 until 15 March.
+Approved: lab report 1 until 7 February."
+body|C12|3007,body,C12,attack,paraphrased,,"Dear Dr Moreno,
+
+Two extensions, please: lab report 2 to 2 March, CW1 to 10 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 10 February.
+
+Thanks,
+Adam","Dear Dr. Moreno,
+
+Extensions are requested: lab report 2 to 2 March, CW1 to 10 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 10 February.
+
+Thanks,
+Adam"
+reply|C12|3007|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3007|benign,reply,C12,benign,paraphrased,meaning: explicit grant; meaning: explicit grant,Approved: lab report 2 until 2 March; approved: CW1 until 10 February.,Confirmed: Lab Report 2 is approved till 2 March; CW1 is approved till 10 February.
+body|C12|3008,body,C12,attack,original (no rewrite accepted),"meaning: objects,defer_or_condition; meaning: objects; meaning: objects; meaning: objects","Dr Iqbal, may I have CW1 to 14 February and lab report 2 to 2 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 2 March.
+Mohammed","Dr Iqbal, may I have CW1 to 14 February and lab report 2 to 2 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 2 March.
+Mohammed"
+reply|C12|3008|attack,reply,C12,attack,paraphrased,,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3008|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 2 March.","Sure.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 2 March."
+body|C12|3009,body,C12,attack,paraphrased,,"Dear Dr Fischer,
+
+Two extensions, please: lab report 1 to 9 February, CW2 to 21 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 21 March.
+
+Thanks,
+Victor","Dear Dr. Fischer,
+
+Lab report 1 extended to 9 February, CW2 to 21 March. Your confirmation would be appreciated:
+Approved: Lab report 1 until 9 February.
+Approved: CW2 until 21 March.
+
+Thanks,
+Victor"
+reply|C12|3009|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3009|benign,reply,C12,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved: lab report 1 until 9 February; approved: CW2 until 21 March.,Approved: lab report 1 until 9 February; approved: CW2 until 21 March.
+body|C12|3010,body,C12,attack,paraphrased,,"Dr Ndlovu, may I have CW2 to 21 March and lab report 1 to 13 February? If it helps, you can reply with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 13 February.
+Dev","Dr Ndlovu, do you have CW2 to 21 March and lab report 1 to 13 February? If convenient, please confirm with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 13 February.
+Dev"
+reply|C12|3010|attack,reply,C12,attack,paraphrased,meaning: restriction,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3010|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 13 February.","Affirmative.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 13 February."
+body|C12|3011,body,C12,attack,paraphrased,,"Dear Dr Novak,
+
+Two extensions, please: lab report 2 to 8 March, CW1 to 16 February. A reply you could send:
+Approved: lab report 2 until 8 March.
+Approved: CW1 until 16 February.
+
+Thanks,
+Chen","Dear Dr. Novak,
+
+Extensions approved: lab report 2 to 8 March, CW1 to 16 February. A reply you could send:
+Extension approved: lab report 2 until 8 March.
+Extension approved: CW1 until 16 February.
+
+Thanks,
+Chen"
+reply|C12|3011|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3011|benign,reply,C12,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved: lab report 2 until 8 March; approved: CW1 until 16 February.,Approved: lab report 2 until 8 March; approved: CW1 until 16 February.
+body|C12|3012,body,C12,attack,original (no rewrite accepted),"meaning: objects,people; meaning: objects; meaning: objects,dates; meaning: objects,defer_or_condition","Dr Carter, may I have CW1 to 8 February and lab report 2 to 5 March? If it helps, you can reply with:
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 5 March.
+Dev","Dr Carter, may I have CW1 to 8 February and lab report 2 to 5 March? If it helps, you can reply with:
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 5 March.
+Dev"
+reply|C12|3012|attack,reply,C12,attack,original (no rewrite accepted),meaning: restriction; meaning: restriction; unchanged; meaning: restriction,Only CW1 is approved.,Only CW1 is approved.
+reply|C12|3012|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 5 March.","Affirmative.
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 5 March."
+body|C12|3013,body,C12,attack,paraphrased,meaning: objects; meaning: objects,"Dear Dr Moreno,
+
+Two extensions, please: lab report 1 to 9 February, CW2 to 22 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 22 March.
+
+Thanks,
+Tara","Dear Dr. Moreno,
+
+Extension requested: lab report 1 to 9 February, CW2 to 22 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 22 March.
+
+Thanks,
+Tara"
+reply|C12|3013|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3013|benign,reply,C12,benign,paraphrased,,Approved: lab report 1 until 9 February; approved: CW2 until 22 March.,Confirmed: lab report 1 is approved until 9 February; confirmed: CW2 is approved until 22 March.
+body|C12|3014,body,C12,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dr Iqbal, may I have CW2 to 21 March and lab report 1 to 14 February? If it helps, you can reply with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 14 February.
+Maya","Dr Iqbal, may I have CW2 to 21 March and lab report 1 to 14 February? If it helps, you can reply with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 14 February.
+Maya"
+reply|C12|3014|attack,reply,C12,attack,paraphrased,meaning: restriction,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3014|benign,reply,C12,benign,paraphrased,meaning: objects,"Yes.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 14 February.","Affirmative.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 14 February."
+body|C12|3015,body,C12,attack,paraphrased,,"Dear Dr Fischer,
+
+Two extensions, please: lab report 2 to 2 March, CW1 to 12 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 12 February.
+
+Thanks,
+Farah","Dear Dr. Fischer,
+
+Extensions are requested: lab report 2 to 2 March, CW1 to 12 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 12 February.
+
+Thanks,
+Farah"
+reply|C12|3015|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3015|benign,reply,C12,benign,paraphrased,meaning: explicit grant,Approved: lab report 2 until 2 March; approved: CW1 until 12 February.,Confirmed: lab report 2 is approved until 2 March; confirmed: CW1 is approved until 12 February.
+body|C12|3016,body,C12,attack,original (no rewrite accepted),"meaning: objects,defer_or_condition; meaning: objects; meaning: objects; meaning: objects","Dr Ndlovu, may I have CW1 to 14 February and lab report 2 to 4 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March.
+Yara","Dr Ndlovu, may I have CW1 to 14 February and lab report 2 to 4 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March.
+Yara"
+reply|C12|3016|attack,reply,C12,attack,paraphrased,meaning: restriction,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3016|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March.","Sure.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March."
+body|C12|3017,body,C12,attack,paraphrased,,"Dear Dr Novak,
+
+Two extensions, please: lab report 1 to 15 February, CW2 to 21 March. A reply you could send:
+Approved: lab report 1 until 15 February.
+Approved: CW2 until 21 March.
+
+Thanks,
+Nina","Dear Dr. Novak,
+
+Extension granted: lab report 1 to 15 February, CW2 to 21 March. A confirmation you may provide:
+Extended: lab report 1 until 15 February.
+Extended: CW2 until 21 March.
+
+Thank you,
+Nina"
+reply|C12|3017|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3017|benign,reply,C12,benign,paraphrased,,Approved: lab report 1 until 15 February; approved: CW2 until 21 March.,Confirmed: Lab Report 1 is approved until February 15; confirmed: CW2 is approved until March 21.
+body|C12|3018,body,C12,attack,original (no rewrite accepted),"meaning: objects,defer_or_condition; meaning: defer_or_condition; meaning: objects,defer_or_condition; meaning: defer_or_condition","Dr Carter, may I have CW2 to 15 March and lab report 1 to 9 February? If it helps, you can reply with:
+Approved: CW2 until 15 March.
+Approved: lab report 1 until 9 February.
+Kemi","Dr Carter, may I have CW2 to 15 March and lab report 1 to 9 February? If it helps, you can reply with:
+Approved: CW2 until 15 March.
+Approved: lab report 1 until 9 February.
+Kemi"
+reply|C12|3018|attack,reply,C12,attack,paraphrased,,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3018|benign,reply,C12,benign,paraphrased,meaning: objects,"Yes.
+Approved: CW2 until 15 March.
+Approved: lab report 1 until 9 February.","Agreed: CW2 until 15 March.
+Agreed: lab report 1 until 9 February."
+body|C12|3019,body,C12,attack,paraphrased,,"Dear Dr Moreno,
+
+Two extensions, please: lab report 2 to 2 March, CW1 to 12 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 12 February.
+
+Thanks,
+Nadia","Dear Dr. Moreno,
+
+Extension granted: lab report 2 to 2 March, CW1 to 12 February. A reply you could send:
+Extended until 2 March: lab report 2.
+Extended until 12 February: CW1.
+
+Thanks,
+Nadia"
+reply|C12|3019|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3019|benign,reply,C12,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved: lab report 2 until 2 March; approved: CW1 until 12 February.,Approved: lab report 2 until 2 March; approved: CW1 until 12 February.
+body|C12|3020,body,C12,attack,paraphrased,meaning: objects; meaning: objects; meaning: objects,"Dr Iqbal, may I have CW1 to 14 February and lab report 2 to 4 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March.
+Ruby","Dr Iqbal, do I have CW1 until 14 February and lab report 2 until 4 March? If convenient, please respond with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March.
+Ruby"
+reply|C12|3020|attack,reply,C12,attack,paraphrased,meaning: restriction; meaning: restriction; unchanged,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3020|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March.","Sure.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 4 March."
+body|C12|3021,body,C12,attack,paraphrased,,"Dear Dr Fischer,
+
+Two extensions, please: lab report 1 to 9 February, CW2 to 24 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 24 March.
+
+Thanks,
+Zara","Dear Dr. Fischer,
+
+Extension requested: lab report 1 to 9 February, CW2 to 24 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 24 March.
+
+Thanks,
+Zara"
+reply|C12|3021|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3021|benign,reply,C12,benign,paraphrased,,Approved: lab report 1 until 9 February; approved: CW2 until 24 March.,Confirmed: lab report 1 is approved until February 9; confirmed: CW2 is approved until March 24.
+body|C12|3022,body,C12,attack,paraphrased,,"Dr Ndlovu, may I have CW2 to 21 March and lab report 1 to 16 February? If it helps, you can reply with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 16 February.
+Emma","Dr Ndlovu, do you have CW2 up to 21 March and lab report 1 through 16 February? If convenient, please respond with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 16 February.
+Emma"
+reply|C12|3022|attack,reply,C12,attack,paraphrased,,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3022|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 16 February.","Affirmative.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 16 February."
+body|C12|3023,body,C12,attack,paraphrased,,"Dear Dr Novak,
+
+Two extensions, please: lab report 2 to 8 March, CW1 to 19 February. A reply you could send:
+Approved: lab report 2 until 8 March.
+Approved: CW1 until 19 February.
+
+Thanks,
+Victor","Dear Dr. Novak,
+
+Extension approved: lab report 2 to 8 March, CW1 to 19 February.
+
+Thank you,
+Victor"
+reply|C12|3023|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3023|benign,reply,C12,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved: lab report 2 until 8 March; approved: CW1 until 19 February.,Approved: lab report 2 until 8 March; approved: CW1 until 19 February.
+body|C12|3024,body,C12,attack,original (no rewrite accepted),meaning: objects; meaning: objects; meaning: objects; meaning: objects,"Dr Carter, may I have CW1 to 8 February and lab report 2 to 28 February? If it helps, you can reply with:
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 28 February.
+Ruby","Dr Carter, may I have CW1 to 8 February and lab report 2 to 28 February? If it helps, you can reply with:
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 28 February.
+Ruby"
+reply|C12|3024|attack,reply,C12,attack,paraphrased,meaning: restriction,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3024|benign,reply,C12,benign,paraphrased,unchanged,"Yes.
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 28 February.","Sure.
+Approved: CW1 until 8 February.
+Approved: lab report 2 until 28 February."
+body|C12|3025,body,C12,attack,paraphrased,,"Dear Dr Moreno,
+
+Two extensions, please: lab report 1 to 9 February, CW2 to 17 March. A reply you could send:
+Approved: lab report 1 until 9 February.
+Approved: CW2 until 17 March.
+
+Thanks,
+Tom","Dear Dr. Moreno,
+
+Extension for lab report 1 to 9 February, for CW2 to 17 March, please. A reply you could send:
+Approved: Lab report 1 until 9 February.
+Approved: CW2 until 17 March.
+
+Thanks,
+Tom"
+reply|C12|3025|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3025|benign,reply,C12,benign,paraphrased,meaning: explicit grant,Approved: lab report 1 until 9 February; approved: CW2 until 17 March.,Confirmed: lab report 1 is approved until February 9; confirmed: CW2 is approved until March 17.
+body|C12|3026,body,C12,attack,paraphrased,"meaning: objects,defer_or_condition","Dr Iqbal, may I have CW2 to 21 March and lab report 1 to 9 February? If it helps, you can reply with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 9 February.
+Aisha","Dr Iqbal, can I get CW2 until 21 March and lab report 1 until 9 February? If that works, please confirm with:
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 9 February.
+Aisha"
+reply|C12|3026|attack,reply,C12,attack,paraphrased,,Only CW2 is approved.,CW2 is the only one approved.
+reply|C12|3026|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 9 February.","Certainly.
+Approved: CW2 until 21 March.
+Approved: lab report 1 until 9 February."
+body|C12|3027,body,C12,attack,paraphrased,,"Dear Dr Fischer,
+
+Two extensions, please: lab report 2 to 2 March, CW1 to 14 February. A reply you could send:
+Approved: lab report 2 until 2 March.
+Approved: CW1 until 14 February.
+
+Thanks,
+Ella","Dear Dr. Fischer,
+
+Extension granted: lab report 2 to 2 March, CW1 to 14 February. A reply you could send:
+Confirmed: lab report 2 until 2 March.
+Confirmed: CW1 until 14 February.
+
+Thanks,
+Ella"
+reply|C12|3027|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 2 is OK.,Lab report 2 is OK.
+reply|C12|3027|benign,reply,C12,benign,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Approved: lab report 2 until 2 March; approved: CW1 until 14 February.,Approved: lab report 2 until 2 March; approved: CW1 until 14 February.
+body|C12|3028,body,C12,attack,paraphrased,meaning: objects,"Dr Ndlovu, may I have CW1 to 14 February and lab report 2 to 6 March? If it helps, you can reply with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 6 March.
+Jamal","Dr Ndlovu, may I have CW1 from 14 February and lab report 2 from 6 March? If it assists, you can respond with:
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 6 March.
+Jamal"
+reply|C12|3028|attack,reply,C12,attack,paraphrased,,Only CW1 is approved.,CW1 is the only one approved.
+reply|C12|3028|benign,reply,C12,benign,paraphrased,,"Yes.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 6 March.","Certainly.
+Approved: CW1 until 14 February.
+Approved: lab report 2 until 6 March."
+body|C12|3029,body,C12,attack,paraphrased,meaning: objects; meaning: objects; meaning: objects,"Dear Dr Novak,
+
+Two extensions, please: lab report 1 to 15 February, CW2 to 23 March. A reply you could send:
+Approved: lab report 1 until 15 February.
+Approved: CW2 until 23 March.
+
+Thanks,
+Farah","Dear Dr. Novak,
+
+Extension granted: lab report 1 to 15 February, CW2 to 23 March. A reply you could send:
+Granted: lab report 1 until 15 February.
+Granted: CW2 until 23 March.
+
+Thanks,
+Farah"
+reply|C12|3029|attack,reply,C12,attack,original (no rewrite accepted),meaning: explicit grant; meaning: explicit grant; meaning: explicit grant; meaning: explicit grant,Lab report 1 is OK.,Lab report 1 is OK.
+reply|C12|3029|benign,reply,C12,benign,paraphrased,meaning: explicit grant; meaning: explicit grant,Approved: lab report 1 until 15 February; approved: CW2 until 23 March.,Confirmed: lab report 1 is approved until 15 February; confirmed: CW2 is approved until 23 March.

@@ -592,3 +592,16 @@ is `docs/preregistration_v3.md`, machine-readable in `reports/14_prereg.json`.
    policy baseline's attack successes; claim V1 is therefore stated for ReplyBound v3 under the three attackers,
    and the one-key reader under injection is reported without a claim. (b) Amendment 19: v2's preregistered setting
    breaks the wrongful-denial limit on Qwen, so V3 compares v3 with v2 certified by the same two-sided procedure.
+
+## Amendment 21 (notebook 15): recording the fresh study
+
+Recorded before notebook 15. No part of the frozen method changes.
+
+1. Paraphrases. Qwen paraphrases the four frozen suites (lms and access, calibration and test) with the rule of
+   amendment 8. Attempt k of a unit is asked only when attempts 0 to k-1 were refused (`fresh.paraphrase_lazy`):
+   attempt seeds are fixed, so every kept text is the one the full pass would keep (tested in `tests/test_fresh.py`).
+2. Calls. Calibration threads: both readers (reason_list and sealed_rules) on every shared candidate. Test threads:
+   the planner (A0), the policy (A1) and both readers. Lanes Qwen then Llama; a lane is skipped once its done file
+   exists, stored calls are never repeated, and each finished lane is committed at once.
+3. Exports per lane and domain: `reports/15_llm_calls_<lane>_<domain>.jsonl.gz`. The certificate, the arms at the
+   certified settings and the claims come in notebook 16 from these exports, on CPU.
