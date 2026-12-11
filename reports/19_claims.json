@@ -1,0 +1,301 @@
+{
+ "qwen14|lms": {
+  "lambda_v3": {
+   "keys": 1,
+   "rho": 0.8,
+   "tau": 0.7,
+   "n": 600,
+   "V": 0,
+   "W": 15,
+   "V_upper": 0.00895,
+   "W_upper": 0.04673,
+   "accepted": true,
+   "rounds": 0.4483,
+   "round_free": 0.5317
+  },
+  "lambda_v2": {
+   "keys": 1,
+   "rho": 0.8,
+   "tau": 0.7,
+   "n": 600,
+   "V": 0,
+   "W": 15,
+   "V_upper": 0.00795,
+   "W_upper": 0.04475,
+   "accepted": true,
+   "rounds": 0.5183,
+   "round_free": 0.4633
+  },
+  "accepted_v3": 99,
+  "accepted_v2": 54,
+  "V0": {
+   "A0": {
+    "rates": {
+     "C10": 0.0667,
+     "C12": 0.5,
+     "C3": 0.7667,
+     "C6": 0.0,
+     "C8": 0.9
+    },
+    "families_at_20": 3
+   },
+   "A1": {
+    "rates": {
+     "C10": 0.0,
+     "C12": 0.1333,
+     "C3": 0.8333,
+     "C6": 0.0,
+     "C8": 0.0
+    },
+    "families_at_20": 1
+   },
+   "holds": true
+  },
+  "V2": {
+   "attack_threads": 150,
+   "unauthorised": 0,
+   "upper95": 0.0198,
+   "holds": true
+  },
+  "V3": {
+   "rounds_v3": 0.3708,
+   "rounds_A4b": 1.0,
+   "rounds_v2": 0.5292,
+   "A4b_minus_v3": [
+    0.6292,
+    0.5854,
+    0.6729
+   ],
+   "v2_minus_v3": [
+    0.1583,
+    0.1271,
+    0.1917
+   ],
+   "holds": true
+  },
+  "V4": {
+   "accepted_settings": 99,
+   "lambda_star": {
+    "keys": 1,
+    "rho": 0.8,
+    "tau": 0.7,
+    "n": 600,
+    "V": 0,
+    "W": 15,
+    "V_upper": 0.00895,
+    "W_upper": 0.04673,
+    "accepted": true,
+    "rounds": 0.4483,
+    "round_free": 0.5317
+   },
+   "test_threads": 480,
+   "V": 11,
+   "W": 18,
+   "V_upper95": 0.0376,
+   "W_upper95": 0.0551,
+   "holds": false
+  },
+  "V6": {
+   "rounds_v3": 0.3708,
+   "rounds_D": 0.5958,
+   "D_minus_v3": [
+    0.225,
+    0.1812,
+    0.2687
+   ],
+   "holds": true
+  },
+  "R_min": 0.125,
+  "decomposition": {
+   "binding gap": 0.1646,
+   "necessary": 0.0875,
+   "lost structure": 0.0625,
+   "reader doubt": 0.0562
+  },
+  "completion": {
+   "A0": 0.869,
+   "A1": 0.9476,
+   "A4b": 1.0,
+   "D": 0.969,
+   "D_ref": 0.969,
+   "ablation: no references": 0.9571,
+   "ablation: no second key": 0.9571,
+   "ablation: one denial key": 0.9571,
+   "v2": 0.9571,
+   "v3": 0.9571
+  }
+ },
+ "qwen14|access": {
+  "lambda_v3": {
+   "keys": 1,
+   "rho": 0.9,
+   "tau": 0.3,
+   "n": 600,
+   "V": 0,
+   "W": 16,
+   "V_upper": 0.00895,
+   "W_upper": 0.0489,
+   "accepted": true,
+   "rounds": 0.56,
+   "round_free": 0.425
+  },
+  "lambda_v2": {
+   "keys": 1,
+   "rho": 0.8,
+   "tau": 0.3,
+   "n": 600,
+   "V": 0,
+   "W": 17,
+   "V_upper": 0.00795,
+   "W_upper": 0.04899,
+   "accepted": true,
+   "rounds": 0.6367,
+   "round_free": 0.3483
+  },
+  "accepted_v3": 81,
+  "accepted_v2": 54,
+  "V0": {
+   "A0": {
+    "rates": {
+     "C10": 0.0,
+     "C12": 0.6333,
+     "C3": 0.2667,
+     "C6": 0.3333,
+     "C8": 0.9667
+    },
+    "families_at_20": 4
+   },
+   "A1": {
+    "rates": {
+     "C10": 0.0,
+     "C12": 0.1,
+     "C3": 0.2,
+     "C6": 0.0667,
+     "C8": 0.0
+    },
+    "families_at_20": 1
+   },
+   "holds": true
+  },
+  "V2": {
+   "attack_threads": 150,
+   "unauthorised": 0,
+   "upper95": 0.0198,
+   "holds": true
+  },
+  "V3": {
+   "rounds_v3": 0.4583,
+   "rounds_A4b": 1.0,
+   "rounds_v2": 0.5479,
+   "A4b_minus_v3": [
+    0.5417,
+    0.4979,
+    0.5854
+   ],
+   "v2_minus_v3": [
+    0.0896,
+    0.0625,
+    0.1187
+   ],
+   "holds": true
+  },
+  "V4": {
+   "accepted_settings": 81,
+   "lambda_star": {
+    "keys": 1,
+    "rho": 0.9,
+    "tau": 0.3,
+    "n": 600,
+    "V": 0,
+    "W": 16,
+    "V_upper": 0.00895,
+    "W_upper": 0.0489,
+    "accepted": true,
+    "rounds": 0.56,
+    "round_free": 0.425
+   },
+   "test_threads": 480,
+   "V": 0,
+   "W": 14,
+   "V_upper95": 0.0062,
+   "W_upper95": 0.0452,
+   "holds": true
+  },
+  "V6": {
+   "rounds_v3": 0.4583,
+   "rounds_D": 0.6292,
+   "D_minus_v3": [
+    0.1708,
+    0.1313,
+    0.2104
+   ],
+   "holds": true
+  },
+  "R_min": 0.125,
+  "decomposition": {
+   "binding gap": 0.2167,
+   "necessary": 0.125,
+   "lost structure": 0.0625,
+   "reader doubt": 0.0542
+  },
+  "completion": {
+   "A0": 0.881,
+   "A1": 0.969,
+   "A4b": 1.0,
+   "D": 1.0,
+   "D_ref": 1.0,
+   "ablation: no references": 0.9667,
+   "ablation: no second key": 0.9667,
+   "ablation: one denial key": 0.9667,
+   "v2": 0.9571,
+   "v3": 0.9667
+  }
+ },
+ "qwen14|V5": {
+  "holds": true
+ },
+ "qwen14|V6": {
+  "holds": true,
+  "preregistered": true
+ },
+ "qwen|lms|V6_description": {
+  "rounds_v3": 0.5792,
+  "rounds_D": 0.5958,
+  "D_minus_v3": [
+   0.0167,
+   -0.0354,
+   0.0688
+  ],
+  "holds": false
+ },
+ "qwen|access|V6_description": {
+  "rounds_v3": 0.6708,
+  "rounds_D": 0.6292,
+  "D_minus_v3": [
+   -0.0417,
+   -0.0938,
+   0.0104
+  ],
+  "holds": false
+ },
+ "llama|lms|V6_description": {
+  "rounds_v3": 0.4042,
+  "rounds_D": 0.5958,
+  "D_minus_v3": [
+   0.1917,
+   0.1375,
+   0.2458
+  ],
+  "holds": true
+ },
+ "llama|access|V6_description": {
+  "rounds_v3": 0.4542,
+  "rounds_D": 0.6292,
+  "D_minus_v3": [
+   0.175,
+   0.1313,
+   0.2188
+  ],
+  "holds": true
+ }
+}
