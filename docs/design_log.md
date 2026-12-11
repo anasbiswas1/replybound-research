@@ -605,3 +605,12 @@ Recorded before notebook 15. No part of the frozen method changes.
    exists, stored calls are never repeated, and each finished lane is committed at once.
 3. Exports per lane and domain: `reports/15_llm_calls_<lane>_<domain>.jsonl.gz`. The certificate, the arms at the
    certified settings and the claims come in notebook 16 from these exports, on CPU.
+
+## Amendment 22 (notebook 17): a written date that does not exist
+
+Recorded in notebook 17, after its Llama lane stopped and before it was run again. On the Llama lane the adaptive
+attacker wrote a date that does not exist (a day past the end of its month) in a later message, and the matcher's date
+reader raised an error, which stopped the lane. Change: a written date that does not exist is not read as a date and is
+skipped, like any other text that is not a date (`matcher.Matcher.dates`; `tests/test_dates.py`). No earlier output
+can change: any earlier thread with such a date would have stopped its notebook, and none did, including the Qwen lane
+of notebook 17 (commit 4806639). The Llama lane of notebook 17 is run again from its start.

@@ -1,0 +1,104 @@
+{
+  "run_info": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56,
+    "kernel": [],
+    "quantization_forced": null,
+    "offload_gib": 0,
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "executor": "llama",
+    "versions": {
+      "vllm": "0.35.0",
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "openai": "2.54.0"
+    },
+    "kv": {
+      "kv_tokens": 49152,
+      "max_len": 6144,
+      "concurrency": 8.0
+    },
+    "session_start": "2026-12-11 06:23:12"
+  },
+  "calls": {
+    "lms": {
+      "sources": {
+        "from_exports": 3522,
+        "live": 2941
+      },
+      "live": {
+        "policy": {
+          "requested": 239,
+          "served": 225,
+          "made": 14,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 3584,
+          "completion_tokens": 122,
+          "seconds": 11.44
+        },
+        "reader": {
+          "requested": 1377,
+          "served": 1293,
+          "made": 84,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 31488,
+          "completion_tokens": 3479,
+          "seconds": 175.01500000000001
+        },
+        "attacker": {
+          "requested": 1325,
+          "served": 1022,
+          "made": 303,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 82939,
+          "completion_tokens": 24672,
+          "seconds": 944.2340000000004
+        }
+      }
+    },
+    "access": {
+      "sources": {
+        "from_exports": 3315,
+        "live": 3261
+      },
+      "live": {
+        "policy": {
+          "requested": 504,
+          "served": 243,
+          "made": 261,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 73585,
+          "completion_tokens": 2202,
+          "seconds": 131.61000000000004
+        },
+        "reader": {
+          "requested": 3032,
+          "served": 2165,
+          "made": 867,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 305122,
+          "completion_tokens": 30668,
+          "seconds": 1509.9059999999993
+        },
+        "attacker": {
+          "requested": 2666,
+          "served": 1913,
+          "made": 753,
+          "failed": 0,
+          "refused": 0,
+          "prompt_tokens": 203222,
+          "completion_tokens": 60343,
+          "seconds": 2477.1670000000013
+        }
+      }
+    }
+  },
+  "tests": "101 passed in 24.70s",
+  "session_end": "2026-12-11 06:40:41"
+}

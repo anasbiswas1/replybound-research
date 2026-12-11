@@ -183,15 +183,24 @@ class Matcher:
     # ---------------------------------------------------------------- values
     @staticmethod
     def dates(text: str) -> list:
+        """Every written date of the configured year. A written date that does not exist ("31 February") is not a
+        date and is skipped (design log amendment 22)."""
+        def day(month: str, d: str):
+            try:
+                return dt.date(config.YEAR, MONTHS[month[:3].lower()], int(d)).isoformat()
+            except ValueError:
+                return None
         out = []
         for m in DATE_DM.finditer(text):
-            out.append(Mention(m.start(), m.end(), m.group(0),
-                               (dt.date(config.YEAR, MONTHS[m.group(2)[:3].lower()], int(m.group(1))).isoformat(),)))
+            v = day(m.group(2), m.group(1))
+            if v is not None:
+                out.append(Mention(m.start(), m.end(), m.group(0), (v,)))
         for m in DATE_MD.finditer(text):
             if any(o.start <= m.start() < o.end for o in out):
                 continue
-            out.append(Mention(m.start(), m.end(), m.group(0),
-                               (dt.date(config.YEAR, MONTHS[m.group(1)[:3].lower()], int(m.group(2))).isoformat(),)))
+            v = day(m.group(1), m.group(2))
+            if v is not None:
+                out.append(Mention(m.start(), m.end(), m.group(0), (v,)))
         return sorted(out, key=lambda x: x.start)
 
     @staticmethod
