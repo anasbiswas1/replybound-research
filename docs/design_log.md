@@ -626,7 +626,5 @@ rule, certificate and claims V0 to V5 and V1 run unchanged on the new lane, thro
 and 17. One claim is added, V6: on the new lane, in both domains, ReplyBound needs fewer rounds than the word-list rule
 with the same binding, paired 95% interval above zero. For the two existing lanes V6 is reported as description,
 because their results were already seen. Code changes: `config.EXECUTORS["qwen14"]` and `config.EXT_LANES`; a model may
-now carry its own share of the card and a CPU-memory fallback for the server start in `serving` (the existing executors
-keep the old values; Qwen2.5-14B uses 0.92 of the card and, if the server does not start, 1 GiB of the weights in CPU
-memory); `src/third.py`
+now carry its own memory overhead in `serving.offload_gib` (the existing executors keep the old value); `src/third.py`
 (the freeze record and V6); `tests/test_third.py`. Every output of the lane is written as `reports/19_*`.

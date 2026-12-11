@@ -28,12 +28,8 @@ def test_only_the_executor_is_added():
 
 def test_memory_plan_leaves_the_old_executors_alone():
     assert [serving.offload_gib(e, 14.56) for e in ("qwen", "llama")] == [0, 0]
-    assert [serving.frac(e) for e in ("qwen", "llama")] == [config.SERVE["frac"]] * 2
-    assert serving.offload_gib("qwen14", 14.56) == 0 and serving.frac("qwen14") == 0.92   # a T4 holds the model
-    old = serving.command("qwen", memory_gib=14.56)
-    assert old[old.index("--gpu-memory-utilization") + 1] == str(config.SERVE["frac"]) and "--cpu-offload-gb" not in old
-    spill = serving.command("qwen14", memory_gib=14.56, offload=1)
-    assert spill[spill.index("--cpu-offload-gb") + 1] == "1" and "--enforce-eager" in spill
+    assert serving.offload_gib("qwen14", 14.56) == 1          # a T4 keeps 1 GiB of the weights in CPU memory
+    assert serving.offload_gib("qwen14", 22.03) == 0          # an L4 or larger holds the whole model
 
 
 def test_v6():
