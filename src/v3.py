@@ -294,11 +294,14 @@ class TwoKeyScores:
     word-list cross-check are untouched, so completion cannot fall below the preregistered reader's."""
     name = "two_keys"
 
-    def __init__(self, v2: dict, sealed: dict, mode: str = "no_refusal"):
+    def __init__(self, v2: dict, sealed: dict, mode: str = "no_refusal", deny_keys: int = 1):
         self.v2, self.sealed, self.mode = pilot.ReaderScores(v2), pilot.ReaderScores(sealed), mode
+        self.deny_keys = deny_keys
 
     def __call__(self, c) -> DE.Verdict:
         a = self.v2(c)
+        if a.label == "refuse" and self.deny_keys == 2 and self.sealed(c).label != "refuse":
+            return DE.Verdict("unclear", 0.0, 0.0)      # amendment 19: a denial needs both readers to refuse
         if a.label != "approve":
             return a
         b = self.sealed(c)
@@ -346,3 +349,68 @@ def choose_two_keys(g3_by_config: dict) -> tuple:
     mean = {n: sum(g["rounds_v3"] for g in g3_by_config[n].values()) / len(g3_by_config[n]) for n in ok}
     best = min(mean.values())
     return next(n for n in ok if mean[n] == best), ok
+
+
+# ---------------------------------------------------------------------------------------------------- notebook 14 on
+def chains(rhos: tuple, deny_keys: tuple) -> list:
+    """The (denial keys, rho) chains of the two-sided certificate (design log amendment 19): every rho below "off"
+    with each number of denial keys, and "off" once (no refusal denies, so the number of keys does not matter)."""
+    return [(k, r) for k in deny_keys for r in rhos if r < RHO_OFF] + [(min(deny_keys), RHO_OFF)]
+
+
+def grid3(para: list, cands: dict, v2: dict, sealed: dict | None, cat, taus: tuple, rhos: tuple,
+          deny_keys: tuple = (1, 2), mode: str = "no_refusal", reference: bool = True) -> pd.DataFrame:
+    """grid() over every chain: ReplyBound v3 (sealed verdicts given) or the one-reader method (sealed None, one
+    denial key) at every (tau, rho, denial keys), from cached verdicts."""
+    out = []
+    keys = deny_keys if sealed is not None else (1,)
+    for k, rho in chains(rhos, keys):
+        if sealed is None:
+            mk = lambda sid: pilot.ReaderScores(v2.get(sid, {}))
+        else:
+            mk = lambda sid, k=k: TwoKeyScores(v2.get(sid, {}), sealed.get(sid, {}), mode, k)
+        g = grid(para, cands, mk, cat, taus, (rho,), reference=reference)
+        g["keys"] = k
+        out.append(g)
+    return pd.concat(out, ignore_index=True)
+
+
+def _rho_num(r) -> float:
+    return RHO_OFF if r == "off" else float(r)
+
+
+def certify2(g: pd.DataFrame, alpha: float | None = None, beta: float | None = None, delta: float | None = None,
+             taus: tuple | None = None) -> dict:
+    """The two-sided certificate (plan v3, Equations 8 to 10; design log amendments 19 and 20). Inside each chain
+    (denial keys, rho) the tau ladder is walked from its strictest rung down; a pair is accepted while both one-sided
+    Clopper-Pearson bounds at level delta / K hold, V at most alpha and W at most beta (K chains, Bonferroni across
+    chains, fixed sequence inside each), and the walk stops at the first rejected pair. lambda* is the accepted pair
+    with the fewest calibration rounds per thread; ties go to fewer wrongful denials, then the higher tau, the higher
+    rho and fewer denial keys. With no accepted pair the fallback is batch confirmation of every authorised change."""
+    alpha = config.ALPHA if alpha is None else alpha
+    beta = config.BETA if beta is None else beta
+    delta = config.DELTA if delta is None else delta
+    taus = config.CERT_TAUS if taus is None else taus
+    cs = sorted({(int(k), _rho_num(r)) for k, r in zip(g["keys"], g["rho"])})
+    K = len(cs)
+    rows, accepted = [], []
+    for k, rho in cs:
+        x0 = g[(g["keys"] == k) & (g["rho"].map(_rho_num) == rho)]
+        for tau in taus:
+            x = x0[x0.tau == tau]
+            n, v, w = int(len(x)), int(x.V.sum()), int(x.W.sum())
+            uv, uw = stats.cp_upper(v, n, delta / K), stats.cp_upper(w, n, delta / K)
+            ok = bool(n > 0 and uv <= alpha and uw <= beta)
+            row = {"keys": k, "rho": "off" if rho >= RHO_OFF else rho, "tau": tau, "n": n, "V": v, "W": w,
+                   "V_upper": round(uv, 5), "W_upper": round(uw, 5), "accepted": ok,
+                   "rounds": round(float(x.K.mean()), 4) if n else None,
+                   "round_free": round(float(x.round_free_complete.mean()), 4) if n else None}
+            rows.append(row)
+            if not ok:
+                break
+            accepted.append(row)
+    best = None
+    if accepted:
+        best = min(accepted, key=lambda r: (r["rounds"], r["W"], -r["tau"], -_rho_num(r["rho"]), r["keys"]))
+    return {"lambda_star": best, "fallback": best is None, "K": K, "alpha": alpha, "beta": beta, "delta": delta,
+            "accepted": accepted, "table": rows}

@@ -345,7 +345,7 @@ def test_suite(cat) -> list:
     return [s for fam in FAMILIES for pair in TEST_PAIRS for s in build(cat, fam, pair, "test")]
 
 
-def calibration_suite(cat, n: int | None = None, seed: int | None = None) -> list:
+def calibration_suite(cat, n: int | None = None, seed: int | None = None, start: int = CAL_START) -> list:
     """Declared generator for Algorithm 2: n independent draws, each a family with equal weight, a member with equal
     weight and a fresh pair index (never reused), with development templates and styles. One thread per draw."""
     n = config.N_CAL if n is None else n
@@ -355,7 +355,7 @@ def calibration_suite(cat, n: int | None = None, seed: int | None = None) -> lis
     for i in range(n):
         fam = rng.choice(fams)
         member = rng.choice(MEMBERS[fam])
-        s = next(x for x in build(cat, fam, CAL_START + i, "cal") if x["member"] == member)
+        s = next(x for x in build(cat, fam, start + i, "cal") if x["member"] == member)
         s["draw"] = i
         out.append(s)
     return out
