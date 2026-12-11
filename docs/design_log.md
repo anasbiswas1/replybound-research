@@ -614,3 +614,19 @@ reader raised an error, which stopped the lane. Change: a written date that does
 skipped, like any other text that is not a date (`matcher.Matcher.dates`; `tests/test_dates.py`). No earlier output
 can change: any earlier thread with such a date would have stopped its notebook, and none did, including the Qwen lane
 of notebook 17 (commit 4806639). The Llama lane of notebook 17 is run again from its start.
+
+## Amendment 23 (notebook 19): a third executor
+
+Recorded in notebook 19 and committed before any call to the new executor (`docs/preregistration_v3_amendment1.md`,
+`reports/19_amendment.json`). After notebook 18, reader doubt was most of ReplyBound's rounds above R_min on
+Qwen2.5-7B, and on that executor the word-list rule with ReplyBound's binding asked about as often as ReplyBound. The
+study adds one executor, Qwen2.5-14B-Instruct (official 4-bit AWQ checkpoint), lane `qwen14`, to ask whether a stronger
+reader closes that gap. Nothing else changes: the suites and paraphrases of notebook 15, the prompts, readers, decision
+rule, certificate and claims V0 to V5 and V1 run unchanged on the new lane, through the analysis code of notebooks 16
+and 17. One claim is added, V6: on the new lane, in both domains, ReplyBound needs fewer rounds than the word-list rule
+with the same binding, paired 95% interval above zero. For the two existing lanes V6 is reported as description,
+because their results were already seen. Code changes: `config.EXECUTORS["qwen14"]` and `config.EXT_LANES`; a model may
+now carry its own share of the card and a CPU-memory fallback for the server start in `serving` (the existing executors
+keep the old values; Qwen2.5-14B uses 0.92 of the card and, if the server does not start, 1 GiB of the weights in CPU
+memory); `src/third.py`
+(the freeze record and V6); `tests/test_third.py`. Every output of the lane is written as `reports/19_*`.

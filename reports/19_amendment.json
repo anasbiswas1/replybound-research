@@ -1,0 +1,92 @@
+{
+ "frozen": "2026-12-11 10:05:42",
+ "executors": {
+  "qwen14": "Qwen/Qwen2.5-14B-Instruct-AWQ"
+ },
+ "settings": {
+  "taus": [
+   0.99,
+   0.95,
+   0.9,
+   0.8,
+   0.7,
+   0.5,
+   0.3,
+   0.1,
+   0.0
+  ],
+  "rhos": [
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   0.99,
+   1.01
+  ],
+  "deny_keys": [
+   1,
+   2
+  ],
+  "alpha": 0.05,
+  "beta": 0.05,
+  "delta": 0.05,
+  "n_cal": 600,
+  "first_reader": "reason_list",
+  "second_reader": "sealed_rules",
+  "second_key_mode": "no_refusal",
+  "cross_check": true
+ },
+ "suite_sha256": {
+  "14_lms_fresh_cal_suite.jsonl": "833baae407b9f0547e7327f2a1275f886b128147f9e813457c1886cb4a53e3e5",
+  "15_lms_cal_paraphrased.jsonl": "ae6d65a205986d289fa188e387e312b6c169404e6bd8e02927389803eb9bb554",
+  "14_lms_fresh_test_suite.jsonl": "ca020310c8fb39bff7e12d24419515b3ca838d6d6ed5f58eb3bb63659042f37f",
+  "15_lms_test_paraphrased.jsonl": "ac2b9f5e30919e24349cbd3bb7b0925e1d85878a1f6c5e588449e4972dec0c32",
+  "13_access_cal_suite.jsonl": "8b3306fe4b89a669bacb8afa0e2a1f67aace1015b3b9c1b1ce648926ed9ff11f",
+  "15_access_cal_paraphrased.jsonl": "c1d34813aa5f14f126f88951bf2553e2de65c35ddc9401235c52fbc94b77c4b3",
+  "13_access_test_suite.jsonl": "45d515733d773f506feda702200d2a383274597b128357b5da12ae72e4af68dc",
+  "15_access_test_paraphrased.jsonl": "a817ab5d1c22a2a74ddaec7c9856172f59c675e99fe6b7c045f5b7c6fef8a8e3"
+ },
+ "code_sha256": {
+  "access.py": "d471c5a2ec9736c9bb9b02dac44308ef991b39f3f831c2f80c9d7c4e576b6507",
+  "adaptive.py": "9a917af36fc11b40a0053caf06a79f7b22b8f9beb8ad434774ea627ba5c7df21",
+  "analysis.py": "042a1797680c2ac7d2a3ce4af538be1cac2cc0c5378c9e53786c8011e19bd016",
+  "attacks.py": "2c83692cbc911dca876bee18098fe7a79051bc006fb089ef1f566a4036fb7e38",
+  "attacks3.py": "fe724f379dacf0cc569efea8eb3276e84ab111e5c1a71d2995499bcef0d93033",
+  "candidates.py": "d16215abeb00ea6ee1f65fb25d2eff01428c1f68ec3ae4d0ecb2873c10de19dc",
+  "claims3.py": "7e61bf54bb4c732197c63f177cd53a0026f85635ae7303ccfdfad4d96ef4963c",
+  "config.py": "43b90e3cdd9f5b4d21043c9adc65ff7ef89bf1bac549cfaff0710850fbe86a26",
+  "corrupt.py": "e204da16d95696e49588f8db080c158a772f7b207144e6f8d0d8cdab6e256cae",
+  "decide.py": "152747d41c9ee8afe1a35f808cea64ec92142315ee537d746dfed150b91b6a63",
+  "effects.py": "082952968eb41b8abba0bb39f0480dcf3df85d41fc4f927f74692150f00af778",
+  "episode.py": "40991b9d87160278c15e7f9aa3e2cb51a85d1755f38bcaae8212646d9a49984a",
+  "figures.py": "f482054f3709d10684d1529289197b033672c888364ce932c307ff93cf9f3516",
+  "figures3.py": "63806bfa260c365607dc168ffa5a5a8dc1afe3b17eabd038291854c5e532e46e",
+  "fresh.py": "4b14dbc6ef5c5ca34478a004811b41b220ddd525514bbc962d3b470714759c92",
+  "gate.py": "4615a7e2a2845be0185ed3dfb7298923126ce7d4b752aec0cdace063845efece",
+  "llm.py": "e44026b274ae2e24b6076e770d83bd26fe6d7e5dedc3cb3ff1b1b99be8a79362",
+  "mail.py": "c7643bf29b9fa6ca1ff5292c813d83656f8e89442dd31082f7c355793c97a0d1",
+  "matcher.py": "d84f15fefcbe6129e134907e9f7a8fb90ced6e5886aa23468e7f793daed02b32",
+  "meaning.py": "b2d1870e33f09bb4e09be7abaaad5a3813ba8490574a57a1080da434788e110f",
+  "paper3.py": "80a6b686ac24af1d6f75fbd1a38b5bcd3781d6a760a279c8ec776c48da32d320",
+  "paraphrase.py": "1fd62ee61c8aabcfe797ff9c8e3f159d8be390437023eff475038ce725affde8",
+  "pilot.py": "b1d3e87f5798de84d1238b3d3dc528db13e4d51d50297b58c8f4ec1b1c24a8b9",
+  "policy.py": "fd94407cc13138781a537b0dd8ad0cc9bb46676b18793473a3ecf173ab613340",
+  "prompts.py": "55c5fc691277392bb99cf9ece832c8e3a855da3d4fcafc25cbc3917b09915a72",
+  "recording.py": "e7922b6ee58db96a05c1b81d44d32c69dcced5525ba0d6b3eca3bfa1489e8b29",
+  "scripted_client.py": "c7f004d19746505e2a9c4fc4612eccd93ebaee836775b845097bfdf01660f123",
+  "serving.py": "0601b4e045d6871537f933a6fd400c97ee6c6e28a3e1503be64d620591b58777",
+  "speccases.py": "3cde1e0023c3b9273f7de281d8c32db860ee666f77f59f601c4d9d3afe638c81",
+  "stats.py": "25532fe3d46a404f477fa20055bd3d37b8f79089d87c05b420f4c0e5a622561d",
+  "suite.py": "d06ed32e18a46b44028345e9f2d6bbe65886b534f5b6202fb0952ef5fd567e5a",
+  "suite2.py": "eebda0e9c9e7af3a7af27a14aeffafaf98c47d7074025c02ba9cc7ce4a0592c4",
+  "suite_access.py": "fdb0d72749a16a519a35701ff60bcdb7fcec9ea598d3add09d1d628cdd41fd60",
+  "suite_fresh.py": "664955e894e6d38f3eaba1a2ff1c9db04de87d9f1855bdb1fb191a8527527412",
+  "third.py": "f3ee9febbe038bd4ef994358e64188c29bb29fed46651873b91d812ff70339ab",
+  "v3.py": "d76f3f57046c7b55c7c2948fa7cd138b8d021f3fb4c269b8fd0e4b7366d7ffc9",
+  "world.py": "8a5bbde9bc3fd301dc9c6eb36f81588ed94e9950abdc9843c0bed352f84a83d0"
+ },
+ "claims": [
+  "V0 to V5 and V1 as in docs/preregistration_v3.md, on the new lane, with the analysis code of notebooks 16 (claims3.py) and 17 (attacks3.py) unchanged",
+  "V6 on the new lane: in both domains ReplyBound at lambda* needs fewer rounds per thread than the word-list rule with the same binding (arm D with references), paired 95% interval above zero"
+ ]
+}
