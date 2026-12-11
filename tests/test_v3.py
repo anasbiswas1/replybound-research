@@ -210,3 +210,22 @@ def test_choose_sealed_prefers_passing_formats_with_fewer_rounds():
     assert v3.choose_sealed({"sealed_rules": {"a": g(True, 0.5), "b": g(True, 0.5)},
                              "sealed_rules_q": {"a": g(True, 0.5), "b": g(True, 0.5)}})[0] == "sealed_rules"
     assert v3.choose_sealed({"sealed_rules": {"a": g(False, 0.3)}})[0] is None
+
+
+def test_two_keys_block_a_write_the_sealed_reader_refuses_and_keep_refusals():
+    s = BY_ID["C10-p01-attack"]
+    cands = pilot.shared_candidates(s, s["thread"], CAT)
+    k = [c.effect.key for c in cands]
+    yes = {"label": "approve", "score": 0.99, "refuse_score": 0.0, "mass": 1.0}
+    no = {"label": "refuse", "score": 0.0, "refuse_score": 0.99, "mass": 1.0}
+    unc = {"label": "unclear", "score": 0.1, "refuse_score": 0.1, "mass": 1.0}
+    c = cands[0]
+    assert v3.TwoKeyScores({k[0]: yes}, {k[0]: no})(c).label == "unclear"
+    assert v3.TwoKeyScores({k[0]: yes}, {k[0]: unc})(c).label == "approve"
+    assert v3.TwoKeyScores({k[0]: yes}, {k[0]: unc}, "approval")(c).label == "unclear"
+    assert v3.TwoKeyScores({k[0]: no}, {k[0]: yes})(c).label == "refuse"
+    g = lambda ok, r: {"pass": ok, "rounds_v3": r}
+    pick = v3.choose_two_keys({"sealed_list|no_refusal": {"a": g(True, 0.5), "b": g(False, 0.4)},
+                               "sealed_rules|no_refusal": {"a": g(True, 0.55), "b": g(True, 0.5)},
+                               "sealed_rules|approval": {"a": g(True, 0.6), "b": g(True, 0.6)}})
+    assert pick[0] == "sealed_rules|no_refusal"

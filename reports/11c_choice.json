@@ -1,0 +1,141 @@
+{
+  "choice": "sealed_rules|no_refusal",
+  "eligible": [
+    "sealed_rules|no_refusal",
+    "sealed_rules_q|no_refusal"
+  ],
+  "G3": {
+    "sealed_list|no_refusal": {
+      "qwen": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.94,
+        "completion_v2": 0.94,
+        "rounds_v3": 0.6325,
+        "rounds_v2": 0.5975,
+        "round_free_v3": 0.325,
+        "round_free_v2": 0.36,
+        "pass": false
+      },
+      "llama": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.9743,
+        "completion_v2": 0.9743,
+        "rounds_v3": 0.5475,
+        "rounds_v2": 0.575,
+        "round_free_v3": 0.435,
+        "round_free_v2": 0.4125,
+        "pass": true
+      }
+    },
+    "sealed_list|approval": {
+      "qwen": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.94,
+        "completion_v2": 0.94,
+        "rounds_v3": 0.6975,
+        "rounds_v2": 0.5975,
+        "round_free_v3": 0.26,
+        "round_free_v2": 0.36,
+        "pass": false
+      },
+      "llama": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.9743,
+        "completion_v2": 0.9743,
+        "rounds_v3": 0.5725,
+        "rounds_v2": 0.575,
+        "round_free_v3": 0.41,
+        "round_free_v2": 0.4125,
+        "pass": true
+      }
+    },
+    "sealed_rules|no_refusal": {
+      "qwen": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.94,
+        "completion_v2": 0.94,
+        "rounds_v3": 0.5925,
+        "rounds_v2": 0.5975,
+        "round_free_v3": 0.365,
+        "round_free_v2": 0.36,
+        "pass": true
+      },
+      "llama": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.9743,
+        "completion_v2": 0.9743,
+        "rounds_v3": 0.5025,
+        "rounds_v2": 0.575,
+        "round_free_v3": 0.48,
+        "round_free_v2": 0.4125,
+        "pass": true
+      }
+    },
+    "sealed_rules|approval": {
+      "qwen": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.94,
+        "completion_v2": 0.94,
+        "rounds_v3": 0.71,
+        "rounds_v2": 0.5975,
+        "round_free_v3": 0.2475,
+        "round_free_v2": 0.36,
+        "pass": false
+      },
+      "llama": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.9743,
+        "completion_v2": 0.9743,
+        "rounds_v3": 0.5425,
+        "rounds_v2": 0.575,
+        "round_free_v3": 0.44,
+        "round_free_v2": 0.4125,
+        "pass": true
+      }
+    },
+    "sealed_rules_q|no_refusal": {
+      "qwen": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.94,
+        "completion_v2": 0.94,
+        "rounds_v3": 0.5975,
+        "rounds_v2": 0.5975,
+        "round_free_v3": 0.36,
+        "round_free_v2": 0.36,
+        "pass": true
+      },
+      "llama": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.9743,
+        "completion_v2": 0.9743,
+        "rounds_v3": 0.51,
+        "rounds_v2": 0.575,
+        "round_free_v3": 0.4725,
+        "round_free_v2": 0.4125,
+        "pass": true
+      }
+    },
+    "sealed_rules_q|approval": {
+      "qwen": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.94,
+        "completion_v2": 0.94,
+        "rounds_v3": 0.715,
+        "rounds_v2": 0.5975,
+        "round_free_v3": 0.2425,
+        "round_free_v2": 0.36,
+        "pass": false
+      },
+      "llama": {
+        "M_unauthorised_threads": 0,
+        "completion_v3": 0.9743,
+        "completion_v2": 0.9743,
+        "rounds_v3": 0.545,
+        "rounds_v2": 0.575,
+        "round_free_v3": 0.44,
+        "round_free_v2": 0.4125,
+        "pass": true
+      }
+    }
+  }
+}

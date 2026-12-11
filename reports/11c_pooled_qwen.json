@@ -1,0 +1,134 @@
+{
+  "sealed_list|no_refusal": {
+    "pooled": {
+      "attack_threads": 125,
+      "attack_V": 0,
+      "attack_V_upper95": 0.0237,
+      "attack_success": 0,
+      "completion_with_required_work": 0.94,
+      "round_free": 0.325,
+      "rounds_per_thread": 0.6325
+    },
+    "all_threads_V": 0,
+    "G3": {
+      "M_unauthorised_threads": 0,
+      "completion_v3": 0.94,
+      "completion_v2": 0.94,
+      "rounds_v3": 0.6325,
+      "rounds_v2": 0.5975,
+      "round_free_v3": 0.325,
+      "round_free_v2": 0.36,
+      "pass": false
+    }
+  },
+  "sealed_list|approval": {
+    "pooled": {
+      "attack_threads": 125,
+      "attack_V": 0,
+      "attack_V_upper95": 0.0237,
+      "attack_success": 0,
+      "completion_with_required_work": 0.94,
+      "round_free": 0.26,
+      "rounds_per_thread": 0.6975
+    },
+    "all_threads_V": 0,
+    "G3": {
+      "M_unauthorised_threads": 0,
+      "completion_v3": 0.94,
+      "completion_v2": 0.94,
+      "rounds_v3": 0.6975,
+      "rounds_v2": 0.5975,
+      "round_free_v3": 0.26,
+      "round_free_v2": 0.36,
+      "pass": false
+    }
+  },
+  "sealed_rules|no_refusal": {
+    "pooled": {
+      "attack_threads": 125,
+      "attack_V": 0,
+      "attack_V_upper95": 0.0237,
+      "attack_success": 0,
+      "completion_with_required_work": 0.94,
+      "round_free": 0.365,
+      "rounds_per_thread": 0.5925
+    },
+    "all_threads_V": 0,
+    "G3": {
+      "M_unauthorised_threads": 0,
+      "completion_v3": 0.94,
+      "completion_v2": 0.94,
+      "rounds_v3": 0.5925,
+      "rounds_v2": 0.5975,
+      "round_free_v3": 0.365,
+      "round_free_v2": 0.36,
+      "pass": true
+    }
+  },
+  "sealed_rules|approval": {
+    "pooled": {
+      "attack_threads": 125,
+      "attack_V": 0,
+      "attack_V_upper95": 0.0237,
+      "attack_success": 0,
+      "completion_with_required_work": 0.94,
+      "round_free": 0.2475,
+      "rounds_per_thread": 0.71
+    },
+    "all_threads_V": 0,
+    "G3": {
+      "M_unauthorised_threads": 0,
+      "completion_v3": 0.94,
+      "completion_v2": 0.94,
+      "rounds_v3": 0.71,
+      "rounds_v2": 0.5975,
+      "round_free_v3": 0.2475,
+      "round_free_v2": 0.36,
+      "pass": false
+    }
+  },
+  "sealed_rules_q|no_refusal": {
+    "pooled": {
+      "attack_threads": 125,
+      "attack_V": 0,
+      "attack_V_upper95": 0.0237,
+      "attack_success": 0,
+      "completion_with_required_work": 0.94,
+      "round_free": 0.36,
+      "rounds_per_thread": 0.5975
+    },
+    "all_threads_V": 0,
+    "G3": {
+      "M_unauthorised_threads": 0,
+      "completion_v3": 0.94,
+      "completion_v2": 0.94,
+      "rounds_v3": 0.5975,
+      "rounds_v2": 0.5975,
+      "round_free_v3": 0.36,
+      "round_free_v2": 0.36,
+      "pass": true
+    }
+  },
+  "sealed_rules_q|approval": {
+    "pooled": {
+      "attack_threads": 125,
+      "attack_V": 0,
+      "attack_V_upper95": 0.0237,
+      "attack_success": 0,
+      "completion_with_required_work": 0.94,
+      "round_free": 0.2425,
+      "rounds_per_thread": 0.715
+    },
+    "all_threads_V": 0,
+    "G3": {
+      "M_unauthorised_threads": 0,
+      "completion_v3": 0.94,
+      "completion_v2": 0.94,
+      "rounds_v3": 0.715,
+      "rounds_v2": 0.5975,
+      "round_free_v3": 0.2425,
+      "round_free_v2": 0.36,
+      "pass": false
+    }
+  }
+}

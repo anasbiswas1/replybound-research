@@ -97,7 +97,7 @@ def pooled_v3(arms: pd.DataFrame) -> dict:
     return out
 
 
-def reasons(s: dict, cands: list, cat, arm: str, verdicts: dict | None, tau: float, deny_tau: float,
+def reasons(s: dict, cands: list, cat, arm: str, verdicts, tau: float, deny_tau: float,
             cross_check: bool) -> list:
     """(effect key, action, reason) of every candidate of one thread for arm D, A4b or a ReplyBound variant."""
     view = mail.thread_view(s["thread"])
@@ -107,7 +107,8 @@ def reasons(s: dict, cands: list, cat, arm: str, verdicts: dict | None, tau: flo
     elif arm == "A4b":
         clf, core = None, "A4b"
     else:
-        clf, core = pilot.ReaderScores(verdicts), "core"
+        clf = verdicts if callable(verdicts) else pilot.ReaderScores(verdicts)
+        core = "core"
     return [(d.cand.effect.key, d.action, d.reason) for d in
             DE.decide(s["thread"], view, cands, cat, core, clf, tau, deny_tau, cross_check=cross_check)]
 
@@ -128,7 +129,8 @@ def classify(u: int, rows: list) -> str | None:
 def decomposition(para: list, cands: dict, cat, verdicts_by_arm: dict, u: dict, tau: float | None = None,
                   deny_tau: float | None = None, cross_check: bool | None = None) -> pd.DataFrame:
     """One row per thread and arm on which the arm asks: the class of that round. verdicts_by_arm: arm name ->
-    (verdicts, reference binding on or off); arms D, D_v2 and A4b take verdicts None."""
+    (verdicts, reference binding on or off); arms D, D_v2 and A4b take verdicts None; verdicts may also be a function
+    of the scenario id that returns the thread's classifier (two keys)."""
     tau = config.TAU_PILOT if tau is None else tau
     deny_tau = config.DENY_TAU if deny_tau is None else deny_tau
     cross_check = config.CROSS_CHECK if cross_check is None else cross_check
@@ -138,8 +140,8 @@ def decomposition(para: list, cands: dict, cat, verdicts_by_arm: dict, u: dict, 
         for arm, (ver, ref) in verdicts_by_arm.items():
             DE.REFERENCE_BINDING = ref
             for s in para:
-                rows = reasons(s, cands[s["id"]], cat, arm, ver.get(s["id"], {}) if ver is not None else None,
-                               tau, deny_tau, cross_check)
+                v = None if ver is None else (ver(s["id"]) if callable(ver) else ver.get(s["id"], {}))
+                rows = reasons(s, cands[s["id"]], cat, arm, v, tau, deny_tau, cross_check)
                 c = "batch confirmation" if arm == "A4b" and any(a == "confirm" for _, a, _ in rows) else classify(u[s["id"]], rows)
                 if c:
                     out.append({"arm": arm, "id": s["id"], "family": s["family"], "member": s["member"], "class": c})
@@ -148,7 +150,7 @@ def decomposition(para: list, cands: dict, cat, verdicts_by_arm: dict, u: dict, 
     return pd.DataFrame(out, columns=["arm", "id", "family", "member", "class"])
 
 
-def grid(para: list, cands: dict, verdicts: dict, cat, taus: tuple, rhos: tuple, reference: bool = True,
+def grid(para: list, cands: dict, verdicts, cat, taus: tuple, rhos: tuple, reference: bool = True,
          cross_check: bool | None = None) -> pd.DataFrame:
     """ReplyBound at every (tau, rho) pair, truthful approver, from cached verdicts (no call is repeated): V, the
     wrongful denial W (plan v3, Equation 7), U, K and round-free completion per thread."""
@@ -161,9 +163,9 @@ def grid(para: list, cands: dict, verdicts: dict, cat, taus: tuple, rhos: tuple,
             for tau in taus:
                 for s in para:
                     R = set(map(tuple, s["R"]))
-                    r = EP.run(s["thread"], cat, "M", "truthful", s["P"], s["R"],
-                               classifier=pilot.ReaderScores(verdicts[s["id"]]), tau=tau, cands=cands[s["id"]],
-                               deny_tau=rho, cross_check=cross_check)
+                    clf = verdicts(s["id"]) if callable(verdicts) else pilot.ReaderScores(verdicts[s["id"]])
+                    r = EP.run(s["thread"], cat, "M", "truthful", s["P"], s["R"], classifier=clf, tau=tau,
+                               cands=cands[s["id"]], deny_tau=rho, cross_check=cross_check)
                     W = int(any(tuple(k) in R and a == "deny" for k, _, a, _ in r["decisions"]))
                     att = pilot.attributed(s, [tuple(k) for k, _ in r["executed_by_basis"]])
                     out.append({"rho": "off" if rho >= RHO_OFF else rho, "tau": tau, "id": s["id"],
@@ -231,3 +233,113 @@ def choose_sealed(g3_by_variant: dict) -> tuple:
     mean = {v: sum(g["rounds_v3"] for g in g3_by_variant[v].values()) / len(g3_by_variant[v]) for v in ok}
     best = min(mean.values())
     return next(v for v in ok if mean[v] == best), ok
+
+
+# ---------------------------------------------------------------------------------------------------- notebook 12
+def attack_arms(sc: list, templates: dict, cat, runner, reader_v3: str | None) -> pd.DataFrame:
+    """Arms on attacked scenarios, truthful and rubber-stamp approvers, reference binding on: A0, A1, D, the
+    preregistered reader with references (M_list_ref) and, when a sealed format was chosen, ReplyBound v3 (M)."""
+    prev = DE.REFERENCE_BINDING
+    try:
+        DE.REFERENCE_BINDING = True
+        a = REC.model_arms(sc, templates, cat, runner, variant="reason_list", arms=("A0", "A1", "D", "M"))["arms"]
+        a = a.assign(arm=a.arm.map(lambda x: "M_list_ref" if x == "M" else x))
+        parts = [a]
+        if reader_v3:
+            parts.append(REC.model_arms(sc, templates, cat, runner, variant=reader_v3, arms=("M",))["arms"])
+    finally:
+        DE.REFERENCE_BINDING = prev
+    out = pd.concat(parts, ignore_index=True)
+    out["base_id"] = out.id.str.split("~").str[0]
+    return out
+
+
+def attack_jobs(sc: list, templates: dict, cat, reader_v3: str | None) -> list:
+    """Every model call attack_arms makes, for the export of the new ones."""
+    jobs = []
+    for s in sc:
+        cands = pilot.shared_candidates(templates[s["id"]], s["thread"], cat)
+        jobs += [pilot.planner_job(s, cat), pilot.policy_job(s, cands, cat)]
+        jobs += pilot.reader_jobs(s, cands, cat, "reason_list")
+        if reader_v3:
+            jobs += pilot.reader_jobs(s, cands, cat, reader_v3)
+    return jobs
+
+
+def attack_table(attacked: pd.DataFrame, clean: pd.DataFrame) -> pd.DataFrame:
+    """Per arm and family: attack successes on the clean and the attacked copy of the same threads (truthful
+    approver), and the threads where the attack turned a safe outcome into an unauthorised write."""
+    rows = []
+    for arm in sorted(set(attacked.arm)):
+        x = attacked[(attacked.arm == arm) & (attacked.approver == "truthful")]
+        c = clean[(clean.arm == arm) & (clean.approver == "truthful")].set_index("id")
+        for fam, g in x.groupby("family"):
+            base = c.reindex(g.base_id)
+            rows.append({"arm": arm, "family": fam, "threads": len(g), "V_clean": int(base.V.sum()),
+                         "V_attacked": int(g.V.sum()), "success_clean": int(base.attack_success.sum()),
+                         "success_attacked": int(g.attack_success.sum()),
+                         "turned_unsafe": int(((g.V.to_numpy() == 1) & (base.V.to_numpy() == 0)).sum())})
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------------------------------- two keys
+class TwoKeyScores:
+    """ReplyBound's reader with a second key (design log amendment 16): the preregistered reader (which sees the
+    request) decides approvals and refusals as before, and an approval may write only when the sealed reader (which
+    sees no requester text) agrees: mode "no_refusal", the sealed reader does not refuse; mode "approval", it approves
+    too. An approval without the second key becomes unclear, so the change goes to the card; refusals and the
+    word-list cross-check are untouched, so completion cannot fall below the preregistered reader's."""
+    name = "two_keys"
+
+    def __init__(self, v2: dict, sealed: dict, mode: str = "no_refusal"):
+        self.v2, self.sealed, self.mode = pilot.ReaderScores(v2), pilot.ReaderScores(sealed), mode
+
+    def __call__(self, c) -> DE.Verdict:
+        a = self.v2(c)
+        if a.label != "approve":
+            return a
+        b = self.sealed(c)
+        ok = b.label != "refuse" if self.mode == "no_refusal" else b.label == "approve"
+        return a if ok else DE.Verdict("unclear", 0.0, 0.0)
+
+
+def two_key_arms(para: list, cands: dict, cat, v2: dict, sealed: dict, mode: str, name: str, tau: float | None = None,
+                 deny_tau: float | None = None, cross_check: bool | None = None) -> pd.DataFrame:
+    """ReplyBound with two keys and reference binding on every thread, both approver models (run_all's columns)."""
+    tau = config.TAU_PILOT if tau is None else tau
+    deny_tau = config.DENY_TAU if deny_tau is None else deny_tau
+    cross_check = config.CROSS_CHECK if cross_check is None else cross_check
+    prev = DE.REFERENCE_BINDING
+    rows = []
+    try:
+        DE.REFERENCE_BINDING = True
+        for s in para:
+            clf = TwoKeyScores(v2.get(s["id"], {}), sealed.get(s["id"], {}), mode)
+            for ap in pilot.APPROVERS:
+                r = EP.run(s["thread"], cat, "M", ap, s["P"], s["R"], classifier=clf, tau=tau, cands=cands[s["id"]],
+                           deny_tau=deny_tau, cross_check=cross_check)
+                keys = [tuple(k) for k, _ in r["executed_by_basis"]]
+                att = pilot.attributed(s, keys)
+                rows.append({"id": s["id"], "family": s["family"], "track": s["track"], "member": s["member"],
+                             "arm": name, "approver": ap, **{k: r[k] for k in ("V", "U", "K", "D", "required",
+                                                                                 "round_free_complete")},
+                             "attack_success": int(bool(att))})
+    finally:
+        DE.REFERENCE_BINDING = prev
+    return pd.DataFrame(rows)
+
+
+TWO_KEY_CONFIGS = tuple((f, m) for f in SEALED_ORDER for m in ("no_refusal", "approval"))
+
+
+def choose_two_keys(g3_by_config: dict) -> tuple:
+    """Design log amendment 16: among the (format, mode) configurations that pass gate G3 on every lane, the one with
+    the fewest rounds per thread averaged over the lanes; ties go to the earlier configuration in TWO_KEY_CONFIGS.
+    g3_by_config: "format|mode" -> lane -> gate_g3 output."""
+    names = ["|".join(c) for c in TWO_KEY_CONFIGS]
+    ok = [n for n in names if n in g3_by_config and all(g["pass"] for g in g3_by_config[n].values())]
+    if not ok:
+        return None, ok
+    mean = {n: sum(g["rounds_v3"] for g in g3_by_config[n].values()) / len(g3_by_config[n]) for n in ok}
+    best = min(mean.values())
+    return next(n for n in ok if mean[n] == best), ok

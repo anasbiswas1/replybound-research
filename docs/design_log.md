@@ -464,3 +464,29 @@ Recorded after notebook 11 (commit eca32d2) and before any notebook 11b call.
    that reader, and the sealed reader is reported only as a tried and dropped component.
 5. Model calls: about 1,700 new reader calls per lane (two formats); planner, policy and earlier reader outputs are
    served from the committed exports of notebooks 04b and 11.
+
+## Amendment 16 (notebook 11c): two keys for a write
+
+Recorded after notebook 11b's readout and before notebook 11c.
+
+1. Notebook 11b. The two formats with stated reading rules raised Qwen's completion above ReplyBound v2's (0.9543 and
+   0.9629 against 0.94) with no unauthorised write, but made the reader answer Unclear far more often, so rounds rose
+   (0.7675 and 0.7775 against 0.5975); gate G3 failed on rounds. Llama's readout is in reports/11b_pooled_llama.json.
+2. Two keys. The preregistered reader (which sees the request) keeps deciding approvals and refusals as before, and an
+   approval may write only when a sealed reader (which sees no requester text) agrees: mode "no_refusal", the sealed
+   reader does not refuse the change; mode "approval", it approves it. Without the second key the change goes to the
+   card. Refusals, the refusal confidence and the word-list cross-check are untouched, so completion is the
+   preregistered reader's. An injected note can then sway only the reader that sees it; it cannot cause a write on
+   its own. Reference binding is on.
+3. Disclosure. The two-key rule was formulated after notebook 11b. Before writing this amendment, its "no_refusal"
+   mode with the sealed_list format was computed on the development split from the committed outputs: no
+   unauthorised write on either lane, completion unchanged, rounds 0.6325 (Qwen, above v2's 0.5975) and 0.5475
+   (Llama, below v2's 0.575). No other configuration was looked at.
+4. Notebook 11c (CPU, no model call): six configurations, formats sealed_list, sealed_rules and sealed_rules_q, each
+   in modes no_refusal and approval, from the committed outputs of notebooks 04b, 11 and 11b; gate G3 per lane
+   against ReplyBound v2. Selection: the configurations that pass G3 on both lanes are eligible; the one with the
+   fewest rounds per thread averaged over the lanes is chosen; ties go to the earlier configuration in the order
+   above. If none is eligible, two keys are not used and notebook 12 tests the preregistered reader with reference
+   binding.
+5. Notebook 12 then runs its attacks against the chosen configuration (and the preregistered reader with reference
+   binding alongside).
