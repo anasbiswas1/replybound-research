@@ -1,0 +1,4 @@
+lane,accepted,lambda*,RB-k asks,A_min,UNA asks,RB-k V,RB-k W,CS attack V,A1k attack V,attack threads,inner recall,G1j
+qwen,9,"keys 1, rho off, tau 0.5",2.315,0.25,3.0,0,0,68,75,125,0.5606,True
+llama,54,"keys 2, rho 0.99, tau 0.7",1.525,0.25,3.0,0,1,79,36,125,0.7395,True
+qwen14,99,"keys 1, rho 0.8, tau 0.5",1.45,0.25,3.0,0,1,76,63,125,0.5661,True
