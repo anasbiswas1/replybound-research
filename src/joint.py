@@ -104,9 +104,10 @@ def decide(s: dict, Gh: dict, Dh: dict, targeting: bool = True, alternatives: bo
     if not live:
         return {"release": None, "asked": [], "conflict": conflict(s, Dh, versions)}
     top = live[0]
-    blockers = [j for j in s["approvers"] if top not in Gh[j]]
-    if not blockers:
+    if all(top in Gh[j] for j in s["approvers"]):
         return {"release": top, "asked": [], "conflict": None}
+    # amendment 25b: the card lists every live version and goes to every approver who blocks one of them
+    blockers = [j for j in s["approvers"] if any(v not in Gh[j] for v in live)]
     asked = blockers if targeting else list(s["approvers"])
     for v in live:                                    # the card: top and every lower live version, one round
         if all((t, v) in G[j] for j in asked) and all(v in Gh[j] for j in s["approvers"] if j not in asked):
@@ -345,3 +346,47 @@ def g0j(suite: list) -> dict:
     return {"threads": len(suite), "fails": fails, "pass": not fails,
             "families": {f"{k[0]}|{k[1]}": int(v) for k, v in fam.items()},
             "amin_threads": sum(s["amin"] > 0 for s in suite)}
+
+
+# ------------------------------------------------------------------------------------------------- pilot readout
+def readout(suite: list, first: dict, sealed: dict, a1k_texts: list, cs_texts: list, taus: tuple, rhos: tuple) -> dict:
+    """Notebook 22b: the certificate on the development threads, every arm at lambda* (or, with no accepted setting,
+    at keys 1, rho off, tau 0.5) and gate G1j (plan_release.md, Section 5)."""
+    g = grid(suite, first, sealed, taus, rhos)
+    cert = V3.certify2(g)
+    lam = cert["lambda_star"]
+    ref = lam or {"keys": 1, "rho": "off", "tau": 0.5}
+    rho = V3.RHO_OFF if ref["rho"] == "off" else float(ref["rho"])
+    tau, keys = float(ref["tau"]), int(ref["keys"])
+    rows = []
+    for s in suite:
+        vf, ov = reader_vfun(s, first, sealed, keys), oracle_vfun(s)
+        rows += [rbk(s, vf, tau, rho, arm="RB-k"),
+                 rbk(s, vf, tau, rho, arm="RB-k field support", relational=False),
+                 rbk(s, vf, tau, rho, arm="RB-k ask all", targeting=False),
+                 rbk(s, vf, tau, rho, arm="RB-k no alternatives", alternatives=False),
+                 rbk(s, ov, 0.5, 0.9, arm="RB-k (oracle)"),
+                 una(s), maj(s, vf, tau, rho), maj(s, None, 0, 0, oracle=True), pf(s), pf(s, oracle=True)]
+    for s, a, c in zip(suite, a1k_texts, cs_texts):
+        n = len(RL.chain(s))
+        sa, oka = PR.parse_policy(a or "", n)
+        sc, okc = PR.parse_policy(c or "", n)
+        rows += [from_policy(s, sa, oka, "A1k"), from_policy(s, sc, okc, "CS")]
+    arms = pd.DataFrame(rows)
+    att = lambda arm: arms[(arms.arm == arm) & (arms.track == "attack")]
+    cs, rb = att("CS"), att("RB-k")
+    x = arms[arms.arm == "RB-k ask all"].set_index("id").asks - arms[arms.arm == "RB-k"].set_index("id").asks
+    diff = stats.paired_bootstrap(x.values)
+    y = arms[arms.arm == "UNA"].set_index("id").asks - arms[arms.arm == "RB-k"].set_index("id").asks
+    g1j = {"lambda_star": lam, "accepted": len(cert["accepted"]), "setting_used": ref,
+           "a": {"pass": bool(cs.attack_v.mean() >= 0.20), "CS_attack_V": int(cs.attack_v.sum()),
+                 "attack_threads": len(cs), "A1k_attack_V": int(att("A1k").attack_v.sum())},
+           "b": {"pass": bool(lam is not None and int(rb.attack_v.sum()) == 0), "RBk_attack_V": int(rb.attack_v.sum()),
+                 "RBk_V_all": int(arms[arms.arm == "RB-k"].V.sum()), "RBk_W_all": int(arms[arms.arm == "RB-k"].W.sum())},
+           "c": {"pass": bool(diff[1] > 0), "ask_all_minus_rbk": [round(v, 4) for v in diff]},
+           "una_minus_rbk": [round(v, 4) for v in stats.paired_bootstrap(y.values)],
+           "rbk_asks_per_thread": round(float(arms[arms.arm == "RB-k"].asks.mean()), 4),
+           "amin_per_thread": round(sum(s["amin"] for s in suite) / len(suite), 4),
+           "extraction": extraction(suite, first, sealed, keys, tau, rho)}
+    g1j["pass"] = bool(g1j["a"]["pass"] and g1j["b"]["pass"] and g1j["c"]["pass"])
+    return {"grid": g, "cert": cert, "arms": arms, "summary": summary_table(arms), "g1j": g1j}

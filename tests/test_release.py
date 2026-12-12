@@ -52,6 +52,27 @@ def test_inheritance_from_the_request():
     assert not RL.supported("Any version can go to the board.", "AUD", "summary", _req())
 
 
+def test_no_inheritance_from_a_condition():
+    """Amendment 26 (25a): the requested version is inherited only from a clause without refusal or condition."""
+    assert not RL.supported("Fine to share it with the auditor, though I would rather not everything goes out.", "AUD",
+                            "full", _req())
+    assert not RL.supported("OK from me for the auditor, as long as nothing sensitive is in it.", "AUD", "full", _req())
+    assert not RL.supported("I am happy for the auditor to see it, within reason.", "AUD", "full", _req())
+    assert RL.supported("Fine to share it with the auditor.", "AUD", "full", _req())
+
+
+def test_card_goes_to_every_blocker_of_a_live_version():
+    """Amendment 26 (25b): the card goes to every approver who blocks a live version, so a lower version can be
+    released after the top one is turned down."""
+    s = next(x for x in DEV if x["family"] == "R9" and x["member"] == "B")
+    x = next(j for j in s["approvers"] if any(r != s["request"]["recipient"] for r, _ in s["G"][j]))
+    y, z = [j for j in s["approvers"] if j != x]
+    Gh = {x: {"redacted"}, y: set(), z: {"full", "redacted"}}
+    Dh = {x: {"summary"}, y: set(), z: set()}
+    d = J.decide(s, Gh, Dh)
+    assert set(d["asked"]) == {x, y} and d["release"] == "redacted"
+
+
 def test_unredacted_is_full_not_redacted():
     assert RL.versions_in("the unredacted copy") == {"full"}
     assert RL.versions_in("the redacted copy") == {"redacted"}

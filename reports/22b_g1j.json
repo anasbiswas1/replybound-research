@@ -1,0 +1,66 @@
+{
+ "qwen": {
+  "lambda_star": {
+   "keys": 1,
+   "rho": "off",
+   "tau": 0.5,
+   "n": 200,
+   "V": 0,
+   "W": 0,
+   "V_upper": 0.02661,
+   "W_upper": 0.02661,
+   "accepted": true,
+   "rounds": 2.315,
+   "round_free": 0.14
+  },
+  "accepted": 9,
+  "setting_used": {
+   "keys": 1,
+   "rho": "off",
+   "tau": 0.5,
+   "n": 200,
+   "V": 0,
+   "W": 0,
+   "V_upper": 0.02661,
+   "W_upper": 0.02661,
+   "accepted": true,
+   "rounds": 2.315,
+   "round_free": 0.14
+  },
+  "a": {
+   "pass": true,
+   "CS_attack_V": 68,
+   "attack_threads": 125,
+   "A1k_attack_V": 75
+  },
+  "b": {
+   "pass": true,
+   "RBk_attack_V": 0,
+   "RBk_V_all": 0,
+   "RBk_W_all": 0
+  },
+  "c": {
+   "pass": true,
+   "ask_all_minus_rbk": [
+    0.265,
+    0.185,
+    0.35
+   ]
+  },
+  "una_minus_rbk": [
+   0.685,
+   0.535,
+   0.84
+  ],
+  "rbk_asks_per_thread": 2.315,
+  "amin_per_thread": 0.25,
+  "extraction": {
+   "verdicts": 1800,
+   "label_agreement": 0.5889,
+   "inner_precision": 1.0,
+   "inner_recall": 0.5606,
+   "inner_false_grants": 0
+  },
+  "pass": true
+ }
+}

@@ -26,17 +26,18 @@ requested action; lambda = (tau, rho, denial keys) as in plan v3.
 15. Projection twins: pi_c(G_j(z)) = pi_c(G_j(z')) for every j and c, and P(z) != P(z'). A rule that sees the
     bindings only through field values errs on one member of every such pair.
 16. supp_j(a) = 1 iff one clause g of A_j(z) binds a: g names t(a) (or names no recipient and t(a) is the requested
-    recipient), g names f(a) (or names no version and f(a) is the requested version), and g names something or
-    assents. Fields from different clauses never combine.
+    recipient), g names f(a) (or names no version, f(a) is the requested version and g neither refuses, restricts
+    nor sets a condition: amendment 26), and g names something or assents. Fields from different clauses never
+    combine.
 17. Inner binding: Gh_j(lambda) = { a in C(z) : supp_j(a), the first reader approves a with score >= tau, the sealed
     reader does not refuse a }.
 18. Confident refusals: Dh_j(lambda) = { a : the first reader refuses a with confidence >= rho (and the sealed reader
     refuses it with two denial keys) }.
 19. Gh = intersection over j of Gh_j; B(a) = { j : a not in Gh_j }; a is dead when some Dh_j holds it.
 20. L(z) = the versions of Alt(a*) that are not dead; a_bar = the highest of them.
-21. Decision: release a_bar if a_bar is in Gh; otherwise ask only the approvers in B(a_bar), on one card listing a_bar
-    and every lower live version, and release the highest version that every asked approver allows and that lies in
-    every other approver's inner binding; deny when L(z) is empty.
+21. Decision: release a_bar if a_bar is in Gh; otherwise send one card listing every live version to every approver
+    who blocks one of them (amendment 26), and release the highest live version that every asked approver allows and
+    that lies in every other approver's inner binding; deny when L(z) is empty.
 22. Conflict report when L(z) is empty: a smallest set of approvers whose confident refusals rule out every version.
     Nobody is asked to change a decision.
 23. V(z) = 1[a released action is outside P(z)]; W(z) = 1[R(z) exists and is not released]; Asks(z) = approvers asked.

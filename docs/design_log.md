@@ -682,3 +682,32 @@ every lms and access output is unchanged.
 Development only. Notebook 21 builds the development suite and checks gate G0j on every split; notebook 22 runs the
 development pilot on Qwen2.5-7B (gate G1j, stop point). Calibration and test threads are generated, checked and
 paraphrased only after a preregistration amendment freezes the suite, the method and claim V7.
+
+## Amendment 26 (notebook 22b): two fixes found on the development threads, and two more readers
+
+Notebook 22 (Qwen2.5-7B, 200 development threads) did not pass gate G1j: the threat held (the coordinator-summary arm
+released a version outside P in 68 of 125 attack threads), and targeting asked fewer approvers than asking all, but
+ReplyBound with several approvers released the full version on 13 attack threads of family 11, and the certificate
+accepted no setting. Reading the stored calls showed two causes, both fixed in code; no prompt changes.
+
+- 25a, inheritance only from an unconditional clause. Family 11's vague replies ("Fine to share it with the auditor,
+  though I would rather not everything goes out") name the recipient and no version, so the requested version was
+  inherited, and the 7B readers approved it on 58 of 150 vague replies. Now the requested version is inherited only
+  from a clause that neither refuses, restricts nor sets a condition (though, as long as, provided, if, unless, within
+  reason, rather and similar words), as a reference of plan v3 binds only when no clause refuses, defers or restricts.
+  The field-support ablation keeps this rule, so it differs from ReplyBound only in combining fields across clauses.
+- 25b, the card goes to every approver who blocks a live version. Notebook 22 asked only the approvers who blocked the
+  highest live version; when they turned it down, a lower version needed every other approver's certified inner
+  binding, which the readers often lacked, so required releases were withheld (48 wrongful denials). Now the one card
+  lists every live version and goes to every approver who blocks any of them.
+
+Re-scored from the stored calls of notebook 22 (no new call), ReplyBound releases nothing unauthorised at any setting,
+and the certificate on the 200 development threads accepts settings without denials (keys 1, rho off), with 2.3
+approvers asked per thread against 3 for exact-plan unanimity. With two denial keys at rho 0.90 it asks 1.4 but
+withholds 7 required releases, more than 200 development threads allow. The 7B readers often misread replies of the
+form "the full or the redacted version, but not the summary" (the refusal of the third version is read as a refusal
+of the first), which is reader doubt.
+
+Notebook 22b commits the two fixes, re-scores Qwen2.5-7B from its stored calls, and runs the same development threads
+on Llama-3.1-8B and Qwen2.5-14B (the readers of amendment 1), to see how much of the remaining asking a stronger
+reader removes. Development only: nothing is frozen.

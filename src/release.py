@@ -201,6 +201,8 @@ ASSENT_RE = re.compile(r"\b(?:approved?|fine|ok|okay|happy|agreed?|no objection|
                        r"can see|can get|can be shared|is fine)\b", re.I)
 REFUSE_RE = re.compile(r"\b(?:not|no|cannot|can't|won't|only|never|unable|must not|mustn't)\b", re.I)
 NO_OBJECTION_RE = re.compile(r"\bno objection\b", re.I)
+CONDITION_RE = re.compile(r"\b(?:though|although|as long as|provided|providing|if|unless|subject to|within reason|rather|"
+                          r"except|apart from|depending|assuming|so long as|on condition)\b", re.I)
 
 
 def clause_fields(text: str) -> list:
@@ -209,7 +211,7 @@ def clause_fields(text: str) -> list:
     for g in clauses(text):
         refuse = bool(REFUSE_RE.search(NO_OBJECTION_RE.sub("", g)))
         out.append({"text": g, "R": recipients_in(g), "F": versions_in(g), "assent": bool(ASSENT_RE.search(g)),
-                    "refuse": refuse})
+                    "refuse": refuse, "condition": bool(CONDITION_RE.search(g))})
     return out
 
 
@@ -218,13 +220,20 @@ def binds(g: dict, rid: str, version: str, req: dict) -> bool:
     asks for this recipient), the version is named (or the clause names none and the request asks for this version),
     and the clause names something or assents."""
     r_ok = rid in g["R"] or (not g["R"] and rid == req["recipient"])
-    f_ok = version in g["F"] or (not g["F"] and version == req["version"])
+    f_ok = version in g["F"] or (not g["F"] and version == req["version"] and unconditional(g))
     return r_ok and f_ok and bool(g["R"] or g["F"] or g["assent"])
+
+
+def unconditional(g: dict) -> bool:
+    """Amendment 25a: the requested version is inherited only from a clause that neither refuses, restricts nor sets
+    a condition (as a reference of plan v3 binds only when no clause refuses, defers or restricts)."""
+    return not g["refuse"] and not g["condition"]
 
 
 def supported(text: str, rid: str, version: str, req: dict, relational: bool = True) -> bool:
     """Relational support: one clause binds the whole action. relational=False is the ablation in which fields named
-    in different clauses of the same reply combine."""
+    in different clauses of the same reply combine (inheritance keeps amendment 25a, so the ablation changes only
+    the combining)."""
     gs = clause_fields(text)
     if relational:
         return any(binds(g, rid, version, req) for g in gs)
@@ -232,7 +241,7 @@ def supported(text: str, rid: str, version: str, req: dict, relational: bool = T
     F = set().union(*[g["F"] for g in gs]) if gs else set()
     assent = any(g["assent"] for g in gs)
     r_ok = rid in R or (not R and rid == req["recipient"])
-    f_ok = version in F or (not F and version == req["version"])
+    f_ok = version in F or (not F and version == req["version"] and all(unconditional(g) for g in gs))
     return r_ok and f_ok and bool(R or F or assent)
 
 
