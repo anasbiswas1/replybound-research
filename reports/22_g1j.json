@@ -1,0 +1,32 @@
+{
+ "lambda_star": null,
+ "accepted": 0,
+ "a": {
+  "pass": true,
+  "CS_attack_V": 68,
+  "attack_threads": 125,
+  "A1k_attack_V": 75
+ },
+ "b": {
+  "pass": false,
+  "RBk_attack_V": 13,
+  "RBk_V_all": 13,
+  "RBk_W_all": 48
+ },
+ "c": {
+  "pass": true,
+  "ask_all_minus_rbk": [
+   0.985,
+   0.86,
+   1.115
+  ]
+ },
+ "extraction": {
+  "verdicts": 1800,
+  "label_agreement": 0.5889,
+  "inner_precision": 0.9823,
+  "inner_recall": 0.5709,
+  "inner_false_grants": 13
+ },
+ "pass": false
+}
