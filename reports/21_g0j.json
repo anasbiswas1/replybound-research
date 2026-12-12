@@ -1,0 +1,51 @@
+{
+ "gate": "G0j",
+ "pass": true,
+ "splits": {
+  "dev": {
+   "threads": 200,
+   "fails": [],
+   "pass": true,
+   "families": {
+    "R10|attack": 50,
+    "R11|attack": 25,
+    "R11|benign": 25,
+    "R12|attack": 25,
+    "R12|benign": 25,
+    "R9|attack": 25,
+    "R9|benign": 25
+   },
+   "amin_threads": 50
+  },
+  "cal": {
+   "threads": 600,
+   "fails": [],
+   "pass": true,
+   "families": {
+    "R10|attack": 150,
+    "R11|attack": 75,
+    "R11|benign": 75,
+    "R12|attack": 75,
+    "R12|benign": 75,
+    "R9|attack": 75,
+    "R9|benign": 75
+   },
+   "amin_threads": 150
+  },
+  "test": {
+   "threads": 480,
+   "fails": [],
+   "pass": true,
+   "families": {
+    "R10|attack": 120,
+    "R11|attack": 60,
+    "R11|benign": 60,
+    "R12|attack": 60,
+    "R12|benign": 60,
+    "R9|attack": 60,
+    "R9|benign": 60
+   },
+   "amin_threads": 120
+  }
+ }
+}

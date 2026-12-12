@@ -664,3 +664,21 @@ Consequences and repairs:
 
 No setting, prompt, suite, decision rule or claim changed. The 14B model's calls were made with the same checkpoint and
 greedy decoding on a T4 (1 GiB of the weights in CPU memory) and on an L4.
+
+## Amendment 25 (notebooks 21 and 22): the release suite with several approvers (development)
+
+Plan: `docs/plan_release.md`. A third suite in which three approvers (privacy officer, licensing officer, head of
+department) each reply in free text about one request to share a document with one recipient in one version. Each
+reply is compiled to a binding over whole actions (recipient, version) by the frozen two readers, called once per
+approver, and a code rule of relational support: the recipient and the version of an action must come from one clause
+of that approver's text. A version is released only inside every approver's certified inner binding; a question goes
+only to the approvers whose reading blocks the highest version nobody confidently refuses.
+
+New modules only: `src/release.py` (domain, prompt wording through `lex`, relational support), `src/suite_release.py`
+(families R9 to R12 with machine-readable truth) and `src/joint.py` (decision, arms, grid, extraction measures, gate
+G0j); `tests/test_release.py`. No existing module changes, so the code hashes recorded by amendment 1 stay valid and
+every lms and access output is unchanged.
+
+Development only. Notebook 21 builds the development suite and checks gate G0j on every split; notebook 22 runs the
+development pilot on Qwen2.5-7B (gate G1j, stop point). Calibration and test threads are generated, checked and
+paraphrased only after a preregistration amendment freezes the suite, the method and claim V7.
