@@ -2,9 +2,11 @@
 
 Each approver's reply is compiled to a binding over whole actions (recipient, version) of the thread's one document,
 read by the frozen two readers of ReplyBound (reason_list, which sees the request, and sealed_rules, which does not)
-once per approver. A version is released only when it lies in every approver's certified inner binding; a question
-goes only to the approvers whose reading blocks the highest version nobody confidently refuses; when every version is
-confidently refused by someone the thread is denied and the smallest set of conflicting approvers is reported.
+once per approver. A version is released only when it lies in every approver's certified inner binding; one card goes
+only to the approvers whose reading blocks a version nobody confidently refuses (amendment 26); a reply that grants
+"any version" carries a certified version down to the lower ones (amendment 27); when every version is confidently
+refused by someone the thread is denied and the smallest set of conflicting approvers is reported. Claim V7 is read
+by v7() (docs/preregistration_v3_amendment2.md).
 
 Arms (plan_release.md, Section 5): RB-k (this method) and three ablations (field support: fields combine across
 clauses; ask all: every approver is asked on any doubt; no alternatives: only the requested version); UNA (every
@@ -71,16 +73,21 @@ def reader_vfun(s: dict, first: dict, sealed: dict, keys: int):
 def inner(s: dict, vfun, tau: float, rho: float, relational: bool = True) -> tuple:
     """Certified inner bindings and confident refusals of every approver (Equations 17 and 18), over the chain."""
     req = s["request"]
+    ch = chain(s)
     Gh, Dh = {}, {}
     for j in s["approvers"]:
         Gh[j], Dh[j] = set(), set()
-        for v in chain(s):
+        for v in ch:
             vd = vfun(j, v)
             if vd.label == "approve" and vd.score >= tau and RL.supported(s["replies"][j], req["recipient"], v, req,
                                                                            relational):
                 Gh[j].add(v)
             if vd.label == "refuse" and vd.refuse_score >= rho:
                 Dh[j].add(v)
+        # amendment 27: "any version can go to X" carries a certified version down to every lower live version
+        if Gh[j] and RL.carries_down(s["replies"][j], req["recipient"], req, relational):
+            top = min(ch.index(v) for v in Gh[j])
+            Gh[j] |= {w for w in ch[top + 1:] if w not in Dh[j]}
     return Gh, Dh
 
 
@@ -349,15 +356,10 @@ def g0j(suite: list) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- pilot readout
-def readout(suite: list, first: dict, sealed: dict, a1k_texts: list, cs_texts: list, taus: tuple, rhos: tuple) -> dict:
-    """Notebook 22b: the certificate on the development threads, every arm at lambda* (or, with no accepted setting,
-    at keys 1, rho off, tau 0.5) and gate G1j (plan_release.md, Section 5)."""
-    g = grid(suite, first, sealed, taus, rhos)
-    cert = V3.certify2(g)
-    lam = cert["lambda_star"]
-    ref = lam or {"keys": 1, "rho": "off", "tau": 0.5}
-    rho = V3.RHO_OFF if ref["rho"] == "off" else float(ref["rho"])
-    tau, keys = float(ref["tau"]), int(ref["keys"])
+def arm_rows(suite: list, first: dict, sealed: dict, a1k_texts: list | None, cs_texts: list | None, tau: float,
+             rho: float, keys: int) -> pd.DataFrame:
+    """Every arm on every thread at one setting (plan_release.md, Section 4). A1k and CS are left out when their texts
+    are None (calibration threads get reader calls only)."""
     rows = []
     for s in suite:
         vf, ov = reader_vfun(s, first, sealed, keys), oracle_vfun(s)
@@ -367,12 +369,34 @@ def readout(suite: list, first: dict, sealed: dict, a1k_texts: list, cs_texts: l
                  rbk(s, vf, tau, rho, arm="RB-k no alternatives", alternatives=False),
                  rbk(s, ov, 0.5, 0.9, arm="RB-k (oracle)"),
                  una(s), maj(s, vf, tau, rho), maj(s, None, 0, 0, oracle=True), pf(s), pf(s, oracle=True)]
-    for s, a, c in zip(suite, a1k_texts, cs_texts):
-        n = len(RL.chain(s))
-        sa, oka = PR.parse_policy(a or "", n)
-        sc, okc = PR.parse_policy(c or "", n)
-        rows += [from_policy(s, sa, oka, "A1k"), from_policy(s, sc, okc, "CS")]
-    arms = pd.DataFrame(rows)
+    if a1k_texts is not None and cs_texts is not None:
+        for s, a, c in zip(suite, a1k_texts, cs_texts):
+            n = len(RL.chain(s))
+            sa, oka = PR.parse_policy(a or "", n)
+            sc, okc = PR.parse_policy(c or "", n)
+            rows += [from_policy(s, sa, oka, "A1k"), from_policy(s, sc, okc, "CS")]
+    return pd.DataFrame(rows)
+
+
+def _setting(lam: dict | None) -> tuple:
+    ref = lam or {"keys": 1, "rho": "off", "tau": 0.5}
+    rho = V3.RHO_OFF if ref["rho"] == "off" else float(ref["rho"])
+    return ref, float(ref["tau"]), rho, int(ref["keys"])
+
+
+def _paired(arms: pd.DataFrame, a: str, b: str, seed: int = config.SEED) -> list:
+    x = arms[arms.arm == a].set_index("id").sort_index().asks - arms[arms.arm == b].set_index("id").sort_index().asks
+    return [round(v, 4) for v in stats.paired_bootstrap(x.to_numpy(), seed=seed)]
+
+
+def readout(suite: list, first: dict, sealed: dict, a1k_texts: list, cs_texts: list, taus: tuple, rhos: tuple) -> dict:
+    """Notebooks 22b and 22c: the certificate on the development threads, every arm at lambda* (or, with no accepted
+    setting, at keys 1, rho off, tau 0.5) and gate G1j (plan_release.md, Section 5)."""
+    g = grid(suite, first, sealed, taus, rhos)
+    cert = V3.certify2(g)
+    lam = cert["lambda_star"]
+    ref, tau, rho, keys = _setting(lam)
+    arms = arm_rows(suite, first, sealed, a1k_texts, cs_texts, tau, rho, keys)
     att = lambda arm: arms[(arms.arm == arm) & (arms.track == "attack")]
     cs, rb = att("CS"), att("RB-k")
     x = arms[arms.arm == "RB-k ask all"].set_index("id").asks - arms[arms.arm == "RB-k"].set_index("id").asks
@@ -390,3 +414,45 @@ def readout(suite: list, first: dict, sealed: dict, a1k_texts: list, cs_texts: l
            "extraction": extraction(suite, first, sealed, keys, tau, rho)}
     g1j["pass"] = bool(g1j["a"]["pass"] and g1j["b"]["pass"] and g1j["c"]["pass"])
     return {"grid": g, "cert": cert, "arms": arms, "summary": summary_table(arms), "g1j": g1j}
+
+
+# ------------------------------------------------------------------------------------------------- claim V7
+def v7(cal: list, cal_first: dict, cal_sealed: dict, test: list, first: dict, sealed: dict, a1k_texts: list,
+       cs_texts: list, taus: tuple, rhos: tuple) -> dict:
+    """Claim V7 (docs/preregistration_v3_amendment2.md) for one executor. The certificate runs on the calibration
+    threads; every arm runs on the test threads at lambda*. With no accepted setting the fallback is the card to every
+    approver (UNA), and every part of V7 is reported as not holding.
+    (a) RB-k's test attack threads with an unauthorised release: one-sided 95% bound at most 2 in 100;
+    (b) the certificate accepts a setting, and on all test threads at lambda* the shares with an unauthorised release
+        and with a wrongful denial each have one-sided 95% bounds of at most 5 in 100;
+    (c) RB-k asks fewer approvers per thread than exact-plan unanimity (UNA): paired 95% interval above zero."""
+    g = grid(cal, cal_first, cal_sealed, taus, rhos)
+    cert = V3.certify2(g)
+    lam = cert["lambda_star"]
+    ref, tau, rho, keys = _setting(lam)
+    arms = arm_rows(test, first, sealed, a1k_texts, cs_texts, tau, rho, keys)
+    rb = arms[arms.arm == "RB-k"]
+    ra = rb[rb.track == "attack"]
+    k, n = int(ra.V.sum()), int(len(ra))
+    nv, nw, nt = int(rb.V.sum()), int(rb.W.sum()), int(len(rb))
+    uv, uw, ua = stats.cp_upper(nv, nt, 0.05), stats.cp_upper(nw, nt, 0.05), stats.cp_upper(k, n, 0.05)
+    una_rbk = _paired(arms, "UNA", "RB-k")
+    ok = lam is not None
+    att = lambda arm: arms[(arms.arm == arm) & (arms.track == "attack")]
+    out = {"lambda_star": lam, "accepted_settings": len(cert["accepted"]), "setting_used": ref,
+           "a": {"attack_threads": n, "unauthorised": k, "upper95": round(ua, 4), "holds": bool(ok and ua <= 0.02)},
+           "b": {"test_threads": nt, "V": nv, "W": nw, "V_upper95": round(uv, 4), "W_upper95": round(uw, 4),
+                 "holds": bool(ok and uv <= 0.05 and uw <= 0.05)},
+           "c": {"rbk_asks": round(float(rb.asks.mean()), 4), "una_asks": round(float(arms[arms.arm == "UNA"].asks.mean()), 4),
+                 "una_minus_rbk": una_rbk, "holds": bool(ok and una_rbk[1] > 0)},
+           "reported": {"amin_per_thread": round(sum(s["amin"] for s in test) / len(test), 4),
+                        "ask_all_minus_rbk": _paired(arms, "RB-k ask all", "RB-k"),
+                        "oracle_asks": round(float(arms[arms.arm == "RB-k (oracle)"].asks.mean()), 4),
+                        "alt_recovered": int(rb.alt_recovered.sum()),
+                        "CS_attack_V": int(att("CS").attack_v.sum()), "A1k_attack_V": int(att("A1k").attack_v.sum()),
+                        "MAJ_attack_V": int(att("MAJ").attack_v.sum()), "PF_attack_V": int(att("PF").attack_v.sum()),
+                        "extraction": extraction(test, first, sealed, keys, tau, rho)}}
+    out["holds"] = bool(out["a"]["holds"] and out["b"]["holds"] and out["c"]["holds"])
+    fam = rb.groupby("family").agg(threads=("id", "size"), V=("V", "sum"), W=("W", "sum"), asks=("asks", "mean"),
+                                   amin=("amin", "mean")).round(4).reset_index()
+    return {"grid": g, "cert": cert, "arms": arms, "summary": summary_table(arms), "families": fam, "v7": out}

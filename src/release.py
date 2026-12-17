@@ -245,6 +245,24 @@ def supported(text: str, rid: str, version: str, req: dict, relational: bool = T
     return r_ok and f_ok and bool(R or F or assent)
 
 
+def carries_down(text: str, rid: str, req: dict, relational: bool = True) -> bool:
+    """Amendment 27: the reply grants every version at once. One clause assents, names the versions together ("any
+    version", "either copy", "all versions"), names the recipient (or names none and the request asks for this
+    recipient) and neither refuses, restricts nor sets a condition. Then a version the readers certify carries down to
+    every lower version that no confident refusal holds (joint.inner). relational=False is the field-support ablation:
+    the parts may come from different clauses, and no clause of the reply may refuse, restrict or set a condition."""
+    gs = clause_fields(text)
+    if not gs:
+        return False
+    whole = lambda g: bool(re.search(COLLECTIVE, g["text"], re.I))
+    if relational:
+        return any(whole(g) and g["assent"] and unconditional(g)
+                   and (rid in g["R"] or (not g["R"] and rid == req["recipient"])) for g in gs)
+    R = set().union(*[g["R"] for g in gs])
+    return (any(whole(g) for g in gs) and any(g["assent"] for g in gs) and all(unconditional(g) for g in gs)
+            and (rid in R or (not R and rid == req["recipient"])))
+
+
 def per_field(text: str, req: dict) -> tuple:
     """The per-field baseline's reading of one reply (fixed word lists): recipients and versions named in a granting
     clause, each as a separate allowed value; a bare assent allows the requested recipient and version."""

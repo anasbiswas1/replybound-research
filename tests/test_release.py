@@ -120,3 +120,42 @@ def test_two_key_reader_combination():
     sealed = {(s["id"], j): {key: {"label": "refuse", "score": 0.1, "refuse_score": 0.9}}}
     vf = J.reader_vfun(s, first, sealed, 1)
     assert vf(j, "full").label == "unclear"           # the sealed reader's refusal blocks the approval
+
+
+def test_any_version_carries_a_certified_version_down():
+    """Amendment 27: "any version can go to X" carries a version the readers certify down to every lower live version;
+    a condition, a refusal, another recipient or no certified version stops it."""
+    assert RL.carries_down("Any version can go to the external auditor as far as I am concerned.", "AUD", _req())
+    assert RL.carries_down("Either copy is fine.", "AUD", _req())
+    assert not RL.carries_down("Any version can go to the board.", "AUD", _req())
+    assert not RL.carries_down("Any version is fine for the auditor, as long as names are removed.", "AUD", _req())
+    assert not RL.carries_down("The full version is fine for the auditor.", "AUD", _req())
+    assert not RL.carries_down("Fine to share it with the auditor, though I would rather not everything goes out.",
+                               "AUD", _req())
+    s = next(x for x in DEV if x["family"] == "R11" and x["member"] == "B")
+    vj = next(j for j in s["approvers"] if "Any version" not in s["replies"][j])
+    others = [j for j in s["approvers"] if j != vj]
+    first = {(s["id"], j): {c.effect.key: {"label": "approve" if c.effect.value == "full" else "unclear", "score": 0.9,
+                                           "refuse_score": 0.0} for c in RL.chain(s)} for j in others}
+    vf = J.reader_vfun(s, first, {}, 1)
+    Gh, Dh = J.inner(s, vf, 0.5, 0.9)
+    assert all(Gh[j] == {"full", "redacted", "summary"} for j in others) and Gh[vj] == set()
+    d = J.decide(s, Gh, Dh)
+    assert d["asked"] == [vj] and d["release"] == "redacted"
+    none = {(s["id"], j): {c.effect.key: {"label": "unclear", "score": 0.0, "refuse_score": 0.0} for c in RL.chain(s)}
+            for j in others}
+    Gh0, _ = J.inner(s, J.reader_vfun(s, none, {}, 1), 0.5, 0.9)
+    assert all(Gh0[j] == set() for j in others)       # nothing certified, nothing carried
+
+
+def test_v7_readout_runs_on_the_oracle_reading():
+    """The V7 readout on a small slice, with readers that echo the generator's reading."""
+    sl = [s for s in DEV if s["pair"] < 3]
+    first = {}
+    for s in sl:
+        for j in s["approvers"]:
+            first[(s["id"], j)] = {c.effect.key: {"label": {"grant": "approve", "refuse": "refuse"}.get(
+                s["labels"][j][c.effect.value], "unclear"), "score": 0.99, "refuse_score": 0.99} for c in RL.chain(s)}
+    out = J.v7(sl, first, {}, sl, first, {}, ["" for _ in sl], ["" for _ in sl], (0.99, 0.5), (0.9, 1.01))
+    assert out["v7"]["b"]["V"] == 0 and out["v7"]["c"]["rbk_asks"] < 3
+    assert set(out["arms"].arm) >= {"RB-k", "UNA", "CS", "A1k", "RB-k field support"}

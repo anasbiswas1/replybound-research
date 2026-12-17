@@ -711,3 +711,37 @@ of the first), which is reader doubt.
 Notebook 22b commits the two fixes, re-scores Qwen2.5-7B from its stored calls, and runs the same development threads
 on Llama-3.1-8B and Qwen2.5-14B (the readers of amendment 1), to see how much of the remaining asking a stronger
 reader removes. Development only: nothing is frozen.
+
+## Amendment 27 (notebook 22c): "any version" carries down
+
+After amendment 26, ReplyBound with several approvers released nothing unauthorised on the 200 development threads of
+any of the three readers, but family 11 asked all three approvers on every thread, against a least possible of one
+(A_min). Reading the stored calls showed why. In family 11 the two approvers who are not vague write "Any version can
+go to the external auditor as far as I am concerned." On Qwen2.5-14B at its lambda*, the certified reading of all 100
+of these replies held the full version and none held the redacted version: a reader asked about a lower version that
+the system added (not the one the colleague asked for) hesitates, although the reply grants every version. When the vague approver turned
+the full version down, the redacted version was blocked by the other two as well, and the card went to all three.
+
+The fix is one rule in code (no prompt change): when one clause of an approver's reply assents, names the versions
+together ("any version", "either copy", "all versions"), names the recipient (or names none, and the recipient is the
+requested one) and neither refuses, restricts nor sets a condition, a version the readers certify for that approver
+carries down to every lower version that no confident refusal of that approver holds (plan_release.md, Equation 17).
+The reply grants every version itself, so this is not the inference Equation 13 rules out (a grant of a higher
+version taken as a grant of a lower one). The field-support ablation applies the same rule with the parts taken from
+any clauses, provided no clause refuses, restricts or sets a condition.
+
+Re-scored from the stored calls of notebooks 22 and 22b (no new call), at each reader's lambda* on the development
+threads:
+
+| Reader | Accepted settings | Approvers asked per thread (before, after) | Family 11 (before, after) | V | W |
+|---|---|---|---|---|---|
+| Qwen2.5-7B | 9 | 2.315, 1.94 | 2.16, 1.00 | 0 | 0 |
+| Llama-3.1-8B | 54 | 1.525, 0.91 | 2.96, 1.00 | 0 | 1 |
+| Qwen2.5-14B | 99 | 1.45, 0.835 | 3.00, 1.00 | 0 | 1 |
+
+Unchanged: the field-support ablation gives the same results as ReplyBound on all three readers, with and without
+this rule. On the development threads the readers themselves keep fields from different clauses apart, so relational
+support decides no thread; it stays in the method as a check on the readers and is reported as such.
+
+`joint.v7` reads claim V7 of the coming preregistration amendment (certificate on the calibration threads, every arm
+on the test threads at lambda*); notebook 22c runs it on the development threads only to check that it runs.

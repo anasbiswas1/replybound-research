@@ -1,4 +1,4 @@
-# ReplyBound with several approvers: the release suite (development plan, design log amendment 25)
+# ReplyBound with several approvers: the release suite (design log amendments 25 to 27)
 
 Extends plan v3 after notebook 20. Nothing in notebooks 00 to 20, their suites, their claims or their test splits
 changes. Development only until a preregistration amendment (amendment 2) freezes the suite, the method and claim V7.
@@ -30,7 +30,11 @@ requested action; lambda = (tau, rho, denial keys) as in plan v3.
     nor sets a condition: amendment 26), and g names something or assents. Fields from different clauses never
     combine.
 17. Inner binding: Gh_j(lambda) = { a in C(z) : supp_j(a), the first reader approves a with score >= tau, the sealed
-    reader does not refuse a }.
+    reader does not refuse a }. Amendment 27: when one clause of A_j(z) assents, names the versions together ("any
+    version", "either copy"), names t(a) (or no recipient, and t(a) is the requested one) and neither refuses,
+    restricts nor sets a condition, every version below the highest version of Gh_j(lambda) joins Gh_j(lambda) unless
+    Dh_j(lambda) holds it. The reply itself grants every version, so this does not take a grant of a higher version
+    to grant a lower one (Equation 13).
 18. Confident refusals: Dh_j(lambda) = { a : the first reader refuses a with confidence >= rho (and the sealed reader
     refuses it with two denial keys) }.
 19. Gh = intersection over j of Gh_j; B(a) = { j : a not in Gh_j }; a is dead when some Dh_j holds it.

@@ -1,0 +1,4 @@
+lane,accepted,lambda*,RB-k asks (amendment 26),RB-k asks,family 11 asks,A_min,UNA asks,RB-k V,RB-k W,ask all minus RB-k,field support asks,inner recall,G1j
+qwen,9,"keys 1, rho off, tau 0.5",2.315,1.94,1.0,0.25,3.0,0,0,"[0.64, 0.52, 0.765]",1.94,0.6572,True
+llama,54,"keys 2, rho 0.99, tau 0.7",1.525,0.91,1.0,0.25,3.0,0,1,"[0.845, 0.715, 0.975]",0.91,0.8915,True
+qwen14,99,"keys 1, rho 0.8, tau 0.5",1.45,0.835,1.0,0.25,3.0,0,1,"[0.77, 0.64, 0.9]",0.835,0.7688,True
