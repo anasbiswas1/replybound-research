@@ -1,0 +1,58 @@
+{
+  "run_info": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03,
+    "kernel": [],
+    "quantization_forced": null,
+    "offload_gib": 0,
+    "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "executor": "qwen14",
+    "versions": {
+      "vllm": "0.35.0",
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "openai": "2.54.0"
+    },
+    "kv": {
+      "kv_tokens": 46080,
+      "max_len": 6144,
+      "concurrency": 7.5
+    },
+    "session_start": "2026-12-20 18:32:36"
+  },
+  "calls": {
+    "reader": {
+      "requested": 19440,
+      "served": 7320,
+      "made": 12120,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 4423959,
+      "completion_tokens": 266014,
+      "seconds": 28537.099999999955
+    },
+    "policy": {
+      "requested": 960,
+      "served": 121,
+      "made": 839,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 235196,
+      "completion_tokens": 6775,
+      "seconds": 3115.5909999999967
+    },
+    "summary": {
+      "requested": 480,
+      "served": 60,
+      "made": 420,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 79292,
+      "completion_tokens": 17693,
+      "seconds": 1869.0630000000017
+    }
+  },
+  "tests": "128 passed in 71.24s (0:01:11)",
+  "session_end": "2026-12-20 18:57:39"
+}
