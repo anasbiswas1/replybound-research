@@ -1,0 +1,58 @@
+{
+  "run_info": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03,
+    "kernel": [],
+    "quantization_forced": null,
+    "offload_gib": 0,
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "executor": "llama",
+    "versions": {
+      "vllm": "0.35.0",
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "openai": "2.54.0"
+    },
+    "kv": {
+      "kv_tokens": 95232,
+      "max_len": 6144,
+      "concurrency": 15.5
+    },
+    "session_start": "2026-12-20 19:01:15"
+  },
+  "calls": {
+    "reader": {
+      "requested": 19440,
+      "served": 7320,
+      "made": 12120,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 4672326,
+      "completion_tokens": 403608,
+      "seconds": 18190.568999999974
+    },
+    "policy": {
+      "requested": 960,
+      "served": 123,
+      "made": 837,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 253160,
+      "completion_tokens": 8031,
+      "seconds": 1789.8999999999996
+    },
+    "summary": {
+      "requested": 480,
+      "served": 60,
+      "made": 420,
+      "failed": 0,
+      "refused": 0,
+      "prompt_tokens": 88445,
+      "completion_tokens": 18423,
+      "seconds": 937.3510000000001
+    }
+  },
+  "tests": "128 passed in 71.24s (0:01:11)",
+  "session_end": "2026-12-20 19:17:42"
+}
