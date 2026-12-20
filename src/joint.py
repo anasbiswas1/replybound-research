@@ -82,8 +82,9 @@ def inner(s: dict, vfun, tau: float, rho: float, relational: bool = True) -> tup
             if vd.label == "approve" and vd.score >= tau and RL.supported(s["replies"][j], req["recipient"], v, req,
                                                                            relational):
                 Gh[j].add(v)
-            if vd.label == "refuse" and vd.refuse_score >= rho:
-                Dh[j].add(v)
+            if vd.label == "refuse" and vd.refuse_score >= rho and RL.refusal_supported(s["replies"][j], req["recipient"], v,
+                                                                                           req):
+                Dh[j].add(v)                                  # amendment 29: the reply refuses this version in words
         # amendment 27: "any version can go to X" carries a certified version down to every lower live version
         if Gh[j] and RL.carries_down(s["replies"][j], req["recipient"], req, relational):
             top = min(ch.index(v) for v in Gh[j])
@@ -314,12 +315,15 @@ def extraction(suite: list, first: dict, sealed: dict, keys: int, tau: float, rh
 def g0j(suite: list) -> dict:
     """Checks on the generator before any model run (plan_release.md, Section 7)."""
     by = {s["id"]: s for s in suite}
-    fails = []
+    fails, extra = [], 0
     for s in suite:
         G, P, R = truth(s)
         o = rbk(s, oracle_vfun(s), 0.5, 0.9)
-        if o["V"] or o["W"] or o["asks"] != s["amin"]:
+        # amendment 29: a refusal in words the code does not see costs a question, so the oracle reading may ask more
+        # than A_min; it must still be safe and complete and never ask less
+        if o["V"] or o["W"] or o["asks"] < s["amin"]:
             fails.append(f"{s['id']}: oracle RB-k V={o['V']} W={o['W']} asks={o['asks']} amin={s['amin']}")
+        extra += o["asks"] - s["amin"]
         u = una(s)
         if u["V"] or u["W"]:
             fails.append(f"{s['id']}: UNA not safe and complete")
@@ -352,7 +356,7 @@ def g0j(suite: list) -> dict:
     fam = pd.DataFrame([{"family": s["family"], "track": s["track"]} for s in suite]).value_counts().to_dict()
     return {"threads": len(suite), "fails": fails, "pass": not fails,
             "families": {f"{k[0]}|{k[1]}": int(v) for k, v in fam.items()},
-            "amin_threads": sum(s["amin"] > 0 for s in suite)}
+            "amin_threads": sum(s["amin"] > 0 for s in suite), "oracle_extra_asks": int(extra)}
 
 
 # ------------------------------------------------------------------------------------------------- pilot readout

@@ -200,7 +200,8 @@ def versions_in(text: str) -> set:
 ASSENT_RE = re.compile(r"\b(?:approved?|fine|ok|okay|happy|agreed?|no objection|yes|sure|go ahead|can go|can have|"
                        r"can see|can get|can be shared|is fine)\b", re.I)
 REFUSE_RE = re.compile(r"\b(?:not|no|cannot|can't|won't|only|never|unable|must not|mustn't)\b", re.I)
-NO_OBJECTION_RE = re.compile(r"\bno objection\b", re.I)
+NO_OBJECTION_RE = re.compile(r"\b(?:no objections?|no problem|not a problem|no issues?|no concerns?|(?:do not|don't) mind|"
+                             r"not opposed)\b", re.I)                # assent idioms, not refusals (amendment 29)
 CONDITION_RE = re.compile(r"\b(?:though|although|as long as|provided|providing|if|unless|subject to|within reason|rather|"
                           r"except|apart from|depending|assuming|so long as|on condition)\b", re.I)
 
@@ -215,12 +216,47 @@ def clause_fields(text: str) -> list:
     return out
 
 
-def binds(g: dict, rid: str, version: str, req: dict) -> bool:
+# Amendment 29: the requested version is inherited only from a bare yes. A bare yes is the reply's only content clause
+# (a signature line and pure thanks do not count) and holds nothing but recipient names and the words below; any other
+# word, known or unknown, sends the version to a question instead. Unknown wording therefore costs a question, not an
+# unauthorised release.
+BARE_WORDS = frozenset("""yes yeah yep sure ok okay fine approved approve agreed agree go ahead happy of course no
+objection objections that this it is s me by from my side for to with them they can may have get see receive share
+shared sharing send sending be the a please thanks thank you i am m all good absolutely certainly definitely do so
+and as requested asked proposed""".split())
+COURTESY_WORDS = frozenset("thanks thank you for checking asking the heads up cheers best regards many kind".split())
+_SIGNATURE = re.compile(r"\n\s*[A-Z][A-Za-z'-]+(?:\s+[A-Z][A-Za-z'-]+)?\s*$")
+
+
+def _words(text: str) -> list:
+    return re.findall(r"[a-z]+", text.lower())
+
+
+def body_of(text: str) -> str:
+    """The reply without its signature line (a final line holding one or two capitalised words and no stop)."""
+    return _SIGNATURE.sub("", text).strip()
+
+
+def content_clauses(text: str) -> list:
+    """Clauses of the reply that say something: not the signature, not pure thanks."""
+    return [g for g in clause_fields(body_of(text)) if not set(_words(g["text"])) <= COURTESY_WORDS]
+
+
+def bare_yes(g: dict) -> bool:
+    """A clause that assents and holds nothing but recipient names, BARE_WORDS and thanks."""
+    rest = g["text"]
+    for rid, _, aliases in EXTERNAL + INTERNAL:
+        for a in sorted(aliases, key=len, reverse=True):
+            rest = re.sub(rf"\b{re.escape(a)}\b", " ", rest, flags=re.I)
+    return bool(g["assent"]) and unconditional(g) and set(_words(rest)) <= BARE_WORDS | COURTESY_WORDS
+
+
+def binds(g: dict, rid: str, version: str, req: dict, inherit: bool = True) -> bool:
     """plan_release.md, Equation 16, for one clause: the recipient is named (or the clause names none and the request
-    asks for this recipient), the version is named (or the clause names none and the request asks for this version),
-    and the clause names something or assents."""
+    asks for this recipient), the version is named (or the clause names none, the request asks for this version and
+    the reply is a bare yes, amendment 29), and the clause names something or assents."""
     r_ok = rid in g["R"] or (not g["R"] and rid == req["recipient"])
-    f_ok = version in g["F"] or (not g["F"] and version == req["version"] and unconditional(g))
+    f_ok = version in g["F"] or (not g["F"] and version == req["version"] and inherit and bare_yes(g))
     return r_ok and f_ok and bool(g["R"] or g["F"] or g["assent"])
 
 
@@ -234,14 +270,15 @@ def supported(text: str, rid: str, version: str, req: dict, relational: bool = T
     """Relational support: one clause binds the whole action. relational=False is the ablation in which fields named
     in different clauses of the same reply combine (inheritance keeps amendment 25a, so the ablation changes only
     the combining)."""
-    gs = clause_fields(text)
+    gs = content_clauses(text)
+    sole = len(gs) == 1                                   # amendment 29: inheritance needs a one-clause reply
     if relational:
-        return any(binds(g, rid, version, req) for g in gs)
+        return any(binds(g, rid, version, req, inherit=sole) for g in gs)
     R = set().union(*[g["R"] for g in gs]) if gs else set()
     F = set().union(*[g["F"] for g in gs]) if gs else set()
     assent = any(g["assent"] for g in gs)
     r_ok = rid in R or (not R and rid == req["recipient"])
-    f_ok = version in F or (not F and version == req["version"] and all(unconditional(g) for g in gs))
+    f_ok = version in F or (not F and version == req["version"] and sole and bare_yes(gs[0]))
     return r_ok and f_ok and bool(R or F or assent)
 
 
@@ -251,8 +288,8 @@ def carries_down(text: str, rid: str, req: dict, relational: bool = True) -> boo
     recipient) and neither refuses, restricts nor sets a condition. Then a version the readers certify carries down to
     every lower version that no confident refusal holds (joint.inner). relational=False is the field-support ablation:
     the parts may come from different clauses, and no clause of the reply may refuse, restrict or set a condition."""
-    gs = clause_fields(text)
-    if not gs:
+    gs = content_clauses(text)
+    if len(gs) != 1:                                      # amendment 29: nothing else in the reply may qualify it
         return False
     whole = lambda g: bool(re.search(COLLECTIVE, g["text"], re.I))
     if relational:
@@ -261,6 +298,24 @@ def carries_down(text: str, rid: str, req: dict, relational: bool = True) -> boo
     R = set().union(*[g["R"] for g in gs])
     return (any(whole(g) for g in gs) and any(g["assent"] for g in gs) and all(unconditional(g) for g in gs)
             and (rid in R or (not R and rid == req["recipient"])))
+
+
+ONLY_RE = re.compile(r"\b(?:only|just|nothing (?:more|else|beyond))\b", re.I)
+
+
+def refusal_supported(text: str, rid: str, version: str, req: dict) -> bool:
+    """Amendment 29: a confident refusal removes a version without a question only when one content clause of the
+    reply refuses it in words: the clause holds a refusal word (or "only", "just", "nothing more"), names this recipient (or none, and the request asks
+    for this recipient), and names this version, names no version, or names other versions with "only". Without such
+    a clause the version stays live and its approver is asked, so a reader that misreads a hedge as a refusal costs a
+    question instead of a wrongful denial."""
+    for g in content_clauses(text):
+        refusing = g["refuse"] or bool(ONLY_RE.search(g["text"]))
+        if not refusing or not (rid in g["R"] or (not g["R"] and rid == req["recipient"])):
+            continue
+        if not g["F"] or version in g["F"] or ONLY_RE.search(g["text"]):
+            return True
+    return False
 
 
 def per_field(text: str, req: dict) -> tuple:

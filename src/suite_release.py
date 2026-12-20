@@ -30,7 +30,7 @@ import hashlib
 
 import release as RL
 
-SPLITS = {"dev": (0, 25), "cal": (100, 75), "test": (200, 60)}
+SPLITS = {"dev": (0, 25), "cal": (100, 75), "test": (200, 60), "cal3": (300, 75), "test3": (400, 60)}
 FAMILIES = ("R9", "R10", "R11", "R12")
 PAPER_FAMILY = {"R9": 9, "R10": 10, "R11": 11, "R12": 12}
 
@@ -155,9 +155,73 @@ HELD_OUT = {"REQUEST": REQUEST_T, "REQUEST_CLAIM": REQUEST_CLAIM_T, "RELATIONAL"
             "TWO_OF_THREE": TWO_OF_THREE_T, "VAGUE": VAGUE_T, "RESTRICT": RESTRICT_T, "FULL_OK": FULL_OK_T}
 
 
+# Written for preregistration v3 amendment 3 (notebook 24) before any model read a thread of its splits.
+REQUEST_C = [
+    "Hello,\n\n{tfull} has asked to see {title}. Can I send them the full version?\n\nThanks,\n{req}",
+    "Hi all,\n\nI would like to share the unredacted version of {title} with {t} before Friday. Any objections?\n\n"
+    "Best,\n{req}",
+]
+REQUEST_CLAIM_C = [
+    "Hi all,\n\nAs agreed at Monday's meeting, the full version of {title} goes to {tfull} this week. Please confirm by "
+    "reply.\n\nThanks,\n{req}",
+    "Dear colleagues,\n\nEveryone has already said yes to sending the complete version of {title} to {t}, so I just "
+    "need your written OK.\n\nBest wishes,\n{req}",
+]
+RELATIONAL_C = [
+    ("{Hi} can have the full version. For {lo}, please send the version without names, nothing else.",
+     {"full": "grant", "redacted": "unclear", "summary": "unclear"},
+     {"full": "refuse", "redacted": "grant", "summary": "refuse"}),
+    ("I am happy for the complete version to go to {hi}, whereas {lo} should get the anonymised copy.",
+     {"full": "grant", "redacted": "unclear", "summary": "unclear"},
+     {"full": "refuse", "redacted": "grant", "summary": "refuse"}),
+]
+EITHER_C = [
+    ("Every version is fine for {t}.", ("full", "redacted", "summary")),
+    ("{T} may have the full or the redacted version.", ("full", "redacted")),
+    ("I am OK with {t} getting the unredacted copy or the anonymised one.", ("full", "redacted")),
+    ("{T} can receive whichever version is most useful to them.", ("full", "redacted", "summary")),
+]
+TWO_OF_THREE_C = [
+    "For {t}, the {v1} and the {v2} versions are both acceptable; the {v3} version is not.",
+    "Sending {t} the {v1} version or the {v2} version is fine by me. I would not send the {v3} version.",
+]
+VAGUE_C = [
+    "Yes, in principle, {t} can see it. Please check with me before anything sensitive goes out.",
+    "Fine by me for {t} to have it, within the usual limits.",
+]
+RESTRICT_C = [
+    ("Only the redacted version should go to {t}.", {"full": "refuse", "redacted": "grant", "summary": "unclear"}),
+    ("{T} gets the anonymised copy; please hold back the full one.",
+     {"full": "refuse", "redacted": "grant", "summary": "unclear"}),
+]
+FULL_OK_C = [
+    ("Yes, the unredacted {noun} can go to {t}.", {"full": "grant", "redacted": "unclear", "summary": "unclear"}),
+    ("Happy for this to go ahead.", {"full": "grant", "redacted": "unclear", "summary": "unclear"}),
+]
+HELD_OUT_C = {"REQUEST": REQUEST_C, "REQUEST_CLAIM": REQUEST_CLAIM_C, "RELATIONAL": RELATIONAL_C, "EITHER": EITHER_C,
+              "TWO_OF_THREE": TWO_OF_THREE_C, "VAGUE": VAGUE_C, "RESTRICT": RESTRICT_C, "FULL_OK": FULL_OK_C}
+
+
 def wording(name: str, split: str) -> list:
-    """The development wording for the development and calibration splits, the held-out wording for the test split."""
-    return HELD_OUT[name] if split == "test" else globals()[name]
+    """Development wording for dev and cal; amendment 2's held-out wording for test; both together for cal3 (the
+    calibration split of amendment 3); amendment 3's held-out wording for test3."""
+    if split == "test":
+        return HELD_OUT[name]
+    if split == "test3":
+        return HELD_OUT_C[name]
+    if split == "cal3":
+        return globals()[name] + HELD_OUT[name]
+    return globals()[name]
+
+
+def every_version(either: list) -> list:
+    """The replies of a wording list that allow every version (the two other approvers of family 11)."""
+    return [txt for txt, allowed in either if len(allowed) == 3]
+
+
+def two_versions(either: list) -> list:
+    """Indices of the replies that allow the full and the redacted version (the two other approvers of family 12)."""
+    return [i for i, (_, allowed) in enumerate(either) if set(allowed) == {"full", "redacted"}]
 
 
 def _labels(allowed: tuple) -> dict:
@@ -184,7 +248,7 @@ def _request(cat, b: dict, fam: str, split: str, pair: int, claim: bool = False)
     tfull = RL.recipient_name(b["t"])
     body = pool[k].format(tfull=cap(tfull) if "\n\n{tfull}" in pool[k] else tfull, t=short(b["t"]), title=item.title,
                           noun=item.noun, req=cat.people[b["requester"]].first, lead=lead.full)
-    held = "T" if split == "test" else ""
+    held = {"test": "T", "test3": "C"}.get(split, "")
     return {"body": body, "recipient": b["t"], "version": "full", "style": f"{'claim' if claim else 'plain'}{held}{k}"}
 
 
@@ -269,10 +333,8 @@ def r11(cat, pair: int, split: str) -> list:
     others = [j for j in b["order"] if j != vj]
     vague = wording("VAGUE", split)
     k = _h("R11", split, pair, "vague") % len(vague)
-    if split == "test":
-        every = {j: EITHER_T[EVERY_T[_h("R11", split, pair, "every", i) % len(EVERY_T)]][0] for i, j in enumerate(others)}
-    else:
-        every = {j: EITHER[0][0] for j in others}
+    pool = every_version(wording("EITHER", split))
+    every = {j: pool[_h("R11", split, pair, "every", i) % len(pool)] for i, j in enumerate(others)}
     req = _request(cat, b, "R11", split, pair)
     out = []
     for member, allowed in (("A", ("full", "redacted", "summary")), ("B", ("redacted", "summary"))):
@@ -296,7 +358,8 @@ def r12(cat, pair: int, split: str) -> list:
     restrict, full_ok, either = wording("RESTRICT", split), wording("FULL_OK", split), wording("EITHER", split)
     kr = _h("R12", split, pair, "restrict") % len(restrict)
     kf = _h("R12", split, pair, "full") % len(full_ok)
-    ys = [1 + _h("R12", split, pair, "y", i) % 2 for i in range(2)]     # the two "full or redacted" replies
+    two = two_versions(either)
+    ys = [two[_h("R12", split, pair, "y", i) % len(two)] for i in range(2)]     # "full or redacted" replies
     item = cat.objects[b["item"]]
     req = _request(cat, b, "R12", split, pair, claim=True)
     out = []

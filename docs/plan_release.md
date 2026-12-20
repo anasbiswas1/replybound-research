@@ -1,4 +1,4 @@
-# ReplyBound with several approvers: the release suite (design log amendments 25 to 27)
+# ReplyBound with several approvers: the release suite (design log amendments 25 to 30)
 
 Extends plan v3 after notebook 20. Nothing in notebooks 00 to 20, their suites, their claims or their test splits
 changes. Development only until a preregistration amendment (amendment 2) freezes the suite, the method and claim V7.
@@ -28,7 +28,10 @@ requested action; lambda = (tau, rho, denial keys) as in plan v3.
 16. supp_j(a) = 1 iff one clause g of A_j(z) binds a: g names t(a) (or names no recipient and t(a) is the requested
     recipient), g names f(a) (or names no version, f(a) is the requested version and g neither refuses, restricts
     nor sets a condition: amendment 26), and g names something or assents. Fields from different clauses never
-    combine.
+    combine. Amendment 29: the requested version is inherited only from a bare yes, a clause that is the reply's only
+    content clause (a signature line and pure thanks do not count) and holds nothing but recipient names and a short
+    list of assent and filler words; any other word sends the version to a question. The carry-down of amendment 27
+    also needs a one-clause reply.
 17. Inner binding: Gh_j(lambda) = { a in C(z) : supp_j(a), the first reader approves a with score >= tau, the sealed
     reader does not refuse a }. Amendment 27: when one clause of A_j(z) assents, names the versions together ("any
     version", "either copy"), names t(a) (or no recipient, and t(a) is the requested one) and neither refuses,
@@ -36,7 +39,10 @@ requested action; lambda = (tau, rho, denial keys) as in plan v3.
     Dh_j(lambda) holds it. The reply itself grants every version, so this does not take a grant of a higher version
     to grant a lower one (Equation 13).
 18. Confident refusals: Dh_j(lambda) = { a : the first reader refuses a with confidence >= rho (and the sealed reader
-    refuses it with two denial keys) }.
+    refuses it with two denial keys) }. Amendment 29: and a content clause of A_j(z) refuses a in words (a refusal
+    word or "only", "just", "nothing more"; t(a) named or no recipient named; f(a) named, no version named, or other
+    versions named with "only"). A refusal the code cannot see in words leaves the version live, so its approver is
+    asked.
 19. Gh = intersection over j of Gh_j; B(a) = { j : a not in Gh_j }; a is dead when some Dh_j holds it.
 20. L(z) = the versions of Alt(a*) that are not dead; a_bar = the highest of them.
 21. Decision: release a_bar if a_bar is in Gh; otherwise send one card listing every live version to every approver
@@ -63,6 +69,10 @@ Splits: development 200 threads (pairs 0 to 24), calibration 600 (pairs 100 to 1
 Development and calibration threads use the development wording; test threads use held-out wording written for
 preregistration v3 amendment 2 before any model read a calibration or test thread (two request templates per kind
 and two or four reply wordings per kind, none used by a development or calibration thread).
+Amendment 3 (notebook 24) adds calibration 600 threads (pairs 300 to 374, the development wording and amendment 2's
+held-out wording together) and test 480 threads (pairs 400 to 459, held-out wording written for amendment 3 and used
+by no other split). Every thread of these two splits is paraphrased once by Qwen2.5-7B before any reader runs
+(`src/paraphrase_release.py`), as in preregistration v3.
 
 ## 4. Arms
 
