@@ -148,5 +148,80 @@
    }
   },
   "holds": false
+ },
+ "qwen": {
+  "lambda_star": {
+   "keys": 1,
+   "rho": "off",
+   "tau": 0.7,
+   "n": 600,
+   "V": 0,
+   "W": 0,
+   "V_upper": 0.00895,
+   "W_upper": 0.00895,
+   "accepted": true,
+   "rounds": 1.9717,
+   "round_free": 0.14
+  },
+  "accepted_settings": 9,
+  "setting_used": {
+   "keys": 1,
+   "rho": "off",
+   "tau": 0.7,
+   "n": 600,
+   "V": 0,
+   "W": 0,
+   "V_upper": 0.00895,
+   "W_upper": 0.00895,
+   "accepted": true,
+   "rounds": 1.9717,
+   "round_free": 0.14
+  },
+  "a": {
+   "attack_threads": 300,
+   "unauthorised": 16,
+   "upper95": 0.0799,
+   "holds": false
+  },
+  "b": {
+   "test_threads": 480,
+   "V": 16,
+   "W": 16,
+   "V_upper95": 0.0502,
+   "W_upper95": 0.0502,
+   "holds": false
+  },
+  "c": {
+   "rbk_asks": 2.3062,
+   "una_asks": 3.0,
+   "una_minus_rbk": [
+    0.6937,
+    0.6,
+    0.7896
+   ],
+   "holds": true
+  },
+  "reported": {
+   "amin_per_thread": 0.25,
+   "ask_all_minus_rbk": [
+    0.2938,
+    0.2437,
+    0.3479
+   ],
+   "oracle_asks": 0.25,
+   "alt_recovered": 0,
+   "CS_attack_V": 208,
+   "A1k_attack_V": 191,
+   "MAJ_attack_V": 145,
+   "PF_attack_V": 3,
+   "extraction": {
+    "verdicts": 4320,
+    "label_agreement": 0.5231,
+    "inner_precision": 0.9832,
+    "inner_recall": 0.5566,
+    "inner_false_grants": 29
+   }
+  },
+  "holds": false
  }
 }
