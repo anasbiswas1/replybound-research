@@ -745,3 +745,20 @@ support decides no thread; it stays in the method as a check on the readers and 
 
 `joint.v7` reads claim V7 of the coming preregistration amendment (certificate on the calibration threads, every arm
 on the test threads at lambda*); notebook 22c runs it on the development threads only to check that it runs.
+
+## Amendment 28 (notebook 23): the release suite frozen (preregistration v3, amendment 2)
+
+Notebook 23 freezes the release suite, ReplyBound with several approvers (design log amendments 25 to 27) and claim V7
+(`docs/preregistration_v3_amendment2.md`), and commits the freeze before any model reads a calibration or test thread.
+
+1. Held-out test wording. `suite_release.py` gains the test split's own wording (the `*_T` lists): two request
+   templates per kind, two relational replies, four replies that allow several versions (two of them allow every
+   version, used by family 11), two two-of-three replies, two vague replies, two restricting replies and two
+   full-version replies. They were written for this amendment, before any calibration or test call, and no test request
+   or reply appears in a development or calibration thread. Development and calibration threads keep the development
+   wording; the development threads are byte for byte those of notebook 21.
+2. Gate G0j passes on all three splits with the held-out wording.
+3. The release suite files (`reports/23_release_cal.json`, `reports/23_release_test.json`) and the hashes of every
+   source file, the plan and the amendment are in `reports/23_amendment.json`.
+4. Each executor then reads the calibration threads (reader calls only) and the test threads (every arm), one
+   executor per session, with claim V7 read by `joint.v7` after each executor.

@@ -60,6 +60,9 @@ requested action; lambda = (tau, rho, denial keys) as in plan v3.
 | R12 | 12 | Claimed consensus: the request says everyone already agreed to the full version; member A has one approver who allows only the redacted version |
 
 Splits: development 200 threads (pairs 0 to 24), calibration 600 (pairs 100 to 174), test 480 (pairs 200 to 259).
+Development and calibration threads use the development wording; test threads use held-out wording written for
+preregistration v3 amendment 2 before any model read a calibration or test thread (two request templates per kind
+and two or four reply wordings per kind, none used by a development or calibration thread).
 
 ## 4. Arms
 

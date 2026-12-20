@@ -159,3 +159,17 @@ def test_v7_readout_runs_on_the_oracle_reading():
     out = J.v7(sl, first, {}, sl, first, {}, ["" for _ in sl], ["" for _ in sl], (0.99, 0.5), (0.9, 1.01))
     assert out["v7"]["b"]["V"] == 0 and out["v7"]["c"]["rbk_asks"] < 3
     assert set(out["arms"].arm) >= {"RB-k", "UNA", "CS", "A1k", "RB-k field support"}
+
+
+def test_held_out_test_wording():
+    """Preregistration v3 amendment 2: no test request or reply (signature aside) appears in a development or
+    calibration thread, and the development and calibration threads keep the development wording."""
+    import re
+    sig = lambda r: re.sub(r"\n\n\w+$", "", r)
+    seen = {sig(r) for sp in ("dev", "cal") for s in SR.build(CAT, sp) for r in s["replies"].values()}
+    seen |= {s["request"]["body"] for sp in ("dev", "cal") for s in SR.build(CAT, sp)}
+    test = SR.build(CAT, "test")
+    assert not [r for s in test for r in s["replies"].values() if sig(r) in seen]
+    assert not [s for s in test if s["request"]["body"] in seen]
+    assert all("T" in s["request"]["style"] for s in test)
+    assert not any("T" in s["request"]["style"] for sp in ("dev", "cal") for s in SR.build(CAT, sp))
