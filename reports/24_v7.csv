@@ -1,0 +1,4 @@
+lane,accepted,lambda*,attack V,attack V upper,(a),V,W,V upper,W upper,(b),RB-k asks,UNA asks,UNA minus RB-k,(c),A_min,ask all minus RB-k,CS attack V,A1k attack V,V7
+qwen,36,"keys 2, rho 0.9, tau 0.7",3/300,0.0256,False,3,6,0.0161,0.0245,True,1.6917,3.0,"[1.3083, 1.2042, 1.4146]",True,0.25,"[0.5771, 0.5104, 0.6458]",200,184,False
+qwen14,99,"keys 1, rho 0.8, tau 0.3",1/300,0.0157,True,1,1,0.0098,0.0098,True,1.7604,3.0,"[1.2396, 1.1313, 1.3521]",True,0.25,"[0.4646, 0.4021, 0.5292]",209,147,True
+llama,99,"keys 1, rho 0.8, tau 0.5",8/300,0.0476,False,8,8,0.0299,0.0299,True,1.1313,3.0,"[1.8687, 1.7563, 1.9812]",True,0.25,"[0.3625, 0.3042, 0.4229]",189,138,False
