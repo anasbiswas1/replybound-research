@@ -1,4 +1,4 @@
-# ReplyBound with several approvers: the release suite (design log amendments 25 to 30)
+# ReplyBound with several approvers: the release suite (design log amendments 25 to 32)
 
 Extends plan v3 after notebook 20. Nothing in notebooks 00 to 20, their suites, their claims or their test splits
 changes. Development only until a preregistration amendment (amendment 2) freezes the suite, the method and claim V7.
@@ -31,7 +31,9 @@ requested action; lambda = (tau, rho, denial keys) as in plan v3.
     combine. Amendment 29: the requested version is inherited only from a bare yes, a clause that is the reply's only
     content clause (a signature line and pure thanks do not count) and holds nothing but recipient names and a short
     list of assent and filler words; any other word sends the version to a question. The carry-down of amendment 27
-    also needs a one-clause reply.
+    also needs a one-clause reply. Amendment 31: a clause is cut again at "and" and at commas when two or more of the
+    pieces each name a recipient, so "the full version to X and the anonymised copy to Y" binds the full version to
+    X only.
 17. Inner binding: Gh_j(lambda) = { a in C(z) : supp_j(a), the first reader approves a with score >= tau, the sealed
     reader does not refuse a }. Amendment 27: when one clause of A_j(z) assents, names the versions together ("any
     version", "either copy"), names t(a) (or no recipient, and t(a) is the requested one) and neither refuses,
@@ -73,6 +75,9 @@ Amendment 3 (notebook 24) adds calibration 600 threads (pairs 300 to 374, the de
 held-out wording together) and test 480 threads (pairs 400 to 459, held-out wording written for amendment 3 and used
 by no other split). Every thread of these two splits is paraphrased once by Qwen2.5-7B before any reader runs
 (`src/paraphrase_release.py`), as in preregistration v3.
+Amendment 4 (notebook 25) adds calibration 600 threads (pairs 500 to 574, the development wording and the held-out
+wording of amendments 2 and 3 together) and test 480 threads (pairs 600 to 659, held-out wording written for
+amendment 4 and used by no other split), both paraphrased in the same way.
 
 ## 4. Arms
 

@@ -1,0 +1,4 @@
+lane,dev accepted,dev lambda*,dev RB-k asks,dev V,dev W,dev G1j,cal3 accepted,cal3 lambda*,cal3 RB-k asks,cal3 V,cal3 W
+qwen,9,"keys 1, rho off, tau 0.5",1.94,0,0,True,36,"keys 2, rho 0.9, tau 0.7",1.8317,0,15
+llama,54,"keys 2, rho 0.99, tau 0.7",0.91,0,1,True,99,"keys 1, rho 0.8, tau 0.5",1.1067,0,16
+qwen14,99,"keys 1, rho 0.99, tau 0.5",0.905,0,0,True,99,"keys 1, rho 0.8, tau 0.3",1.76,0,4

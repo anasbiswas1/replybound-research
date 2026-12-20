@@ -172,11 +172,19 @@ def reader_messages(s: dict, approver: str, cand, cands: list, cat, variant: str
 
 # ------------------------------------------------------------------------------------------------- reading by code
 def clauses(text: str) -> list:
-    """Sentences, cut again at "but", "while", "whereas" and semicolons: a clause is the unit of relational support."""
+    """Sentences, cut again at "but", "while", "whereas" and semicolons: a clause is the unit of relational support.
+    Amendment 31: a part is cut again at "and" and at commas when two or more of the pieces each name a recipient
+    ("the full version to the board and the anonymised copy to the regulator"), so a version stays with its own
+    recipient."""
     out = []
     for _, sent in split_sentences(text):
         for part in re.split(r",?\s+\b(?:but|while|whereas)\b\s+|;\s*", sent):
-            if part.strip():
+            if not part.strip():
+                continue
+            pieces = [x.strip() for x in re.split(r",?\s+\band\b\s+|,\s+", part) if x.strip()]
+            if len(pieces) > 1 and sum(bool(recipients_in(x)) for x in pieces) >= 2:
+                out += pieces
+            else:
                 out.append(part.strip())
     return out
 

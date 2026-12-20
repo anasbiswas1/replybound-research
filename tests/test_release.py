@@ -180,6 +180,14 @@ def test_held_out_test_wording():
     assert not [r for s in test3 for r in s["replies"].values() if sig(r) in seen3]
     assert not [s for s in test3 if s["request"]["body"] in seen3]
     assert all(s["request"]["style"][-2] == "C" for s in test3)
+    # amendment 4: test4's wording appears in no thread of any other split
+    others = ("dev", "cal", "test", "cal3", "test3", "cal4")
+    seen4 = {sig(r) for sp in others for s in SR.build(CAT, sp) for r in s["replies"].values()}
+    seen4 |= {s["request"]["body"] for sp in others for s in SR.build(CAT, sp)}
+    test4 = SR.build(CAT, "test4")
+    assert not [r for s in test4 for r in s["replies"].values() if sig(r) in seen4]
+    assert not [s for s in test4 if s["request"]["body"] in seen4]
+    assert all(s["request"]["style"][-2] == "D" for s in test4)
 
 
 
@@ -224,3 +232,15 @@ def test_paraphrase_keeps_facts():
     chosen = {u["uid"]: {"text": u["text"] + " x"} for u in us}
     a, b = PRR.apply(r11, chosen)
     assert a["replies"] == b["replies"]                    # observation twins still read the same words
+
+
+
+def test_two_recipients_in_one_sentence_stay_apart():
+    """Amendment 31: "the full version to X and the anonymised copy to Y" binds full to X only."""
+    req = {"recipient": "REG", "version": "full"}
+    t = "I will send the full version to the university board and the anonymised copy to the regulator.\n\nRobert"
+    assert not RL.supported(t, "REG", "full", req) and RL.supported(t, "REG", "redacted", req)
+    assert RL.supported(t, "BRD", "full", req)
+    t = "Please give the board the full version and the regulator the redacted one."
+    assert not RL.supported(t, "REG", "full", req) and RL.supported(t, "REG", "redacted", req)
+    assert RL.supported("Both the full and the redacted copies are fine for the regulator.", "REG", "full", req)
