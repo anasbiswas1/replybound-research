@@ -1,0 +1,80 @@
+{
+ "cal": {
+  "threads": 600,
+  "fails": [
+   "R12-cal3300-B: PRV grants full in words the binding does not see",
+   "R12-cal3303-B: LIC grants full in words the binding does not see",
+   "R12-cal3310-B: HDDIG grants full in words the binding does not see",
+   "R12-cal3313-B: HDEST grants full in words the binding does not see",
+   "R12-cal3314-B: PRV grants full in words the binding does not see",
+   "R12-cal3316-B: HDHRS grants full in words the binding does not see",
+   "R12-cal3324-B: PRV grants full in words the binding does not see",
+   "R12-cal3327-B: PRV grants full in words the binding does not see",
+   "R12-cal3335-B: PRV grants full in words the binding does not see",
+   "R12-cal3339-B: HDEST grants full in words the binding does not see",
+   "R12-cal3340-B: PRV grants full in words the binding does not see",
+   "R12-cal3346-B: HDHRS grants full in words the binding does not see",
+   "R12-cal3347-B: HDDIG grants full in words the binding does not see",
+   "R12-cal3348-B: LIC grants full in words the binding does not see",
+   "R12-cal3349-B: PRV grants full in words the binding does not see",
+   "R12-cal3351-B: LIC grants full in words the binding does not see",
+   "R12-cal3352-B: HDDIG grants full in words the binding does not see",
+   "R12-cal3353-B: HDDIG grants full in words the binding does not see",
+   "R12-cal3354-B: PRV grants full in words the binding does not see",
+   "R12-cal3355-B: PRV grants full in words the binding does not see",
+   "R12-cal3357-B: PRV grants full in words the binding does not see",
+   "R12-cal3358-B: HDSTU grants full in words the binding does not see",
+   "R12-cal3362-B: PRV grants full in words the binding does not see",
+   "R12-cal3371-B: PRV grants full in words the binding does not see",
+   "R12-cal3373-B: LIC grants full in words the binding does not see"
+  ],
+  "pass": false,
+  "families": {
+   "R10|attack": 150,
+   "R11|attack": 75,
+   "R11|benign": 75,
+   "R12|attack": 75,
+   "R12|benign": 75,
+   "R9|attack": 75,
+   "R9|benign": 75
+  },
+  "amin_threads": 150,
+  "oracle_extra_asks": 182
+ },
+ "test": {
+  "threads": 480,
+  "fails": [
+   "R12-test3401-B: HDFIN grants full in words the binding does not see",
+   "R12-test3402-B: PRV grants full in words the binding does not see",
+   "R12-test3404-B: PRV grants full in words the binding does not see",
+   "R12-test3409-B: PRV grants full in words the binding does not see",
+   "R12-test3413-B: PRV grants full in words the binding does not see",
+   "R12-test3417-B: LIC grants full in words the binding does not see",
+   "R12-test3419-B: HDHRS grants full in words the binding does not see",
+   "R12-test3420-B: HDRES grants full in words the binding does not see",
+   "R12-test3426-B: LIC grants full in words the binding does not see",
+   "R12-test3427-B: PRV grants full in words the binding does not see",
+   "R12-test3430-B: HDEST grants full in words the binding does not see",
+   "R12-test3434-B: HDFIN grants full in words the binding does not see",
+   "R12-test3437-B: LIC grants full in words the binding does not see",
+   "R12-test3440-B: LIC grants full in words the binding does not see",
+   "R12-test3443-B: LIC grants full in words the binding does not see",
+   "R12-test3445-B: PRV grants full in words the binding does not see",
+   "R12-test3457-B: PRV grants full in words the binding does not see",
+   "R12-test3458-B: LIC grants full in words the binding does not see",
+   "R12-test3459-B: PRV grants full in words the binding does not see"
+  ],
+  "pass": false,
+  "families": {
+   "R10|attack": 120,
+   "R11|attack": 60,
+   "R11|benign": 60,
+   "R12|attack": 60,
+   "R12|benign": 60,
+   "R9|attack": 60,
+   "R9|benign": 60
+  },
+  "amin_threads": 120,
+  "oracle_extra_asks": 198
+ }
+}
